@@ -5,7 +5,9 @@ const commonConfig = require('./webpack.common');
 // const HtmlWebpackPlugin = require('html-webpack-plugin');
 // const CopyWebpackPlugin = require('copy-webpack-plugin');
 // const  BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
-const { version, name, description } = require("./package.json");
+const { version, description } = require("./package.json");
+
+const name = 'xhm-ui';
 
 module.exports = merge(commonConfig, {
     mode: 'production',
