@@ -1,0 +1,7219 @@
+{
+    "list": [
+        {
+            "id": "游戏偏好",
+            "parentId": null,
+            "name": "游戏偏好"
+        },
+        {
+            "id": "游戏类型",
+            "parentId": "游戏偏好",
+            "name": "游戏类型",
+            "icon": "cuicon-night",
+            "type": "tag"
+        },
+        {
+            "id": "休闲时间",
+            "parentId": "游戏类型",
+            "name": "休闲时间",
+            "type": "tag"
+        },
+        {
+            "id": "切东西",
+            "parentId": "休闲时间",
+            "name": "切东西",
+            "type": "tag-value"
+        },
+        {
+            "id": "找茬",
+            "parentId": "休闲时间",
+            "name": "找茬",
+            "type": "tag-value"
+        },
+        {
+            "id": "减压",
+            "parentId": "休闲时间",
+            "name": "减压",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物",
+            "parentId": "休闲时间",
+            "name": "宠物",
+            "type": "tag-value"
+        },
+        {
+            "id": "答题",
+            "parentId": "休闲时间",
+            "name": "答题",
+            "type": "tag-value"
+        },
+        {
+            "id": "捕鱼",
+            "parentId": "休闲时间",
+            "name": "捕鱼",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐舞蹈",
+            "parentId": "休闲时间",
+            "name": "音乐舞蹈",
+            "type": "tag-value"
+        },
+        {
+            "id": "益智",
+            "parentId": "休闲时间",
+            "name": "益智",
+            "type": "tag-value"
+        },
+        {
+            "id": "冒险解谜",
+            "parentId": "休闲时间",
+            "name": "冒险解谜",
+            "type": "tag-value"
+        },
+        {
+            "id": "跑酷竞速",
+            "parentId": "游戏类型",
+            "name": "跑酷竞速",
+            "type": "tag"
+        },
+        {
+            "id": "跑酷",
+            "parentId": "跑酷竞速",
+            "name": "跑酷",
+            "type": "tag-value"
+        },
+        {
+            "id": "赛车",
+            "parentId": "跑酷竞速",
+            "name": "赛车",
+            "type": "tag-value"
+        },
+        {
+            "id": "摩托",
+            "parentId": "跑酷竞速",
+            "name": "摩托",
+            "type": "tag-value"
+        },
+        {
+            "id": "赛艇",
+            "parentId": "跑酷竞速",
+            "name": "赛艇",
+            "type": "tag-value"
+        },
+        {
+            "id": "飞机",
+            "parentId": "跑酷竞速",
+            "name": "飞机",
+            "type": "tag-value"
+        },
+        {
+            "id": "宝石消除",
+            "parentId": "游戏类型",
+            "name": "宝石消除",
+            "type": "tag"
+        },
+        {
+            "id": "方块",
+            "parentId": "宝石消除",
+            "name": "方块",
+            "type": "tag-value"
+        },
+        {
+            "id": "宝石",
+            "parentId": "宝石消除",
+            "name": "宝石",
+            "type": "tag-value"
+        },
+        {
+            "id": "连连看",
+            "parentId": "宝石消除",
+            "name": "连连看",
+            "type": "tag-value"
+        },
+        {
+            "id": "祖玛",
+            "parentId": "宝石消除",
+            "name": "祖玛",
+            "type": "tag-value"
+        },
+        {
+            "id": "泡泡龙",
+            "parentId": "宝石消除",
+            "name": "泡泡龙",
+            "type": "tag-value"
+        },
+        {
+            "id": "卡通",
+            "parentId": "宝石消除",
+            "name": "卡通",
+            "type": "tag-value"
+        },
+        {
+            "id": "网络游戏",
+            "parentId": "游戏类型",
+            "name": "网络游戏",
+            "type": "tag"
+        },
+        {
+            "id": "角色扮演网游",
+            "parentId": "网络游戏",
+            "name": "角色扮演网游",
+            "type": "tag-value"
+        },
+        {
+            "id": "动作竞技",
+            "parentId": "网络游戏",
+            "name": "动作竞技",
+            "type": "tag-value"
+        },
+        {
+            "id": "策略",
+            "parentId": "网络游戏",
+            "name": "策略",
+            "type": "tag-value"
+        },
+        {
+            "id": "卡牌",
+            "parentId": "网络游戏",
+            "name": "卡牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "经营模拟",
+            "parentId": "网络游戏",
+            "name": "经营模拟",
+            "type": "tag-value"
+        },
+        {
+            "id": "动作射击",
+            "parentId": "游戏类型",
+            "name": "动作射击",
+            "type": "tag"
+        },
+        {
+            "id": "横版",
+            "parentId": "动作射击",
+            "name": "横版",
+            "type": "tag-value"
+        },
+        {
+            "id": "射击",
+            "parentId": "动作射击",
+            "name": "射击",
+            "type": "tag-value"
+        },
+        {
+            "id": "3D",
+            "parentId": "动作射击",
+            "name": "3D",
+            "type": "tag-value"
+        },
+        {
+            "id": "飞行",
+            "parentId": "动作射击",
+            "name": "飞行",
+            "type": "tag-value"
+        },
+        {
+            "id": "坦克",
+            "parentId": "动作射击",
+            "name": "坦克",
+            "type": "tag-value"
+        },
+        {
+            "id": "狙击",
+            "parentId": "动作射击",
+            "name": "狙击",
+            "type": "tag-value"
+        },
+        {
+            "id": "扑克棋牌",
+            "parentId": "游戏类型",
+            "name": "扑克棋牌",
+            "type": "tag"
+        },
+        {
+            "id": "斗地主",
+            "parentId": "扑克棋牌",
+            "name": "斗地主",
+            "type": "tag-value"
+        },
+        {
+            "id": "棋类",
+            "parentId": "扑克棋牌",
+            "name": "棋类",
+            "type": "tag-value"
+        },
+        {
+            "id": "麻将",
+            "parentId": "扑克棋牌",
+            "name": "麻将",
+            "type": "tag-value"
+        },
+        {
+            "id": "桌游",
+            "parentId": "扑克棋牌",
+            "name": "桌游",
+            "type": "tag-value"
+        },
+        {
+            "id": "德州扑克",
+            "parentId": "扑克棋牌",
+            "name": "德州扑克",
+            "type": "tag-value"
+        },
+        {
+            "id": "纸牌",
+            "parentId": "扑克棋牌",
+            "name": "纸牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "儿童益智",
+            "parentId": "游戏类型",
+            "name": "儿童益智",
+            "type": "tag"
+        },
+        {
+            "id": "拼图",
+            "parentId": "儿童益智",
+            "name": "拼图",
+            "type": "tag-value"
+        },
+        {
+            "id": "识字",
+            "parentId": "儿童益智",
+            "name": "识字",
+            "type": "tag-value"
+        },
+        {
+            "id": "智力开发",
+            "parentId": "儿童益智",
+            "name": "智力开发",
+            "type": "tag-value"
+        },
+        {
+            "id": "数学",
+            "parentId": "儿童益智",
+            "name": "数学",
+            "type": "tag-value"
+        },
+        {
+            "id": "塔防守卫",
+            "parentId": "游戏类型",
+            "name": "塔防守卫",
+            "type": "tag"
+        },
+        {
+            "id": "闯关",
+            "parentId": "塔防守卫",
+            "name": "闯关",
+            "type": "tag-value"
+        },
+        {
+            "id": "抢滩登陆",
+            "parentId": "塔防守卫",
+            "name": "抢滩登陆",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育格斗",
+            "parentId": "游戏类型",
+            "name": "体育格斗",
+            "type": "tag"
+        },
+        {
+            "id": "街机",
+            "parentId": "体育格斗",
+            "name": "街机",
+            "type": "tag-value"
+        },
+        {
+            "id": "篮球",
+            "parentId": "体育格斗",
+            "name": "篮球",
+            "type": "tag-value"
+        },
+        {
+            "id": "足球",
+            "parentId": "体育格斗",
+            "name": "足球",
+            "type": "tag-value"
+        },
+        {
+            "id": "网球",
+            "parentId": "体育格斗",
+            "name": "网球",
+            "type": "tag-value"
+        },
+        {
+            "id": "台球",
+            "parentId": "体育格斗",
+            "name": "台球",
+            "type": "tag-value"
+        },
+        {
+            "id": "其他球类",
+            "parentId": "体育格斗",
+            "name": "其他球类",
+            "type": "tag-value"
+        },
+        {
+            "id": "角色扮演",
+            "parentId": "游戏类型",
+            "name": "角色扮演",
+            "type": "tag"
+        },
+        {
+            "id": "回合制",
+            "parentId": "角色扮演",
+            "name": "回合制",
+            "type": "tag-value"
+        },
+        {
+            "id": "即时战斗",
+            "parentId": "角色扮演",
+            "name": "即时战斗",
+            "type": "tag-value"
+        },
+        {
+            "id": "ARPG",
+            "parentId": "角色扮演",
+            "name": "ARPG",
+            "type": "tag-value"
+        },
+        {
+            "id": "经营策略",
+            "parentId": "游戏类型",
+            "name": "经营策略",
+            "type": "tag"
+        },
+        {
+            "id": "战棋",
+            "parentId": "经营策略",
+            "name": "战棋",
+            "type": "tag-value"
+        },
+        {
+            "id": "经营",
+            "parentId": "经营策略",
+            "name": "经营",
+            "type": "tag-value"
+        },
+        {
+            "id": "农场家园",
+            "parentId": "经营策略",
+            "name": "农场家园",
+            "type": "tag-value"
+        },
+        {
+            "id": "养成类",
+            "parentId": "游戏类型",
+            "name": "养成类",
+            "type": "tag"
+        },
+        {
+            "id": "宠物养成类",
+            "parentId": "养成类",
+            "name": "宠物养成类",
+            "type": "tag-value"
+        },
+        {
+            "id": "恋爱养成",
+            "parentId": "养成类",
+            "name": "恋爱养成",
+            "type": "tag-value"
+        },
+        {
+            "id": "挂机类",
+            "parentId": "游戏类型",
+            "name": "挂机类",
+            "type": "tag-value"
+        },
+        {
+            "id": "文字游戏",
+            "parentId": "游戏类型",
+            "name": "文字游戏",
+            "type": "tag-value"
+        },
+        {
+            "id": "博彩类",
+            "parentId": "游戏类型",
+            "name": "博彩类",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏助手",
+            "parentId": "游戏类型",
+            "name": "游戏助手",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏题材",
+            "parentId": "游戏偏好",
+            "name": "游戏题材",
+            "type": "tag"
+        },
+        {
+            "id": "三国",
+            "parentId": "游戏题材",
+            "name": "三国",
+            "type": "tag-value"
+        },
+        {
+            "id": "武侠",
+            "parentId": "游戏题材",
+            "name": "武侠",
+            "type": "tag-value"
+        },
+        {
+            "id": "修仙玄幻",
+            "parentId": "游戏题材",
+            "name": "修仙玄幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "西游",
+            "parentId": "游戏题材",
+            "name": "西游",
+            "type": "tag-value"
+        },
+        {
+            "id": "水浒",
+            "parentId": "游戏题材",
+            "name": "水浒",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国古典神话",
+            "parentId": "游戏题材",
+            "name": "中国古典神话",
+            "type": "tag-value"
+        },
+        {
+            "id": "西方神话",
+            "parentId": "游戏题材",
+            "name": "西方神话",
+            "type": "tag-value"
+        },
+        {
+            "id": "80后日本动漫",
+            "parentId": "游戏题材",
+            "name": "80后日本动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "二次元动漫",
+            "parentId": "游戏题材",
+            "name": "二次元动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "影视",
+            "parentId": "游戏题材",
+            "name": "影视",
+            "type": "tag-value"
+        },
+        {
+            "id": "综艺",
+            "parentId": "游戏题材",
+            "name": "综艺",
+            "type": "tag-value"
+        },
+        {
+            "id": "军事战争",
+            "parentId": "游戏题材",
+            "name": "军事战争",
+            "type": "tag-value"
+        },
+        {
+            "id": "科幻",
+            "parentId": "游戏题材",
+            "name": "科幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "僵尸",
+            "parentId": "游戏题材",
+            "name": "僵尸",
+            "type": "tag-value"
+        },
+        {
+            "id": "魔兽",
+            "parentId": "游戏题材",
+            "name": "魔兽",
+            "type": "tag-value"
+        },
+        {
+            "id": "魔幻",
+            "parentId": "游戏题材",
+            "name": "魔幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "DOTA-LOL",
+            "parentId": "游戏题材",
+            "name": "DOTA-LOL",
+            "type": "tag-value"
+        },
+        {
+            "id": "航海",
+            "parentId": "游戏题材",
+            "name": "航海",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育",
+            "parentId": "游戏题材",
+            "name": "体育",
+            "type": "tag-value"
+        },
+        {
+            "id": "美术风格",
+            "parentId": "游戏偏好",
+            "name": "美术风格",
+            "type": "tag"
+        },
+        {
+            "id": "水墨",
+            "parentId": "美术风格",
+            "name": "水墨",
+            "type": "tag-value"
+        },
+        {
+            "id": "日韩风",
+            "parentId": "美术风格",
+            "name": "日韩风",
+            "type": "tag-value"
+        },
+        {
+            "id": "日式动漫",
+            "parentId": "美术风格",
+            "name": "日式动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "欧美动漫",
+            "parentId": "美术风格",
+            "name": "欧美动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "Q版画风",
+            "parentId": "美术风格",
+            "name": "Q版画风",
+            "type": "tag-value"
+        },
+        {
+            "id": "像素风格",
+            "parentId": "美术风格",
+            "name": "像素风格",
+            "type": "tag-value"
+        },
+        {
+            "id": "暴力血腥",
+            "parentId": "美术风格",
+            "name": "暴力血腥",
+            "type": "tag-value"
+        },
+        {
+            "id": "欧美魔幻",
+            "parentId": "美术风格",
+            "name": "欧美魔幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "写实",
+            "parentId": "美术风格",
+            "name": "写实",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国动漫",
+            "parentId": "美术风格",
+            "name": "中国动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "应用兴趣",
+            "parentId": null,
+            "name": "应用兴趣"
+        },
+        {
+            "id": "应用类别",
+            "parentId": "应用兴趣",
+            "name": "应用类别",
+            "type": "tag"
+        },
+        {
+            "id": "网购",
+            "parentId": "应用类别",
+            "name": "网购",
+            "type": "tag"
+        },
+        {
+            "id": "团购",
+            "parentId": "网购",
+            "name": "团购",
+            "type": "tag-value"
+        },
+        {
+            "id": "导购",
+            "parentId": "网购",
+            "name": "导购",
+            "type": "tag-value"
+        },
+        {
+            "id": "海淘",
+            "parentId": "网购",
+            "name": "海淘",
+            "type": "tag-value"
+        },
+        {
+            "id": "抽奖购物",
+            "parentId": "网购",
+            "name": "抽奖购物",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合电商",
+            "parentId": "网购",
+            "name": "综合电商",
+            "type": "tag-value"
+        },
+        {
+            "id": "垂直电商",
+            "parentId": "网购",
+            "name": "垂直电商",
+            "type": "tag-value"
+        },
+        {
+            "id": "生鲜电商",
+            "parentId": "网购",
+            "name": "生鲜电商",
+            "type": "tag-value"
+        },
+        {
+            "id": "购物助手",
+            "parentId": "网购",
+            "name": "购物助手",
+            "type": "tag-value"
+        },
+        {
+            "id": "二手交易",
+            "parentId": "网购",
+            "name": "二手交易",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育",
+            "parentId": "应用类别",
+            "name": "教育",
+            "type": "tag"
+        },
+        {
+            "id": "早教",
+            "parentId": "教育",
+            "name": "早教",
+            "type": "tag-value"
+        },
+        {
+            "id": "留学出国",
+            "parentId": "教育",
+            "name": "留学出国",
+            "type": "tag-value"
+        },
+        {
+            "id": "外语",
+            "parentId": "教育",
+            "name": "外语",
+            "type": "tag-value"
+        },
+        {
+            "id": "专业技能",
+            "parentId": "教育",
+            "name": "专业技能",
+            "type": "tag-value"
+        },
+        {
+            "id": "方言",
+            "parentId": "教育",
+            "name": "方言",
+            "type": "tag-value"
+        },
+        {
+            "id": "高等教育",
+            "parentId": "教育",
+            "name": "高等教育",
+            "type": "tag-value"
+        },
+        {
+            "id": "K12",
+            "parentId": "教育",
+            "name": "K12",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育工具",
+            "parentId": "教育",
+            "name": "教育工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读",
+            "parentId": "应用类别",
+            "name": "阅读",
+            "type": "tag"
+        },
+        {
+            "id": "期刊杂志",
+            "parentId": "阅读",
+            "name": "期刊杂志",
+            "type": "tag-value"
+        },
+        {
+            "id": "漫画",
+            "parentId": "阅读",
+            "name": "漫画",
+            "type": "tag-value"
+        },
+        {
+            "id": "词典翻译",
+            "parentId": "阅读",
+            "name": "词典翻译",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读平台",
+            "parentId": "阅读",
+            "name": "阅读平台",
+            "type": "tag-value"
+        },
+        {
+            "id": "笑话",
+            "parentId": "阅读",
+            "name": "笑话",
+            "type": "tag-value"
+        },
+        {
+            "id": "百科问答",
+            "parentId": "阅读",
+            "name": "百科问答",
+            "type": "tag-value"
+        },
+        {
+            "id": "专业读物",
+            "parentId": "阅读",
+            "name": "专业读物",
+            "type": "tag-value"
+        },
+        {
+            "id": "新闻资讯",
+            "parentId": "应用类别",
+            "name": "新闻资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "资讯",
+            "parentId": "应用类别",
+            "name": "资讯",
+            "type": "tag"
+        },
+        {
+            "id": "娱乐资讯",
+            "parentId": "资讯",
+            "name": "娱乐资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育资讯",
+            "parentId": "资讯",
+            "name": "体育资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "科技资讯",
+            "parentId": "资讯",
+            "name": "科技资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合新闻",
+            "parentId": "资讯",
+            "name": "综合新闻",
+            "type": "tag-value"
+        },
+        {
+            "id": "报纸新闻",
+            "parentId": "资讯",
+            "name": "报纸新闻",
+            "type": "tag-value"
+        },
+        {
+            "id": "趣味新闻",
+            "parentId": "资讯",
+            "name": "趣味新闻",
+            "type": "tag-value"
+        },
+        {
+            "id": "军事资讯",
+            "parentId": "资讯",
+            "name": "军事资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "商业资讯",
+            "parentId": "资讯",
+            "name": "商业资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "社交",
+            "parentId": "应用类别",
+            "name": "社交",
+            "type": "tag"
+        },
+        {
+            "id": "微博博客",
+            "parentId": "社交",
+            "name": "微博博客",
+            "type": "tag-value"
+        },
+        {
+            "id": "婚恋",
+            "parentId": "社交",
+            "name": "婚恋",
+            "type": "tag-value"
+        },
+        {
+            "id": "社区社交",
+            "parentId": "社交",
+            "name": "社区社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "图片分享",
+            "parentId": "社交",
+            "name": "图片分享",
+            "type": "tag-value"
+        },
+        {
+            "id": "匿名社交",
+            "parentId": "社交",
+            "name": "匿名社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "情侣互动",
+            "parentId": "社交",
+            "name": "情侣互动",
+            "type": "tag-value"
+        },
+        {
+            "id": "通讯",
+            "parentId": "应用类别",
+            "name": "通讯",
+            "type": "tag"
+        },
+        {
+            "id": "即时通讯",
+            "parentId": "通讯",
+            "name": "即时通讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "影音",
+            "parentId": "应用类别",
+            "name": "影音",
+            "type": "tag"
+        },
+        {
+            "id": "电台",
+            "parentId": "影音",
+            "name": "电台",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐",
+            "parentId": "影音",
+            "name": "音乐",
+            "type": "tag-value"
+        },
+        {
+            "id": "秀场",
+            "parentId": "影音",
+            "name": "秀场",
+            "type": "tag-value"
+        },
+        {
+            "id": "有声读物",
+            "parentId": "影音",
+            "name": "有声读物",
+            "type": "tag-value"
+        },
+        {
+            "id": "直播",
+            "parentId": "影音",
+            "name": "直播",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐工具",
+            "parentId": "影音",
+            "name": "音乐工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机铃声",
+            "parentId": "影音",
+            "name": "手机铃声",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐播放器",
+            "parentId": "影音",
+            "name": "音乐播放器",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合在线视频",
+            "parentId": "影音",
+            "name": "综合在线视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "垂直在线视频",
+            "parentId": "影音",
+            "name": "垂直在线视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "聚合视频",
+            "parentId": "影音",
+            "name": "聚合视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "电视视频",
+            "parentId": "影音",
+            "name": "电视视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "短视频",
+            "parentId": "影音",
+            "name": "短视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "视频播放器",
+            "parentId": "影音",
+            "name": "视频播放器",
+            "type": "tag-value"
+        },
+        {
+            "id": "商旅出行",
+            "parentId": "应用类别",
+            "name": "商旅出行",
+            "type": "tag"
+        },
+        {
+            "id": "地图导航",
+            "parentId": "商旅出行",
+            "name": "地图导航",
+            "type": "tag-value"
+        },
+        {
+            "id": "代驾",
+            "parentId": "商旅出行",
+            "name": "代驾",
+            "type": "tag-value"
+        },
+        {
+            "id": "打车",
+            "parentId": "商旅出行",
+            "name": "打车",
+            "type": "tag-value"
+        },
+        {
+            "id": "租车",
+            "parentId": "商旅出行",
+            "name": "租车",
+            "type": "tag-value"
+        },
+        {
+            "id": "航班",
+            "parentId": "商旅出行",
+            "name": "航班",
+            "type": "tag-value"
+        },
+        {
+            "id": "公交",
+            "parentId": "商旅出行",
+            "name": "公交",
+            "type": "tag-value"
+        },
+        {
+            "id": "火车",
+            "parentId": "商旅出行",
+            "name": "火车",
+            "type": "tag-value"
+        },
+        {
+            "id": "酒店应用",
+            "parentId": "商旅出行",
+            "name": "酒店应用",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游资讯",
+            "parentId": "商旅出行",
+            "name": "旅游资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "共享单车",
+            "parentId": "商旅出行",
+            "name": "共享单车",
+            "type": "tag-value"
+        },
+        {
+            "id": "共享汽车",
+            "parentId": "商旅出行",
+            "name": "共享汽车",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合预定",
+            "parentId": "商旅出行",
+            "name": "综合预定",
+            "type": "tag-value"
+        },
+        {
+            "id": "行程管理",
+            "parentId": "商旅出行",
+            "name": "行程管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "民宿短租",
+            "parentId": "商旅出行",
+            "name": "民宿短租",
+            "type": "tag-value"
+        },
+        {
+            "id": "拼车",
+            "parentId": "商旅出行",
+            "name": "拼车",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居",
+            "parentId": "应用类别",
+            "name": "家居",
+            "type": "tag"
+        },
+        {
+            "id": "装潢",
+            "parentId": "家居",
+            "name": "装潢",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居用品",
+            "parentId": "家居",
+            "name": "家居用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能家居",
+            "parentId": "家居",
+            "name": "智能家居",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康医疗",
+            "parentId": "应用类别",
+            "name": "健康医疗",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康",
+            "parentId": "应用类别",
+            "name": "健康",
+            "type": "tag"
+        },
+        {
+            "id": "减肥",
+            "parentId": "健康",
+            "name": "减肥",
+            "type": "tag-value"
+        },
+        {
+            "id": "运动健身",
+            "parentId": "健康",
+            "name": "运动健身",
+            "type": "tag-value"
+        },
+        {
+            "id": "养生",
+            "parentId": "健康",
+            "name": "养生",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康管理",
+            "parentId": "健康",
+            "name": "健康管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能健康",
+            "parentId": "健康",
+            "name": "智能健康",
+            "type": "tag-value"
+        },
+        {
+            "id": "预约挂号",
+            "parentId": "健康",
+            "name": "预约挂号",
+            "type": "tag-value"
+        },
+        {
+            "id": "问诊咨询",
+            "parentId": "健康",
+            "name": "问诊咨询",
+            "type": "tag-value"
+        },
+        {
+            "id": "医药服务",
+            "parentId": "健康",
+            "name": "医药服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗辅助工具",
+            "parentId": "健康",
+            "name": "医疗辅助工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗资讯文献",
+            "parentId": "健康",
+            "name": "医疗资讯文献",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活",
+            "parentId": "应用类别",
+            "name": "生活",
+            "type": "tag"
+        },
+        {
+            "id": "拍照摄影",
+            "parentId": "生活",
+            "name": "拍照摄影",
+            "type": "tag-value"
+        },
+        {
+            "id": "文玩收藏",
+            "parentId": "生活",
+            "name": "文玩收藏",
+            "type": "tag-value"
+        },
+        {
+            "id": "外卖订餐",
+            "parentId": "生活",
+            "name": "外卖订餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "优惠券",
+            "parentId": "生活",
+            "name": "优惠券",
+            "type": "tag-value"
+        },
+        {
+            "id": "点评",
+            "parentId": "生活",
+            "name": "点评",
+            "type": "tag-value"
+        },
+        {
+            "id": "食谱",
+            "parentId": "生活",
+            "name": "食谱",
+            "type": "tag-value"
+        },
+        {
+            "id": "快递",
+            "parentId": "生活",
+            "name": "快递",
+            "type": "tag-value"
+        },
+        {
+            "id": "时尚穿搭",
+            "parentId": "生活",
+            "name": "时尚穿搭",
+            "type": "tag-value"
+        },
+        {
+            "id": "家政",
+            "parentId": "生活",
+            "name": "家政",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活综合",
+            "parentId": "生活",
+            "name": "生活综合",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活工具",
+            "parentId": "生活",
+            "name": "生活工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "美食社交",
+            "parentId": "生活",
+            "name": "美食社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "美食",
+            "parentId": "生活",
+            "name": "美食",
+            "type": "tag-value"
+        },
+        {
+            "id": "社区购物",
+            "parentId": "生活",
+            "name": "社区购物",
+            "type": "tag-value"
+        },
+        {
+            "id": "婚庆服务",
+            "parentId": "生活",
+            "name": "婚庆服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物服务",
+            "parentId": "生活",
+            "name": "宠物服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "政务服务",
+            "parentId": "生活",
+            "name": "政务服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "法律咨询",
+            "parentId": "生活",
+            "name": "法律咨询",
+            "type": "tag-value"
+        },
+        {
+            "id": "工作",
+            "parentId": "应用类别",
+            "name": "工作",
+            "type": "tag"
+        },
+        {
+            "id": "招聘求职",
+            "parentId": "工作",
+            "name": "招聘求职",
+            "type": "tag-value"
+        },
+        {
+            "id": "店铺管理",
+            "parentId": "工作",
+            "name": "店铺管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "工程制图",
+            "parentId": "工作",
+            "name": "工程制图",
+            "type": "tag-value"
+        },
+        {
+            "id": "职业社交",
+            "parentId": "工作",
+            "name": "职业社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "社保公积金",
+            "parentId": "工作",
+            "name": "社保公积金",
+            "type": "tag-value"
+        },
+        {
+            "id": "办公工具",
+            "parentId": "工作",
+            "name": "办公工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "eHR系统",
+            "parentId": "工作",
+            "name": "eHR系统",
+            "type": "tag-value"
+        },
+        {
+            "id": "HR资讯",
+            "parentId": "工作",
+            "name": "HR资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机工具",
+            "parentId": "应用类别",
+            "name": "手机工具",
+            "type": "tag"
+        },
+        {
+            "id": "系统工具",
+            "parentId": "手机工具",
+            "name": "系统工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "应用商店",
+            "parentId": "手机工具",
+            "name": "应用商店",
+            "type": "tag-value"
+        },
+        {
+            "id": "桌面美化",
+            "parentId": "手机工具",
+            "name": "桌面美化",
+            "type": "tag-value"
+        },
+        {
+            "id": "实用工具",
+            "parentId": "手机工具",
+            "name": "实用工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "厂商商店",
+            "parentId": "手机工具",
+            "name": "厂商商店",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏商店",
+            "parentId": "手机工具",
+            "name": "游戏商店",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融理财",
+            "parentId": "应用类别",
+            "name": "金融理财",
+            "type": "tag"
+        },
+        {
+            "id": "直销银行",
+            "parentId": "金融理财",
+            "name": "直销银行",
+            "type": "tag-value"
+        },
+        {
+            "id": "众筹融资",
+            "parentId": "金融理财",
+            "name": "众筹融资",
+            "type": "tag-value"
+        },
+        {
+            "id": "彩票",
+            "parentId": "金融理财",
+            "name": "彩票",
+            "type": "tag-value"
+        },
+        {
+            "id": "支付",
+            "parentId": "金融理财",
+            "name": "支付",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机银行",
+            "parentId": "金融理财",
+            "name": "手机银行",
+            "type": "tag-value"
+        },
+        {
+            "id": "传统券商证券",
+            "parentId": "金融理财",
+            "name": "传统券商证券",
+            "type": "tag-value"
+        },
+        {
+            "id": "P2P网贷",
+            "parentId": "金融理财",
+            "name": "P2P网贷",
+            "type": "tag-value"
+        },
+        {
+            "id": "记账",
+            "parentId": "金融理财",
+            "name": "记账",
+            "type": "tag-value"
+        },
+        {
+            "id": "第三方卡管理",
+            "parentId": "金融理财",
+            "name": "第三方卡管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网理财",
+            "parentId": "金融理财",
+            "name": "互联网理财",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融资讯",
+            "parentId": "金融理财",
+            "name": "金融资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "消费金融",
+            "parentId": "金融理财",
+            "name": "消费金融",
+            "type": "tag-value"
+        },
+        {
+            "id": "传统保险",
+            "parentId": "金融理财",
+            "name": "传统保险",
+            "type": "tag-value"
+        },
+        {
+            "id": "传统基金",
+            "parentId": "金融理财",
+            "name": "传统基金",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网证券",
+            "parentId": "金融理财",
+            "name": "互联网证券",
+            "type": "tag-value"
+        },
+        {
+            "id": "银行信用卡",
+            "parentId": "金融理财",
+            "name": "银行信用卡",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网保险",
+            "parentId": "金融理财",
+            "name": "互联网保险",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网基金",
+            "parentId": "金融理财",
+            "name": "互联网基金",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产",
+            "parentId": "应用类别",
+            "name": "房产",
+            "type": "tag"
+        },
+        {
+            "id": "租房",
+            "parentId": "房产",
+            "name": "租房",
+            "type": "tag-value"
+        },
+        {
+            "id": "业主服务",
+            "parentId": "房产",
+            "name": "业主服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产金融",
+            "parentId": "房产",
+            "name": "房产金融",
+            "type": "tag-value"
+        },
+        {
+            "id": "买卖租房",
+            "parentId": "房产",
+            "name": "买卖租房",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产经纪人",
+            "parentId": "房产",
+            "name": "房产经纪人",
+            "type": "tag-value"
+        },
+        {
+            "id": "海外房产",
+            "parentId": "房产",
+            "name": "海外房产",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴",
+            "parentId": "应用类别",
+            "name": "母婴",
+            "type": "tag"
+        },
+        {
+            "id": "怀孕备孕",
+            "parentId": "母婴",
+            "name": "怀孕备孕",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴用品类",
+            "parentId": "母婴",
+            "name": "母婴用品类",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴健康助手",
+            "parentId": "母婴",
+            "name": "母婴健康助手",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴实用工具",
+            "parentId": "母婴",
+            "name": "母婴实用工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴社区",
+            "parentId": "母婴",
+            "name": "母婴社区",
+            "type": "tag-value"
+        },
+        {
+            "id": "娱乐",
+            "parentId": "应用类别",
+            "name": "娱乐",
+            "type": "tag"
+        },
+        {
+            "id": "KTV",
+            "parentId": "娱乐",
+            "name": "KTV",
+            "type": "tag-value"
+        },
+        {
+            "id": "演出",
+            "parentId": "娱乐",
+            "name": "演出",
+            "type": "tag-value"
+        },
+        {
+            "id": "电影",
+            "parentId": "娱乐",
+            "name": "电影",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车",
+            "parentId": "应用类别",
+            "name": "汽车",
+            "type": "tag"
+        },
+        {
+            "id": "汽车资讯",
+            "parentId": "汽车",
+            "name": "汽车资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "买卖车",
+            "parentId": "汽车",
+            "name": "买卖车",
+            "type": "tag-value"
+        },
+        {
+            "id": "驾考摇号",
+            "parentId": "汽车",
+            "name": "驾考摇号",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车养护",
+            "parentId": "汽车",
+            "name": "汽车养护",
+            "type": "tag-value"
+        },
+        {
+            "id": "违章车险",
+            "parentId": "汽车",
+            "name": "违章车险",
+            "type": "tag-value"
+        },
+        {
+            "id": "加油油耗",
+            "parentId": "汽车",
+            "name": "加油油耗",
+            "type": "tag-value"
+        },
+        {
+            "id": "行车辅助",
+            "parentId": "汽车",
+            "name": "行车辅助",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合汽车服务",
+            "parentId": "汽车",
+            "name": "综合汽车服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "电动汽车服务",
+            "parentId": "汽车",
+            "name": "电动汽车服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "物流货运",
+            "parentId": "汽车",
+            "name": "物流货运",
+            "type": "tag-value"
+        },
+        {
+            "id": "个护美容",
+            "parentId": "应用类别",
+            "name": "个护美容",
+            "type": "tag"
+        },
+        {
+            "id": "美妆",
+            "parentId": "个护美容",
+            "name": "美妆",
+            "type": "tag-value"
+        },
+        {
+            "id": "医美",
+            "parentId": "个护美容",
+            "name": "医美",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能硬件",
+            "parentId": "应用类别",
+            "name": "智能硬件",
+            "type": "tag"
+        },
+        {
+            "id": "智能穿戴",
+            "parentId": "智能硬件",
+            "name": "智能穿戴",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能安防",
+            "parentId": "智能硬件",
+            "name": "智能安防",
+            "type": "tag-value"
+        },
+        {
+            "id": "扩展现实",
+            "parentId": "应用类别",
+            "name": "扩展现实",
+            "type": "tag"
+        },
+        {
+            "id": "VR（虚拟现实）",
+            "parentId": "扩展现实",
+            "name": "VR（虚拟现实）",
+            "type": "tag-value"
+        },
+        {
+            "id": "AR（增强现实）",
+            "parentId": "扩展现实",
+            "name": "AR（增强现实）",
+            "type": "tag-value"
+        },
+        {
+            "id": "人口属性",
+            "parentId": null,
+            "name": "人口属性"
+        },
+        {
+            "id": "性别",
+            "parentId": "人口属性",
+            "name": "性别",
+            "type": "tag"
+        },
+        {
+            "id": "男",
+            "parentId": "性别",
+            "name": "男",
+            "type": "tag-value"
+        },
+        {
+            "id": "女",
+            "parentId": "性别",
+            "name": "女",
+            "type": "tag-value"
+        },
+        {
+            "id": "身份职业",
+            "parentId": "人口属性",
+            "name": "身份职业",
+            "type": "tag"
+        },
+        {
+            "id": "大学生",
+            "parentId": "身份职业",
+            "name": "大学生",
+            "type": "tag-value"
+        },
+        {
+            "id": "医生",
+            "parentId": "身份职业",
+            "name": "医生",
+            "type": "tag-value"
+        },
+        {
+            "id": "教师",
+            "parentId": "身份职业",
+            "name": "教师",
+            "type": "tag-value"
+        },
+        {
+            "id": "司机",
+            "parentId": "身份职业",
+            "name": "司机",
+            "type": "tag-value"
+        },
+        {
+            "id": "快递员",
+            "parentId": "身份职业",
+            "name": "快递员",
+            "type": "tag-value"
+        },
+        {
+            "id": "婚育情况",
+            "parentId": "人口属性",
+            "name": "婚育情况",
+            "type": "tag"
+        },
+        {
+            "id": "已婚",
+            "parentId": "婚育情况",
+            "name": "已婚",
+            "type": "tag-value"
+        },
+        {
+            "id": "车辆情况",
+            "parentId": "人口属性",
+            "name": "车辆情况",
+            "type": "tag"
+        },
+        {
+            "id": "有车",
+            "parentId": "车辆情况",
+            "name": "有车",
+            "type": "tag-value"
+        },
+        {
+            "id": "人生阶段2.1",
+            "parentId": "人口属性",
+            "name": "人生阶段2.1",
+            "type": "tag"
+        },
+        {
+            "id": "17岁及以下",
+            "parentId": "人生阶段2.1",
+            "name": "17岁及以下",
+            "type": "tag-value"
+        },
+        {
+            "id": "18-24岁",
+            "parentId": "人生阶段2.1",
+            "name": "18-24岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "25-29岁",
+            "parentId": "人生阶段2.1",
+            "name": "25-29岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "30-34岁",
+            "parentId": "人生阶段2.1",
+            "name": "30-34岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "35-39岁",
+            "parentId": "人生阶段2.1",
+            "name": "35-39岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "40-44岁",
+            "parentId": "人生阶段2.1",
+            "name": "40-44岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "45-49岁",
+            "parentId": "人生阶段2.1",
+            "name": "45-49岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "50岁及以上",
+            "parentId": "人生阶段2.1",
+            "name": "50岁及以上",
+            "type": "tag-value"
+        },
+        {
+            "id": "消费偏好",
+            "parentId": null,
+            "name": "消费偏好"
+        },
+        {
+            "id": "消费品类",
+            "parentId": "消费偏好",
+            "name": "消费品类",
+            "type": "tag"
+        },
+        {
+            "id": "珠宝手表",
+            "parentId": "消费品类",
+            "name": "珠宝手表",
+            "type": "tag"
+        },
+        {
+            "id": "品牌手表",
+            "parentId": "珠宝手表",
+            "name": "品牌手表",
+            "type": "tag-value"
+        },
+        {
+            "id": "珠宝饰品",
+            "parentId": "珠宝手表",
+            "name": "珠宝饰品",
+            "type": "tag-value"
+        },
+        {
+            "id": "服饰鞋帽",
+            "parentId": "消费品类",
+            "name": "服饰鞋帽",
+            "type": "tag"
+        },
+        {
+            "id": "女装",
+            "parentId": "服饰鞋帽",
+            "name": "女装",
+            "type": "tag-value"
+        },
+        {
+            "id": "女鞋",
+            "parentId": "服饰鞋帽",
+            "name": "女鞋",
+            "type": "tag-value"
+        },
+        {
+            "id": "男装",
+            "parentId": "服饰鞋帽",
+            "name": "男装",
+            "type": "tag-value"
+        },
+        {
+            "id": "男鞋",
+            "parentId": "服饰鞋帽",
+            "name": "男鞋",
+            "type": "tag-value"
+        },
+        {
+            "id": "内衣",
+            "parentId": "服饰鞋帽",
+            "name": "内衣",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居服装",
+            "parentId": "服饰鞋帽",
+            "name": "家居服装",
+            "type": "tag-value"
+        },
+        {
+            "id": "配饰",
+            "parentId": "服饰鞋帽",
+            "name": "配饰",
+            "type": "tag-value"
+        },
+        {
+            "id": "童装",
+            "parentId": "服饰鞋帽",
+            "name": "童装",
+            "type": "tag-value"
+        },
+        {
+            "id": "童鞋",
+            "parentId": "服饰鞋帽",
+            "name": "童鞋",
+            "type": "tag-value"
+        },
+        {
+            "id": "集合店",
+            "parentId": "服饰鞋帽",
+            "name": "集合店",
+            "type": "tag-value"
+        },
+        {
+            "id": "奢侈品服饰",
+            "parentId": "服饰鞋帽",
+            "name": "奢侈品服饰",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居厨具",
+            "parentId": "消费品类",
+            "name": "家居厨具",
+            "type": "tag"
+        },
+        {
+            "id": "床上用品",
+            "parentId": "家居厨具",
+            "name": "床上用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居装饰",
+            "parentId": "家居厨具",
+            "name": "家居装饰",
+            "type": "tag-value"
+        },
+        {
+            "id": "卫浴产品",
+            "parentId": "家居厨具",
+            "name": "卫浴产品",
+            "type": "tag-value"
+        },
+        {
+            "id": "装修建材",
+            "parentId": "家居厨具",
+            "name": "装修建材",
+            "type": "tag-value"
+        },
+        {
+            "id": "家具",
+            "parentId": "家居厨具",
+            "name": "家具",
+            "type": "tag-value"
+        },
+        {
+            "id": "厨具",
+            "parentId": "家居厨具",
+            "name": "厨具",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐具",
+            "parentId": "家居厨具",
+            "name": "餐具",
+            "type": "tag-value"
+        },
+        {
+            "id": "茶具杯具",
+            "parentId": "家居厨具",
+            "name": "茶具杯具",
+            "type": "tag-value"
+        },
+        {
+            "id": "运动健康",
+            "parentId": "消费品类",
+            "name": "运动健康",
+            "type": "tag"
+        },
+        {
+            "id": "户外装备",
+            "parentId": "运动健康",
+            "name": "户外装备",
+            "type": "tag-value"
+        },
+        {
+            "id": "游泳用品",
+            "parentId": "运动健康",
+            "name": "游泳用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "健身器材",
+            "parentId": "运动健康",
+            "name": "健身器材",
+            "type": "tag-value"
+        },
+        {
+            "id": "骑行运动",
+            "parentId": "运动健康",
+            "name": "骑行运动",
+            "type": "tag-value"
+        },
+        {
+            "id": "垂钓用品",
+            "parentId": "运动健康",
+            "name": "垂钓用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "舞蹈",
+            "parentId": "运动健康",
+            "name": "舞蹈",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育用品",
+            "parentId": "运动健康",
+            "name": "体育用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "箱包",
+            "parentId": "消费品类",
+            "name": "箱包",
+            "type": "tag"
+        },
+        {
+            "id": "女包",
+            "parentId": "箱包",
+            "name": "女包",
+            "type": "tag-value"
+        },
+        {
+            "id": "男包",
+            "parentId": "箱包",
+            "name": "男包",
+            "type": "tag-value"
+        },
+        {
+            "id": "钱包",
+            "parentId": "箱包",
+            "name": "钱包",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅行箱",
+            "parentId": "箱包",
+            "name": "旅行箱",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴用品",
+            "parentId": "消费品类",
+            "name": "母婴用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "数码",
+            "parentId": "消费品类",
+            "name": "数码",
+            "type": "tag"
+        },
+        {
+            "id": "相机",
+            "parentId": "数码",
+            "name": "相机",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机",
+            "parentId": "数码",
+            "name": "手机",
+            "type": "tag-value"
+        },
+        {
+            "id": "数码配件",
+            "parentId": "数码",
+            "name": "数码配件",
+            "type": "tag-value"
+        },
+        {
+            "id": "电脑",
+            "parentId": "数码",
+            "name": "电脑",
+            "type": "tag-value"
+        },
+        {
+            "id": "耳机音响",
+            "parentId": "数码",
+            "name": "耳机音响",
+            "type": "tag-value"
+        },
+        {
+            "id": "数码卖场",
+            "parentId": "数码",
+            "name": "数码卖场",
+            "type": "tag-value"
+        },
+        {
+            "id": "文化教育",
+            "parentId": "消费品类",
+            "name": "文化教育",
+            "type": "tag"
+        },
+        {
+            "id": "办公文具",
+            "parentId": "文化教育",
+            "name": "办公文具",
+            "type": "tag-value"
+        },
+        {
+            "id": "工艺收藏",
+            "parentId": "文化教育",
+            "name": "工艺收藏",
+            "type": "tag-value"
+        },
+        {
+            "id": "儿童玩具",
+            "parentId": "文化教育",
+            "name": "儿童玩具",
+            "type": "tag-value"
+        },
+        {
+            "id": "书店",
+            "parentId": "文化教育",
+            "name": "书店",
+            "type": "tag-value"
+        },
+        {
+            "id": "乐器行",
+            "parentId": "文化教育",
+            "name": "乐器行",
+            "type": "tag-value"
+        },
+        {
+            "id": "化妆品",
+            "parentId": "消费品类",
+            "name": "化妆品",
+            "type": "tag"
+        },
+        {
+            "id": "香氛精油",
+            "parentId": "化妆品",
+            "name": "香氛精油",
+            "type": "tag-value"
+        },
+        {
+            "id": "彩妆",
+            "parentId": "化妆品",
+            "name": "彩妆",
+            "type": "tag-value"
+        },
+        {
+            "id": "护肤",
+            "parentId": "化妆品",
+            "name": "护肤",
+            "type": "tag-value"
+        },
+        {
+            "id": "假发",
+            "parentId": "化妆品",
+            "name": "假发",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐饮",
+            "parentId": "消费品类",
+            "name": "餐饮",
+            "type": "tag"
+        },
+        {
+            "id": "快餐简餐",
+            "parentId": "餐饮",
+            "name": "快餐简餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "日料",
+            "parentId": "餐饮",
+            "name": "日料",
+            "type": "tag-value"
+        },
+        {
+            "id": "西餐正餐",
+            "parentId": "餐饮",
+            "name": "西餐正餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "咖啡水吧",
+            "parentId": "餐饮",
+            "name": "咖啡水吧",
+            "type": "tag-value"
+        },
+        {
+            "id": "零食小吃",
+            "parentId": "餐饮",
+            "name": "零食小吃",
+            "type": "tag-value"
+        },
+        {
+            "id": "韩食",
+            "parentId": "餐饮",
+            "name": "韩食",
+            "type": "tag-value"
+        },
+        {
+            "id": "中餐正餐",
+            "parentId": "餐饮",
+            "name": "中餐正餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "面包甜点",
+            "parentId": "餐饮",
+            "name": "面包甜点",
+            "type": "tag-value"
+        },
+        {
+            "id": "火锅涮锅",
+            "parentId": "餐饮",
+            "name": "火锅涮锅",
+            "type": "tag-value"
+        },
+        {
+            "id": "自助餐",
+            "parentId": "餐饮",
+            "name": "自助餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "茶座",
+            "parentId": "餐饮",
+            "name": "茶座",
+            "type": "tag-value"
+        },
+        {
+            "id": "家用电器",
+            "parentId": "消费品类",
+            "name": "家用电器",
+            "type": "tag"
+        },
+        {
+            "id": "小家电",
+            "parentId": "家用电器",
+            "name": "小家电",
+            "type": "tag-value"
+        },
+        {
+            "id": "厨房电器",
+            "parentId": "家用电器",
+            "name": "厨房电器",
+            "type": "tag-value"
+        },
+        {
+            "id": "大家电",
+            "parentId": "家用电器",
+            "name": "大家电",
+            "type": "tag-value"
+        },
+        {
+            "id": "家电卖场",
+            "parentId": "家用电器",
+            "name": "家电卖场",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活服务",
+            "parentId": "消费品类",
+            "name": "生活服务",
+            "type": "tag"
+        },
+        {
+            "id": "快照冲印",
+            "parentId": "生活服务",
+            "name": "快照冲印",
+            "type": "tag-value"
+        },
+        {
+            "id": "花店或水果铺",
+            "parentId": "生活服务",
+            "name": "花店或水果铺",
+            "type": "tag-value"
+        },
+        {
+            "id": "药店",
+            "parentId": "生活服务",
+            "name": "药店",
+            "type": "tag-value"
+        },
+        {
+            "id": "保健品",
+            "parentId": "生活服务",
+            "name": "保健品",
+            "type": "tag-value"
+        },
+        {
+            "id": "皮具保养",
+            "parentId": "生活服务",
+            "name": "皮具保养",
+            "type": "tag-value"
+        },
+        {
+            "id": "图文快印",
+            "parentId": "生活服务",
+            "name": "图文快印",
+            "type": "tag-value"
+        },
+        {
+            "id": "邮局",
+            "parentId": "生活服务",
+            "name": "邮局",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅行社",
+            "parentId": "生活服务",
+            "name": "旅行社",
+            "type": "tag-value"
+        },
+        {
+            "id": "眼镜店",
+            "parentId": "生活服务",
+            "name": "眼镜店",
+            "type": "tag-value"
+        },
+        {
+            "id": "快递公司",
+            "parentId": "生活服务",
+            "name": "快递公司",
+            "type": "tag-value"
+        },
+        {
+            "id": "结婚",
+            "parentId": "消费品类",
+            "name": "结婚",
+            "type": "tag-value"
+        },
+        {
+            "id": "亲子",
+            "parentId": "消费品类",
+            "name": "亲子",
+            "type": "tag"
+        },
+        {
+            "id": "亲子教育",
+            "parentId": "亲子",
+            "name": "亲子教育",
+            "type": "tag-value"
+        },
+        {
+            "id": "月子中心",
+            "parentId": "亲子",
+            "name": "月子中心",
+            "type": "tag-value"
+        },
+        {
+            "id": "亲子游乐",
+            "parentId": "亲子",
+            "name": "亲子游乐",
+            "type": "tag-value"
+        },
+        {
+            "id": "儿童用品",
+            "parentId": "亲子",
+            "name": "儿童用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "培训机构",
+            "parentId": "消费品类",
+            "name": "培训机构",
+            "type": "tag"
+        },
+        {
+            "id": "考试培训",
+            "parentId": "培训机构",
+            "name": "考试培训",
+            "type": "tag-value"
+        },
+        {
+            "id": "语言培训",
+            "parentId": "培训机构",
+            "name": "语言培训",
+            "type": "tag-value"
+        },
+        {
+            "id": "消费定位",
+            "parentId": "消费偏好",
+            "name": "消费定位",
+            "type": "tag"
+        },
+        {
+            "id": "中端品牌",
+            "parentId": "消费定位",
+            "name": "中端品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "高端品牌",
+            "parentId": "消费定位",
+            "name": "高端品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "大众品牌",
+            "parentId": "消费定位",
+            "name": "大众品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "奢侈品牌",
+            "parentId": "消费定位",
+            "name": "奢侈品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "品牌国家地区",
+            "parentId": "消费偏好",
+            "name": "品牌国家地区",
+            "type": "tag"
+        },
+        {
+            "id": "瑞士",
+            "parentId": "品牌国家地区",
+            "name": "瑞士",
+            "type": "tag-value"
+        },
+        {
+            "id": "法国",
+            "parentId": "品牌国家地区",
+            "name": "法国",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国香港",
+            "parentId": "品牌国家地区",
+            "name": "中国香港",
+            "type": "tag-value"
+        },
+        {
+            "id": "日本",
+            "parentId": "品牌国家地区",
+            "name": "日本",
+            "type": "tag-value"
+        },
+        {
+            "id": "美国",
+            "parentId": "品牌国家地区",
+            "name": "美国",
+            "type": "tag-value"
+        },
+        {
+            "id": "德国",
+            "parentId": "品牌国家地区",
+            "name": "德国",
+            "type": "tag-value"
+        },
+        {
+            "id": "瑞典",
+            "parentId": "品牌国家地区",
+            "name": "瑞典",
+            "type": "tag-value"
+        },
+        {
+            "id": "意大利",
+            "parentId": "品牌国家地区",
+            "name": "意大利",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国大陆",
+            "parentId": "品牌国家地区",
+            "name": "中国大陆",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国台湾",
+            "parentId": "品牌国家地区",
+            "name": "中国台湾",
+            "type": "tag-value"
+        },
+        {
+            "id": "加拿大",
+            "parentId": "品牌国家地区",
+            "name": "加拿大",
+            "type": "tag-value"
+        },
+        {
+            "id": "英国",
+            "parentId": "品牌国家地区",
+            "name": "英国",
+            "type": "tag-value"
+        },
+        {
+            "id": "韩国",
+            "parentId": "品牌国家地区",
+            "name": "韩国",
+            "type": "tag-value"
+        },
+        {
+            "id": "奥地利",
+            "parentId": "品牌国家地区",
+            "name": "奥地利",
+            "type": "tag-value"
+        },
+        {
+            "id": "西班牙",
+            "parentId": "品牌国家地区",
+            "name": "西班牙",
+            "type": "tag-value"
+        },
+        {
+            "id": "挪威",
+            "parentId": "品牌国家地区",
+            "name": "挪威",
+            "type": "tag-value"
+        },
+        {
+            "id": "澳大利亚",
+            "parentId": "品牌国家地区",
+            "name": "澳大利亚",
+            "type": "tag-value"
+        },
+        {
+            "id": "葡萄牙",
+            "parentId": "品牌国家地区",
+            "name": "葡萄牙",
+            "type": "tag-value"
+        },
+        {
+            "id": "新加坡",
+            "parentId": "品牌国家地区",
+            "name": "新加坡",
+            "type": "tag-value"
+        },
+        {
+            "id": "泰国",
+            "parentId": "品牌国家地区",
+            "name": "泰国",
+            "type": "tag-value"
+        },
+        {
+            "id": "比利时",
+            "parentId": "品牌国家地区",
+            "name": "比利时",
+            "type": "tag-value"
+        },
+        {
+            "id": "丹麦",
+            "parentId": "品牌国家地区",
+            "name": "丹麦",
+            "type": "tag-value"
+        },
+        {
+            "id": "希腊",
+            "parentId": "品牌国家地区",
+            "name": "希腊",
+            "type": "tag-value"
+        },
+        {
+            "id": "荷兰",
+            "parentId": "品牌国家地区",
+            "name": "荷兰",
+            "type": "tag-value"
+        },
+        {
+            "id": "拉脱维亚",
+            "parentId": "品牌国家地区",
+            "name": "拉脱维亚",
+            "type": "tag-value"
+        },
+        {
+            "id": "巴西",
+            "parentId": "品牌国家地区",
+            "name": "巴西",
+            "type": "tag-value"
+        },
+        {
+            "id": "马来西亚",
+            "parentId": "品牌国家地区",
+            "name": "马来西亚",
+            "type": "tag-value"
+        },
+        {
+            "id": "芬兰",
+            "parentId": "品牌国家地区",
+            "name": "芬兰",
+            "type": "tag-value"
+        },
+        {
+            "id": "菲律宾",
+            "parentId": "品牌国家地区",
+            "name": "菲律宾",
+            "type": "tag-value"
+        },
+        {
+            "id": "地理位置",
+            "parentId": null,
+            "name": "地理位置"
+        },
+        {
+            "id": "休闲场所",
+            "parentId": "地理位置",
+            "name": "休闲场所",
+            "type": "tag"
+        },
+        {
+            "id": "咖啡店",
+            "parentId": "休闲场所",
+            "name": "咖啡店",
+            "type": "tag-value"
+        },
+        {
+            "id": "电影院",
+            "parentId": "休闲场所",
+            "name": "电影院",
+            "type": "tag-value"
+        },
+        {
+            "id": "美容美甲",
+            "parentId": "休闲场所",
+            "name": "美容美甲",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物店",
+            "parentId": "休闲场所",
+            "name": "宠物店",
+            "type": "tag-value"
+        },
+        {
+            "id": "茶室",
+            "parentId": "休闲场所",
+            "name": "茶室",
+            "type": "tag-value"
+        },
+        {
+            "id": "摄影",
+            "parentId": "休闲场所",
+            "name": "摄影",
+            "type": "tag-value"
+        },
+        {
+            "id": "轰趴馆",
+            "parentId": "休闲场所",
+            "name": "轰趴馆",
+            "type": "tag-value"
+        },
+        {
+            "id": "酒吧",
+            "parentId": "休闲场所",
+            "name": "酒吧",
+            "type": "tag-value"
+        },
+        {
+            "id": "洗浴足疗",
+            "parentId": "休闲场所",
+            "name": "洗浴足疗",
+            "type": "tag-value"
+        },
+        {
+            "id": "网吧网咖",
+            "parentId": "休闲场所",
+            "name": "网吧网咖",
+            "type": "tag-value"
+        },
+        {
+            "id": "棋牌室",
+            "parentId": "休闲场所",
+            "name": "棋牌室",
+            "type": "tag-value"
+        },
+        {
+            "id": "台球厅",
+            "parentId": "休闲场所",
+            "name": "台球厅",
+            "type": "tag-value"
+        },
+        {
+            "id": "购物场所",
+            "parentId": "地理位置",
+            "name": "购物场所",
+            "type": "tag"
+        },
+        {
+            "id": "线下购物",
+            "parentId": "地理位置",
+            "name": "线下购物",
+            "type": "tag"
+        },
+        {
+            "id": "购物中心",
+            "parentId": "线下购物",
+            "name": "购物中心",
+            "type": "tag-value"
+        },
+        {
+            "id": "超市",
+            "parentId": "线下购物",
+            "name": "超市",
+            "type": "tag-value"
+        },
+        {
+            "id": "便利店",
+            "parentId": "购物场所",
+            "name": "便利店",
+            "type": "tag-value"
+        },
+        {
+            "id": "百货商场",
+            "parentId": "购物场所",
+            "name": "百货商场",
+            "type": "tag-value"
+        },
+        {
+            "id": "酒店",
+            "parentId": "地理位置",
+            "name": "酒店",
+            "type": "tag"
+        },
+        {
+            "id": "五星级酒店",
+            "parentId": "酒店",
+            "name": "五星级酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "四星级酒店",
+            "parentId": "酒店",
+            "name": "四星级酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "经济型连锁酒店",
+            "parentId": "酒店",
+            "name": "经济型连锁酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "三星及以下酒店",
+            "parentId": "酒店",
+            "name": "三星及以下酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "交通枢纽",
+            "parentId": "地理位置",
+            "name": "交通枢纽",
+            "type": "tag"
+        },
+        {
+            "id": "飞机场",
+            "parentId": "交通枢纽",
+            "name": "飞机场",
+            "type": "tag-value"
+        },
+        {
+            "id": "长途汽车站",
+            "parentId": "交通枢纽",
+            "name": "长途汽车站",
+            "type": "tag-value"
+        },
+        {
+            "id": "火车站",
+            "parentId": "交通枢纽",
+            "name": "火车站",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游景区",
+            "parentId": "地理位置",
+            "name": "旅游景区",
+            "type": "tag"
+        },
+        {
+            "id": "景区",
+            "parentId": "旅游景区",
+            "name": "景区",
+            "type": "tag-value"
+        },
+        {
+            "id": "公园",
+            "parentId": "旅游景区",
+            "name": "公园",
+            "type": "tag-value"
+        },
+        {
+            "id": "博物馆",
+            "parentId": "旅游景区",
+            "name": "博物馆",
+            "type": "tag-value"
+        },
+        {
+            "id": "游乐场",
+            "parentId": "旅游景区",
+            "name": "游乐场",
+            "type": "tag-value"
+        },
+        {
+            "id": "动物园",
+            "parentId": "旅游景区",
+            "name": "动物园",
+            "type": "tag-value"
+        },
+        {
+            "id": "植物园",
+            "parentId": "旅游景区",
+            "name": "植物园",
+            "type": "tag-value"
+        },
+        {
+            "id": "科教文化",
+            "parentId": "地理位置",
+            "name": "科教文化",
+            "type": "tag"
+        },
+        {
+            "id": "大学",
+            "parentId": "科教文化",
+            "name": "大学",
+            "type": "tag"
+        },
+        {
+            "id": "高等院校",
+            "parentId": "大学",
+            "name": "高等院校",
+            "type": "tag-value"
+        },
+        {
+            "id": "职业技术学校",
+            "parentId": "大学",
+            "name": "职业技术学校",
+            "type": "tag-value"
+        },
+        {
+            "id": "中学",
+            "parentId": "科教文化",
+            "name": "中学",
+            "type": "tag-value"
+        },
+        {
+            "id": "小学",
+            "parentId": "科教文化",
+            "name": "小学",
+            "type": "tag-value"
+        },
+        {
+            "id": "学前教育",
+            "parentId": "科教文化",
+            "name": "学前教育",
+            "type": "tag-value"
+        },
+        {
+            "id": "艺术兴趣",
+            "parentId": "科教文化",
+            "name": "艺术兴趣",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融服务",
+            "parentId": "地理位置",
+            "name": "金融服务",
+            "type": "tag"
+        },
+        {
+            "id": "银行",
+            "parentId": "金融服务",
+            "name": "银行",
+            "type": "tag-value"
+        },
+        {
+            "id": "证券",
+            "parentId": "金融服务",
+            "name": "证券",
+            "type": "tag-value"
+        },
+        {
+            "id": "保险",
+            "parentId": "金融服务",
+            "name": "保险",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗健康",
+            "parentId": "地理位置",
+            "name": "医疗健康",
+            "type": "tag"
+        },
+        {
+            "id": "医院",
+            "parentId": "医疗健康",
+            "name": "医院",
+            "type": "tag-value"
+        },
+        {
+            "id": "运动场所",
+            "parentId": "地理位置",
+            "name": "运动场所",
+            "type": "tag"
+        },
+        {
+            "id": "滑雪场",
+            "parentId": "运动场所",
+            "name": "滑雪场",
+            "type": "tag-value"
+        },
+        {
+            "id": "高尔夫球会",
+            "parentId": "运动场所",
+            "name": "高尔夫球会",
+            "type": "tag-value"
+        },
+        {
+            "id": "健身房",
+            "parentId": "运动场所",
+            "name": "健身房",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车相关",
+            "parentId": "地理位置",
+            "name": "汽车相关",
+            "type": "tag"
+        },
+        {
+            "id": "4S店",
+            "parentId": "汽车相关",
+            "name": "4S店",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车服务",
+            "parentId": "汽车相关",
+            "name": "汽车服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车维修",
+            "parentId": "汽车相关",
+            "name": "汽车维修",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏深度标签",
+            "parentId": null,
+            "name": "游戏深度标签"
+        },
+        {
+            "id": "游戏付费意愿",
+            "parentId": "游戏深度标签",
+            "name": "游戏付费意愿",
+            "type": "tag"
+        },
+        {
+            "id": "高（有过付费行为）",
+            "parentId": "游戏付费意愿",
+            "name": "高（有过付费行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏付费额度",
+            "parentId": "游戏深度标签",
+            "name": "游戏付费额度",
+            "type": "tag"
+        },
+        {
+            "id": "100以下（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "100以下（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "100-500（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "100-500（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "500-1000（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "500-1000（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "1000-5000（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "1000-5000（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "5000以上（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "5000以上（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏频度",
+            "parentId": "游戏深度标签",
+            "name": "游戏频度",
+            "type": "tag"
+        },
+        {
+            "id": "超高频（连续七天以上游戏行为）",
+            "parentId": "游戏频度",
+            "name": "超高频（连续七天以上游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "高频（连续七天有游戏行为）",
+            "parentId": "游戏频度",
+            "name": "高频（连续七天有游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "中频（连续三天有游戏行为）",
+            "parentId": "游戏频度",
+            "name": "中频（连续三天有游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "低频（仅最近一天有游戏行为）",
+            "parentId": "游戏频度",
+            "name": "低频（仅最近一天有游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏安装",
+            "parentId": "游戏深度标签",
+            "name": "游戏安装",
+            "type": "tag"
+        },
+        {
+            "id": "高安装（安装超过7款游戏）",
+            "parentId": "游戏安装",
+            "name": "高安装（安装超过7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "中安装（安装3-7款游戏）",
+            "parentId": "游戏安装",
+            "name": "中安装（安装3-7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "低安装（仅安装1-2款游戏）",
+            "parentId": "游戏安装",
+            "name": "低安装（仅安装1-2款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏活跃",
+            "parentId": "游戏深度标签",
+            "name": "游戏活跃",
+            "type": "tag"
+        },
+        {
+            "id": "高活跃（近30天玩过7款游戏）",
+            "parentId": "游戏活跃",
+            "name": "高活跃（近30天玩过7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "中活跃（近30天玩过3-7款游戏）",
+            "parentId": "游戏活跃",
+            "name": "中活跃（近30天玩过3-7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "低活跃（近30天玩过1-2款游戏）",
+            "parentId": "游戏活跃",
+            "name": "低活跃（近30天玩过1-2款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "行业标签",
+            "parentId": null,
+            "name": "行业标签"
+        },
+        {
+            "id": "母婴人群",
+            "parentId": "行业标签",
+            "name": "母婴人群",
+            "type": "tag"
+        },
+        {
+            "id": "准备要娃",
+            "parentId": "母婴人群",
+            "name": "准备要娃",
+            "type": "tag-value"
+        },
+        {
+            "id": "家有宝宝",
+            "parentId": "母婴人群",
+            "name": "家有宝宝",
+            "type": "tag"
+        },
+        {
+            "id": "育儿阶段",
+            "parentId": "家有宝宝",
+            "name": "育儿阶段",
+            "type": "tag-value"
+        },
+        {
+            "id": "家有大宝宝",
+            "parentId": "家有宝宝",
+            "name": "家有大宝宝",
+            "type": "tag-value"
+        },
+        {
+            "id": "家有小宝宝",
+            "parentId": "家有宝宝",
+            "name": "家有小宝宝",
+            "type": "tag-value"
+        },
+        {
+            "id": "孕婴童",
+            "parentId": "母婴人群",
+            "name": "孕婴童",
+            "type": "tag-value"
+        },
+        {
+            "id": "家庭结构",
+            "parentId": "行业标签",
+            "name": "家庭结构",
+            "type": "tag"
+        },
+        {
+            "id": "青年大学生",
+            "parentId": "家庭结构",
+            "name": "青年大学生",
+            "type": "tag-value"
+        },
+        {
+            "id": "小小太阳（有0-6岁小孩）",
+            "parentId": "家庭结构",
+            "name": "小小太阳（有0-6岁小孩）",
+            "type": "tag-value"
+        },
+        {
+            "id": "小太阳（有7-17岁小孩）",
+            "parentId": "家庭结构",
+            "name": "小太阳（有7-17岁小孩）",
+            "type": "tag-value"
+        },
+        {
+            "id": "小太阳",
+            "parentId": "家庭结构",
+            "name": "小太阳",
+            "type": "tag"
+        },
+        {
+            "id": "有7-12岁孩童家庭",
+            "parentId": "小太阳",
+            "name": "有7-12岁孩童家庭",
+            "type": "tag-value"
+        },
+        {
+            "id": "营销人群",
+            "parentId": "行业标签",
+            "name": "营销人群"
+        },
+        {
+            "id": "金融营销人群",
+            "parentId": "营销人群",
+            "name": "金融营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "金融兴趣人群",
+            "parentId": "金融营销人群",
+            "name": "金融兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融触达人群",
+            "parentId": "金融营销人群",
+            "name": "金融触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏营销人群",
+            "parentId": "营销人群",
+            "name": "游戏营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "游戏兴趣人群",
+            "parentId": "游戏营销人群",
+            "name": "游戏兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏触达人群",
+            "parentId": "游戏营销人群",
+            "name": "游戏触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "电商营销人群",
+            "parentId": "营销人群",
+            "name": "电商营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "电商兴趣人群",
+            "parentId": "电商营销人群",
+            "name": "电商兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "电商触达人群",
+            "parentId": "电商营销人群",
+            "name": "电商触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "社交营销人群",
+            "parentId": "营销人群",
+            "name": "社交营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "社交兴趣人群",
+            "parentId": "社交营销人群",
+            "name": "社交兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "社交触达人群",
+            "parentId": "社交营销人群",
+            "name": "社交触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游营销人群",
+            "parentId": "营销人群",
+            "name": "旅游营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "旅游兴趣人群",
+            "parentId": "旅游营销人群",
+            "name": "旅游兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游触达人群",
+            "parentId": "旅游营销人群",
+            "name": "旅游触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "出行营销人群",
+            "parentId": "营销人群",
+            "name": "出行营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "出行兴趣人群",
+            "parentId": "出行营销人群",
+            "name": "出行兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "出行触达人群",
+            "parentId": "出行营销人群",
+            "name": "出行触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育营销人群",
+            "parentId": "营销人群",
+            "name": "教育营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "教育兴趣人群",
+            "parentId": "教育营销人群",
+            "name": "教育兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育触达人群",
+            "parentId": "教育营销人群",
+            "name": "教育触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读营销人群",
+            "parentId": "营销人群",
+            "name": "阅读营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "阅读兴趣人群",
+            "parentId": "阅读营销人群",
+            "name": "阅读兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读触达人群",
+            "parentId": "阅读营销人群",
+            "name": "阅读触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐饮营销人群",
+            "parentId": "营销人群",
+            "name": "餐饮营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "餐饮兴趣人群",
+            "parentId": "餐饮营销人群",
+            "name": "餐饮兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐饮触达人群",
+            "parentId": "餐饮营销人群",
+            "name": "餐饮触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴营销人群",
+            "parentId": "营销人群",
+            "name": "母婴营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "母婴兴趣人群",
+            "parentId": "母婴营销人群",
+            "name": "母婴兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴触达人群",
+            "parentId": "母婴营销人群",
+            "name": "母婴触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗营销人群",
+            "parentId": "营销人群",
+            "name": "医疗营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "医疗兴趣人群",
+            "parentId": "医疗营销人群",
+            "name": "医疗兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗触达人群",
+            "parentId": "医疗营销人群",
+            "name": "医疗触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活营销人群",
+            "parentId": "营销人群",
+            "name": "生活营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "生活兴趣人群",
+            "parentId": "生活营销人群",
+            "name": "生活兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活触达人群",
+            "parentId": "生活营销人群",
+            "name": "生活触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车营销人群",
+            "parentId": "营销人群",
+            "name": "汽车营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "汽车兴趣人群",
+            "parentId": "汽车营销人群",
+            "name": "汽车兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车触达人群",
+            "parentId": "汽车营销人群",
+            "name": "汽车触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "美妆营销人群",
+            "parentId": "营销人群",
+            "name": "美妆营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "美妆兴趣人群",
+            "parentId": "美妆营销人群",
+            "name": "美妆兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "美妆触达人群",
+            "parentId": "美妆营销人群",
+            "name": "美妆触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康营销人群",
+            "parentId": "营销人群",
+            "name": "健康营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "健康兴趣人群",
+            "parentId": "健康营销人群",
+            "name": "健康兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康触达人群",
+            "parentId": "健康营销人群",
+            "name": "健康触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "新闻营销人群",
+            "parentId": "营销人群",
+            "name": "新闻营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "新闻兴趣人群",
+            "parentId": "新闻营销人群",
+            "name": "新闻兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "新闻触达人群",
+            "parentId": "新闻营销人群",
+            "name": "新闻触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "视频营销人群",
+            "parentId": "营销人群",
+            "name": "视频营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "视频兴趣人群",
+            "parentId": "视频营销人群",
+            "name": "视频兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "视频触达人群",
+            "parentId": "视频营销人群",
+            "name": "视频触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐营销人群",
+            "parentId": "营销人群",
+            "name": "音乐营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "音乐兴趣人群",
+            "parentId": "音乐营销人群",
+            "name": "音乐兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐触达人群",
+            "parentId": "音乐营销人群",
+            "name": "音乐触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产营销人群",
+            "parentId": "营销人群",
+            "name": "房产营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "房产兴趣人群",
+            "parentId": "房产营销人群",
+            "name": "房产兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产触达人群",
+            "parentId": "房产营销人群",
+            "name": "房产触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "商旅人群",
+            "parentId": "行业标签",
+            "name": "商旅人群",
+            "type": "tag"
+        },
+        {
+            "id": "境内商旅人群30天",
+            "parentId": "商旅人群",
+            "name": "境内商旅人群30天",
+            "type": "tag-value"
+        },
+        {
+            "id": "境外商旅人群30天",
+            "parentId": "商旅人群",
+            "name": "境外商旅人群30天",
+            "type": "tag-value"
+        },
+        {
+            "id": "境内商旅人群90天",
+            "parentId": "商旅人群",
+            "name": "境内商旅人群90天",
+            "type": "tag-value"
+        },
+        {
+            "id": "境外商旅人群90天",
+            "parentId": "商旅人群",
+            "name": "境外商旅人群90天",
+            "type": "tag-value"
+        }
+    ],
+    "tagCategoryList": [
+        {
+            "id": "游戏偏好",
+            "parentId": null,
+            "name": "游戏偏好"
+        },
+        {
+            "id": "应用兴趣",
+            "parentId": null,
+            "name": "应用兴趣"
+        },
+        {
+            "id": "人口属性",
+            "parentId": null,
+            "name": "人口属性"
+        },
+        {
+            "id": "消费偏好",
+            "parentId": null,
+            "name": "消费偏好"
+        },
+        {
+            "id": "地理位置",
+            "parentId": null,
+            "name": "地理位置"
+        },
+        {
+            "id": "游戏深度标签",
+            "parentId": null,
+            "name": "游戏深度标签"
+        },
+        {
+            "id": "行业标签",
+            "parentId": null,
+            "name": "行业标签"
+        },
+        {
+            "id": "营销人群",
+            "parentId": "行业标签",
+            "name": "营销人群"
+        }
+    ],
+    "tagList": [
+        {
+            "id": "游戏类型",
+            "parentId": "游戏偏好",
+            "name": "游戏类型",
+            "type": "tag"
+        },
+        {
+            "id": "休闲时间",
+            "parentId": "游戏类型",
+            "name": "休闲时间",
+            "type": "tag"
+        },
+        {
+            "id": "跑酷竞速",
+            "parentId": "游戏类型",
+            "name": "跑酷竞速",
+            "type": "tag"
+        },
+        {
+            "id": "宝石消除",
+            "parentId": "游戏类型",
+            "name": "宝石消除",
+            "type": "tag"
+        },
+        {
+            "id": "网络游戏",
+            "parentId": "游戏类型",
+            "name": "网络游戏",
+            "type": "tag"
+        },
+        {
+            "id": "动作射击",
+            "parentId": "游戏类型",
+            "name": "动作射击",
+            "type": "tag"
+        },
+        {
+            "id": "扑克棋牌",
+            "parentId": "游戏类型",
+            "name": "扑克棋牌",
+            "type": "tag"
+        },
+        {
+            "id": "儿童益智",
+            "parentId": "游戏类型",
+            "name": "儿童益智",
+            "type": "tag"
+        },
+        {
+            "id": "塔防守卫",
+            "parentId": "游戏类型",
+            "name": "塔防守卫",
+            "type": "tag"
+        },
+        {
+            "id": "体育格斗",
+            "parentId": "游戏类型",
+            "name": "体育格斗",
+            "type": "tag"
+        },
+        {
+            "id": "角色扮演",
+            "parentId": "游戏类型",
+            "name": "角色扮演",
+            "type": "tag"
+        },
+        {
+            "id": "经营策略",
+            "parentId": "游戏类型",
+            "name": "经营策略",
+            "type": "tag"
+        },
+        {
+            "id": "养成类",
+            "parentId": "游戏类型",
+            "name": "养成类",
+            "type": "tag"
+        },
+        {
+            "id": "游戏题材",
+            "parentId": "游戏偏好",
+            "name": "游戏题材",
+            "type": "tag"
+        },
+        {
+            "id": "美术风格",
+            "parentId": "游戏偏好",
+            "name": "美术风格",
+            "type": "tag"
+        },
+        {
+            "id": "应用类别",
+            "parentId": "应用兴趣",
+            "name": "应用类别",
+            "type": "tag"
+        },
+        {
+            "id": "网购",
+            "parentId": "应用类别",
+            "name": "网购",
+            "type": "tag"
+        },
+        {
+            "id": "教育",
+            "parentId": "应用类别",
+            "name": "教育",
+            "type": "tag"
+        },
+        {
+            "id": "阅读",
+            "parentId": "应用类别",
+            "name": "阅读",
+            "type": "tag"
+        },
+        {
+            "id": "资讯",
+            "parentId": "应用类别",
+            "name": "资讯",
+            "type": "tag"
+        },
+        {
+            "id": "社交",
+            "parentId": "应用类别",
+            "name": "社交",
+            "type": "tag"
+        },
+        {
+            "id": "通讯",
+            "parentId": "应用类别",
+            "name": "通讯",
+            "type": "tag"
+        },
+        {
+            "id": "影音",
+            "parentId": "应用类别",
+            "name": "影音",
+            "type": "tag"
+        },
+        {
+            "id": "商旅出行",
+            "parentId": "应用类别",
+            "name": "商旅出行",
+            "type": "tag"
+        },
+        {
+            "id": "家居",
+            "parentId": "应用类别",
+            "name": "家居",
+            "type": "tag"
+        },
+        {
+            "id": "健康",
+            "parentId": "应用类别",
+            "name": "健康",
+            "type": "tag"
+        },
+        {
+            "id": "生活",
+            "parentId": "应用类别",
+            "name": "生活",
+            "type": "tag"
+        },
+        {
+            "id": "工作",
+            "parentId": "应用类别",
+            "name": "工作",
+            "type": "tag"
+        },
+        {
+            "id": "手机工具",
+            "parentId": "应用类别",
+            "name": "手机工具",
+            "type": "tag"
+        },
+        {
+            "id": "金融理财",
+            "parentId": "应用类别",
+            "name": "金融理财",
+            "type": "tag"
+        },
+        {
+            "id": "房产",
+            "parentId": "应用类别",
+            "name": "房产",
+            "type": "tag"
+        },
+        {
+            "id": "母婴",
+            "parentId": "应用类别",
+            "name": "母婴",
+            "type": "tag"
+        },
+        {
+            "id": "娱乐",
+            "parentId": "应用类别",
+            "name": "娱乐",
+            "type": "tag"
+        },
+        {
+            "id": "汽车",
+            "parentId": "应用类别",
+            "name": "汽车",
+            "type": "tag"
+        },
+        {
+            "id": "个护美容",
+            "parentId": "应用类别",
+            "name": "个护美容",
+            "type": "tag"
+        },
+        {
+            "id": "智能硬件",
+            "parentId": "应用类别",
+            "name": "智能硬件",
+            "type": "tag"
+        },
+        {
+            "id": "扩展现实",
+            "parentId": "应用类别",
+            "name": "扩展现实",
+            "type": "tag"
+        },
+        {
+            "id": "性别",
+            "parentId": "人口属性",
+            "name": "性别",
+            "type": "tag"
+        },
+        {
+            "id": "身份职业",
+            "parentId": "人口属性",
+            "name": "身份职业",
+            "type": "tag"
+        },
+        {
+            "id": "婚育情况",
+            "parentId": "人口属性",
+            "name": "婚育情况",
+            "type": "tag"
+        },
+        {
+            "id": "车辆情况",
+            "parentId": "人口属性",
+            "name": "车辆情况",
+            "type": "tag"
+        },
+        {
+            "id": "人生阶段2.1",
+            "parentId": "人口属性",
+            "name": "人生阶段2.1",
+            "type": "tag"
+        },
+        {
+            "id": "消费品类",
+            "parentId": "消费偏好",
+            "name": "消费品类",
+            "type": "tag"
+        },
+        {
+            "id": "珠宝手表",
+            "parentId": "消费品类",
+            "name": "珠宝手表",
+            "type": "tag"
+        },
+        {
+            "id": "服饰鞋帽",
+            "parentId": "消费品类",
+            "name": "服饰鞋帽",
+            "type": "tag"
+        },
+        {
+            "id": "家居厨具",
+            "parentId": "消费品类",
+            "name": "家居厨具",
+            "type": "tag"
+        },
+        {
+            "id": "运动健康",
+            "parentId": "消费品类",
+            "name": "运动健康",
+            "type": "tag"
+        },
+        {
+            "id": "箱包",
+            "parentId": "消费品类",
+            "name": "箱包",
+            "type": "tag"
+        },
+        {
+            "id": "数码",
+            "parentId": "消费品类",
+            "name": "数码",
+            "type": "tag"
+        },
+        {
+            "id": "文化教育",
+            "parentId": "消费品类",
+            "name": "文化教育",
+            "type": "tag"
+        },
+        {
+            "id": "化妆品",
+            "parentId": "消费品类",
+            "name": "化妆品",
+            "type": "tag"
+        },
+        {
+            "id": "餐饮",
+            "parentId": "消费品类",
+            "name": "餐饮",
+            "type": "tag"
+        },
+        {
+            "id": "家用电器",
+            "parentId": "消费品类",
+            "name": "家用电器",
+            "type": "tag"
+        },
+        {
+            "id": "生活服务",
+            "parentId": "消费品类",
+            "name": "生活服务",
+            "type": "tag"
+        },
+        {
+            "id": "亲子",
+            "parentId": "消费品类",
+            "name": "亲子",
+            "type": "tag"
+        },
+        {
+            "id": "培训机构",
+            "parentId": "消费品类",
+            "name": "培训机构",
+            "type": "tag"
+        },
+        {
+            "id": "消费定位",
+            "parentId": "消费偏好",
+            "name": "消费定位",
+            "type": "tag"
+        },
+        {
+            "id": "品牌国家地区",
+            "parentId": "消费偏好",
+            "name": "品牌国家地区",
+            "type": "tag"
+        },
+        {
+            "id": "休闲场所",
+            "parentId": "地理位置",
+            "name": "休闲场所",
+            "type": "tag"
+        },
+        {
+            "id": "购物场所",
+            "parentId": "地理位置",
+            "name": "购物场所",
+            "type": "tag"
+        },
+        {
+            "id": "线下购物",
+            "parentId": "地理位置",
+            "name": "线下购物",
+            "type": "tag"
+        },
+        {
+            "id": "酒店",
+            "parentId": "地理位置",
+            "name": "酒店",
+            "type": "tag"
+        },
+        {
+            "id": "交通枢纽",
+            "parentId": "地理位置",
+            "name": "交通枢纽",
+            "type": "tag"
+        },
+        {
+            "id": "旅游景区",
+            "parentId": "地理位置",
+            "name": "旅游景区",
+            "type": "tag"
+        },
+        {
+            "id": "科教文化",
+            "parentId": "地理位置",
+            "name": "科教文化",
+            "type": "tag"
+        },
+        {
+            "id": "大学",
+            "parentId": "科教文化",
+            "name": "大学",
+            "type": "tag"
+        },
+        {
+            "id": "金融服务",
+            "parentId": "地理位置",
+            "name": "金融服务",
+            "type": "tag"
+        },
+        {
+            "id": "医疗健康",
+            "parentId": "地理位置",
+            "name": "医疗健康",
+            "type": "tag"
+        },
+        {
+            "id": "运动场所",
+            "parentId": "地理位置",
+            "name": "运动场所",
+            "type": "tag"
+        },
+        {
+            "id": "汽车相关",
+            "parentId": "地理位置",
+            "name": "汽车相关",
+            "type": "tag"
+        },
+        {
+            "id": "游戏付费意愿",
+            "parentId": "游戏深度标签",
+            "name": "游戏付费意愿",
+            "type": "tag"
+        },
+        {
+            "id": "游戏付费额度",
+            "parentId": "游戏深度标签",
+            "name": "游戏付费额度",
+            "type": "tag"
+        },
+        {
+            "id": "游戏频度",
+            "parentId": "游戏深度标签",
+            "name": "游戏频度",
+            "type": "tag"
+        },
+        {
+            "id": "游戏安装",
+            "parentId": "游戏深度标签",
+            "name": "游戏安装",
+            "type": "tag"
+        },
+        {
+            "id": "游戏活跃",
+            "parentId": "游戏深度标签",
+            "name": "游戏活跃",
+            "type": "tag"
+        },
+        {
+            "id": "母婴人群",
+            "parentId": "行业标签",
+            "name": "母婴人群",
+            "type": "tag"
+        },
+        {
+            "id": "家有宝宝",
+            "parentId": "母婴人群",
+            "name": "家有宝宝",
+            "type": "tag"
+        },
+        {
+            "id": "家庭结构",
+            "parentId": "行业标签",
+            "name": "家庭结构",
+            "type": "tag"
+        },
+        {
+            "id": "小太阳",
+            "parentId": "家庭结构",
+            "name": "小太阳",
+            "type": "tag"
+        },
+        {
+            "id": "金融营销人群",
+            "parentId": "营销人群",
+            "name": "金融营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "游戏营销人群",
+            "parentId": "营销人群",
+            "name": "游戏营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "电商营销人群",
+            "parentId": "营销人群",
+            "name": "电商营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "社交营销人群",
+            "parentId": "营销人群",
+            "name": "社交营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "旅游营销人群",
+            "parentId": "营销人群",
+            "name": "旅游营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "出行营销人群",
+            "parentId": "营销人群",
+            "name": "出行营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "教育营销人群",
+            "parentId": "营销人群",
+            "name": "教育营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "阅读营销人群",
+            "parentId": "营销人群",
+            "name": "阅读营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "餐饮营销人群",
+            "parentId": "营销人群",
+            "name": "餐饮营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "母婴营销人群",
+            "parentId": "营销人群",
+            "name": "母婴营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "医疗营销人群",
+            "parentId": "营销人群",
+            "name": "医疗营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "生活营销人群",
+            "parentId": "营销人群",
+            "name": "生活营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "汽车营销人群",
+            "parentId": "营销人群",
+            "name": "汽车营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "美妆营销人群",
+            "parentId": "营销人群",
+            "name": "美妆营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "健康营销人群",
+            "parentId": "营销人群",
+            "name": "健康营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "新闻营销人群",
+            "parentId": "营销人群",
+            "name": "新闻营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "视频营销人群",
+            "parentId": "营销人群",
+            "name": "视频营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "音乐营销人群",
+            "parentId": "营销人群",
+            "name": "音乐营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "房产营销人群",
+            "parentId": "营销人群",
+            "name": "房产营销人群",
+            "type": "tag"
+        },
+        {
+            "id": "商旅人群",
+            "parentId": "行业标签",
+            "name": "商旅人群",
+            "type": "tag"
+        }
+    ],
+    "tagValueList": [
+        {
+            "id": "切东西",
+            "parentId": "休闲时间",
+            "name": "切东西",
+            "type": "tag-value"
+        },
+        {
+            "id": "找茬",
+            "parentId": "休闲时间",
+            "name": "找茬",
+            "type": "tag-value"
+        },
+        {
+            "id": "减压",
+            "parentId": "休闲时间",
+            "name": "减压",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物",
+            "parentId": "休闲时间",
+            "name": "宠物",
+            "type": "tag-value"
+        },
+        {
+            "id": "答题",
+            "parentId": "休闲时间",
+            "name": "答题",
+            "type": "tag-value"
+        },
+        {
+            "id": "捕鱼",
+            "parentId": "休闲时间",
+            "name": "捕鱼",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐舞蹈",
+            "parentId": "休闲时间",
+            "name": "音乐舞蹈",
+            "type": "tag-value"
+        },
+        {
+            "id": "益智",
+            "parentId": "休闲时间",
+            "name": "益智",
+            "type": "tag-value"
+        },
+        {
+            "id": "冒险解谜",
+            "parentId": "休闲时间",
+            "name": "冒险解谜",
+            "type": "tag-value"
+        },
+        {
+            "id": "跑酷",
+            "parentId": "跑酷竞速",
+            "name": "跑酷",
+            "type": "tag-value"
+        },
+        {
+            "id": "赛车",
+            "parentId": "跑酷竞速",
+            "name": "赛车",
+            "type": "tag-value"
+        },
+        {
+            "id": "摩托",
+            "parentId": "跑酷竞速",
+            "name": "摩托",
+            "type": "tag-value"
+        },
+        {
+            "id": "赛艇",
+            "parentId": "跑酷竞速",
+            "name": "赛艇",
+            "type": "tag-value"
+        },
+        {
+            "id": "飞机",
+            "parentId": "跑酷竞速",
+            "name": "飞机",
+            "type": "tag-value"
+        },
+        {
+            "id": "方块",
+            "parentId": "宝石消除",
+            "name": "方块",
+            "type": "tag-value"
+        },
+        {
+            "id": "宝石",
+            "parentId": "宝石消除",
+            "name": "宝石",
+            "type": "tag-value"
+        },
+        {
+            "id": "连连看",
+            "parentId": "宝石消除",
+            "name": "连连看",
+            "type": "tag-value"
+        },
+        {
+            "id": "祖玛",
+            "parentId": "宝石消除",
+            "name": "祖玛",
+            "type": "tag-value"
+        },
+        {
+            "id": "泡泡龙",
+            "parentId": "宝石消除",
+            "name": "泡泡龙",
+            "type": "tag-value"
+        },
+        {
+            "id": "卡通",
+            "parentId": "宝石消除",
+            "name": "卡通",
+            "type": "tag-value"
+        },
+        {
+            "id": "角色扮演网游",
+            "parentId": "网络游戏",
+            "name": "角色扮演网游",
+            "type": "tag-value"
+        },
+        {
+            "id": "动作竞技",
+            "parentId": "网络游戏",
+            "name": "动作竞技",
+            "type": "tag-value"
+        },
+        {
+            "id": "策略",
+            "parentId": "网络游戏",
+            "name": "策略",
+            "type": "tag-value"
+        },
+        {
+            "id": "卡牌",
+            "parentId": "网络游戏",
+            "name": "卡牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "经营模拟",
+            "parentId": "网络游戏",
+            "name": "经营模拟",
+            "type": "tag-value"
+        },
+        {
+            "id": "横版",
+            "parentId": "动作射击",
+            "name": "横版",
+            "type": "tag-value"
+        },
+        {
+            "id": "射击",
+            "parentId": "动作射击",
+            "name": "射击",
+            "type": "tag-value"
+        },
+        {
+            "id": "3D",
+            "parentId": "动作射击",
+            "name": "3D",
+            "type": "tag-value"
+        },
+        {
+            "id": "飞行",
+            "parentId": "动作射击",
+            "name": "飞行",
+            "type": "tag-value"
+        },
+        {
+            "id": "坦克",
+            "parentId": "动作射击",
+            "name": "坦克",
+            "type": "tag-value"
+        },
+        {
+            "id": "狙击",
+            "parentId": "动作射击",
+            "name": "狙击",
+            "type": "tag-value"
+        },
+        {
+            "id": "斗地主",
+            "parentId": "扑克棋牌",
+            "name": "斗地主",
+            "type": "tag-value"
+        },
+        {
+            "id": "棋类",
+            "parentId": "扑克棋牌",
+            "name": "棋类",
+            "type": "tag-value"
+        },
+        {
+            "id": "麻将",
+            "parentId": "扑克棋牌",
+            "name": "麻将",
+            "type": "tag-value"
+        },
+        {
+            "id": "桌游",
+            "parentId": "扑克棋牌",
+            "name": "桌游",
+            "type": "tag-value"
+        },
+        {
+            "id": "德州扑克",
+            "parentId": "扑克棋牌",
+            "name": "德州扑克",
+            "type": "tag-value"
+        },
+        {
+            "id": "纸牌",
+            "parentId": "扑克棋牌",
+            "name": "纸牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "拼图",
+            "parentId": "儿童益智",
+            "name": "拼图",
+            "type": "tag-value"
+        },
+        {
+            "id": "识字",
+            "parentId": "儿童益智",
+            "name": "识字",
+            "type": "tag-value"
+        },
+        {
+            "id": "智力开发",
+            "parentId": "儿童益智",
+            "name": "智力开发",
+            "type": "tag-value"
+        },
+        {
+            "id": "数学",
+            "parentId": "儿童益智",
+            "name": "数学",
+            "type": "tag-value"
+        },
+        {
+            "id": "闯关",
+            "parentId": "塔防守卫",
+            "name": "闯关",
+            "type": "tag-value"
+        },
+        {
+            "id": "抢滩登陆",
+            "parentId": "塔防守卫",
+            "name": "抢滩登陆",
+            "type": "tag-value"
+        },
+        {
+            "id": "街机",
+            "parentId": "体育格斗",
+            "name": "街机",
+            "type": "tag-value"
+        },
+        {
+            "id": "篮球",
+            "parentId": "体育格斗",
+            "name": "篮球",
+            "type": "tag-value"
+        },
+        {
+            "id": "足球",
+            "parentId": "体育格斗",
+            "name": "足球",
+            "type": "tag-value"
+        },
+        {
+            "id": "网球",
+            "parentId": "体育格斗",
+            "name": "网球",
+            "type": "tag-value"
+        },
+        {
+            "id": "台球",
+            "parentId": "体育格斗",
+            "name": "台球",
+            "type": "tag-value"
+        },
+        {
+            "id": "其他球类",
+            "parentId": "体育格斗",
+            "name": "其他球类",
+            "type": "tag-value"
+        },
+        {
+            "id": "回合制",
+            "parentId": "角色扮演",
+            "name": "回合制",
+            "type": "tag-value"
+        },
+        {
+            "id": "即时战斗",
+            "parentId": "角色扮演",
+            "name": "即时战斗",
+            "type": "tag-value"
+        },
+        {
+            "id": "ARPG",
+            "parentId": "角色扮演",
+            "name": "ARPG",
+            "type": "tag-value"
+        },
+        {
+            "id": "战棋",
+            "parentId": "经营策略",
+            "name": "战棋",
+            "type": "tag-value"
+        },
+        {
+            "id": "经营",
+            "parentId": "经营策略",
+            "name": "经营",
+            "type": "tag-value"
+        },
+        {
+            "id": "农场家园",
+            "parentId": "经营策略",
+            "name": "农场家园",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物养成类",
+            "parentId": "养成类",
+            "name": "宠物养成类",
+            "type": "tag-value"
+        },
+        {
+            "id": "恋爱养成",
+            "parentId": "养成类",
+            "name": "恋爱养成",
+            "type": "tag-value"
+        },
+        {
+            "id": "挂机类",
+            "parentId": "游戏类型",
+            "name": "挂机类",
+            "type": "tag-value"
+        },
+        {
+            "id": "文字游戏",
+            "parentId": "游戏类型",
+            "name": "文字游戏",
+            "type": "tag-value"
+        },
+        {
+            "id": "博彩类",
+            "parentId": "游戏类型",
+            "name": "博彩类",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏助手",
+            "parentId": "游戏类型",
+            "name": "游戏助手",
+            "type": "tag-value"
+        },
+        {
+            "id": "三国",
+            "parentId": "游戏题材",
+            "name": "三国",
+            "type": "tag-value"
+        },
+        {
+            "id": "武侠",
+            "parentId": "游戏题材",
+            "name": "武侠",
+            "type": "tag-value"
+        },
+        {
+            "id": "修仙玄幻",
+            "parentId": "游戏题材",
+            "name": "修仙玄幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "西游",
+            "parentId": "游戏题材",
+            "name": "西游",
+            "type": "tag-value"
+        },
+        {
+            "id": "水浒",
+            "parentId": "游戏题材",
+            "name": "水浒",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国古典神话",
+            "parentId": "游戏题材",
+            "name": "中国古典神话",
+            "type": "tag-value"
+        },
+        {
+            "id": "西方神话",
+            "parentId": "游戏题材",
+            "name": "西方神话",
+            "type": "tag-value"
+        },
+        {
+            "id": "80后日本动漫",
+            "parentId": "游戏题材",
+            "name": "80后日本动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "二次元动漫",
+            "parentId": "游戏题材",
+            "name": "二次元动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "影视",
+            "parentId": "游戏题材",
+            "name": "影视",
+            "type": "tag-value"
+        },
+        {
+            "id": "综艺",
+            "parentId": "游戏题材",
+            "name": "综艺",
+            "type": "tag-value"
+        },
+        {
+            "id": "军事战争",
+            "parentId": "游戏题材",
+            "name": "军事战争",
+            "type": "tag-value"
+        },
+        {
+            "id": "科幻",
+            "parentId": "游戏题材",
+            "name": "科幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "僵尸",
+            "parentId": "游戏题材",
+            "name": "僵尸",
+            "type": "tag-value"
+        },
+        {
+            "id": "魔兽",
+            "parentId": "游戏题材",
+            "name": "魔兽",
+            "type": "tag-value"
+        },
+        {
+            "id": "魔幻",
+            "parentId": "游戏题材",
+            "name": "魔幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "DOTA-LOL",
+            "parentId": "游戏题材",
+            "name": "DOTA-LOL",
+            "type": "tag-value"
+        },
+        {
+            "id": "航海",
+            "parentId": "游戏题材",
+            "name": "航海",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育",
+            "parentId": "游戏题材",
+            "name": "体育",
+            "type": "tag-value"
+        },
+        {
+            "id": "水墨",
+            "parentId": "美术风格",
+            "name": "水墨",
+            "type": "tag-value"
+        },
+        {
+            "id": "日韩风",
+            "parentId": "美术风格",
+            "name": "日韩风",
+            "type": "tag-value"
+        },
+        {
+            "id": "日式动漫",
+            "parentId": "美术风格",
+            "name": "日式动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "欧美动漫",
+            "parentId": "美术风格",
+            "name": "欧美动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "Q版画风",
+            "parentId": "美术风格",
+            "name": "Q版画风",
+            "type": "tag-value"
+        },
+        {
+            "id": "像素风格",
+            "parentId": "美术风格",
+            "name": "像素风格",
+            "type": "tag-value"
+        },
+        {
+            "id": "暴力血腥",
+            "parentId": "美术风格",
+            "name": "暴力血腥",
+            "type": "tag-value"
+        },
+        {
+            "id": "欧美魔幻",
+            "parentId": "美术风格",
+            "name": "欧美魔幻",
+            "type": "tag-value"
+        },
+        {
+            "id": "写实",
+            "parentId": "美术风格",
+            "name": "写实",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国动漫",
+            "parentId": "美术风格",
+            "name": "中国动漫",
+            "type": "tag-value"
+        },
+        {
+            "id": "团购",
+            "parentId": "网购",
+            "name": "团购",
+            "type": "tag-value"
+        },
+        {
+            "id": "导购",
+            "parentId": "网购",
+            "name": "导购",
+            "type": "tag-value"
+        },
+        {
+            "id": "海淘",
+            "parentId": "网购",
+            "name": "海淘",
+            "type": "tag-value"
+        },
+        {
+            "id": "抽奖购物",
+            "parentId": "网购",
+            "name": "抽奖购物",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合电商",
+            "parentId": "网购",
+            "name": "综合电商",
+            "type": "tag-value"
+        },
+        {
+            "id": "垂直电商",
+            "parentId": "网购",
+            "name": "垂直电商",
+            "type": "tag-value"
+        },
+        {
+            "id": "生鲜电商",
+            "parentId": "网购",
+            "name": "生鲜电商",
+            "type": "tag-value"
+        },
+        {
+            "id": "购物助手",
+            "parentId": "网购",
+            "name": "购物助手",
+            "type": "tag-value"
+        },
+        {
+            "id": "二手交易",
+            "parentId": "网购",
+            "name": "二手交易",
+            "type": "tag-value"
+        },
+        {
+            "id": "早教",
+            "parentId": "教育",
+            "name": "早教",
+            "type": "tag-value"
+        },
+        {
+            "id": "留学出国",
+            "parentId": "教育",
+            "name": "留学出国",
+            "type": "tag-value"
+        },
+        {
+            "id": "外语",
+            "parentId": "教育",
+            "name": "外语",
+            "type": "tag-value"
+        },
+        {
+            "id": "专业技能",
+            "parentId": "教育",
+            "name": "专业技能",
+            "type": "tag-value"
+        },
+        {
+            "id": "方言",
+            "parentId": "教育",
+            "name": "方言",
+            "type": "tag-value"
+        },
+        {
+            "id": "高等教育",
+            "parentId": "教育",
+            "name": "高等教育",
+            "type": "tag-value"
+        },
+        {
+            "id": "K12",
+            "parentId": "教育",
+            "name": "K12",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育工具",
+            "parentId": "教育",
+            "name": "教育工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "期刊杂志",
+            "parentId": "阅读",
+            "name": "期刊杂志",
+            "type": "tag-value"
+        },
+        {
+            "id": "漫画",
+            "parentId": "阅读",
+            "name": "漫画",
+            "type": "tag-value"
+        },
+        {
+            "id": "词典翻译",
+            "parentId": "阅读",
+            "name": "词典翻译",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读平台",
+            "parentId": "阅读",
+            "name": "阅读平台",
+            "type": "tag-value"
+        },
+        {
+            "id": "笑话",
+            "parentId": "阅读",
+            "name": "笑话",
+            "type": "tag-value"
+        },
+        {
+            "id": "百科问答",
+            "parentId": "阅读",
+            "name": "百科问答",
+            "type": "tag-value"
+        },
+        {
+            "id": "专业读物",
+            "parentId": "阅读",
+            "name": "专业读物",
+            "type": "tag-value"
+        },
+        {
+            "id": "新闻资讯",
+            "parentId": "应用类别",
+            "name": "新闻资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "娱乐资讯",
+            "parentId": "资讯",
+            "name": "娱乐资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育资讯",
+            "parentId": "资讯",
+            "name": "体育资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "科技资讯",
+            "parentId": "资讯",
+            "name": "科技资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合新闻",
+            "parentId": "资讯",
+            "name": "综合新闻",
+            "type": "tag-value"
+        },
+        {
+            "id": "报纸新闻",
+            "parentId": "资讯",
+            "name": "报纸新闻",
+            "type": "tag-value"
+        },
+        {
+            "id": "趣味新闻",
+            "parentId": "资讯",
+            "name": "趣味新闻",
+            "type": "tag-value"
+        },
+        {
+            "id": "军事资讯",
+            "parentId": "资讯",
+            "name": "军事资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "商业资讯",
+            "parentId": "资讯",
+            "name": "商业资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "微博博客",
+            "parentId": "社交",
+            "name": "微博博客",
+            "type": "tag-value"
+        },
+        {
+            "id": "婚恋",
+            "parentId": "社交",
+            "name": "婚恋",
+            "type": "tag-value"
+        },
+        {
+            "id": "社区社交",
+            "parentId": "社交",
+            "name": "社区社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "图片分享",
+            "parentId": "社交",
+            "name": "图片分享",
+            "type": "tag-value"
+        },
+        {
+            "id": "匿名社交",
+            "parentId": "社交",
+            "name": "匿名社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "情侣互动",
+            "parentId": "社交",
+            "name": "情侣互动",
+            "type": "tag-value"
+        },
+        {
+            "id": "即时通讯",
+            "parentId": "通讯",
+            "name": "即时通讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "电台",
+            "parentId": "影音",
+            "name": "电台",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐",
+            "parentId": "影音",
+            "name": "音乐",
+            "type": "tag-value"
+        },
+        {
+            "id": "秀场",
+            "parentId": "影音",
+            "name": "秀场",
+            "type": "tag-value"
+        },
+        {
+            "id": "有声读物",
+            "parentId": "影音",
+            "name": "有声读物",
+            "type": "tag-value"
+        },
+        {
+            "id": "直播",
+            "parentId": "影音",
+            "name": "直播",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐工具",
+            "parentId": "影音",
+            "name": "音乐工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机铃声",
+            "parentId": "影音",
+            "name": "手机铃声",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐播放器",
+            "parentId": "影音",
+            "name": "音乐播放器",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合在线视频",
+            "parentId": "影音",
+            "name": "综合在线视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "垂直在线视频",
+            "parentId": "影音",
+            "name": "垂直在线视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "聚合视频",
+            "parentId": "影音",
+            "name": "聚合视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "电视视频",
+            "parentId": "影音",
+            "name": "电视视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "短视频",
+            "parentId": "影音",
+            "name": "短视频",
+            "type": "tag-value"
+        },
+        {
+            "id": "视频播放器",
+            "parentId": "影音",
+            "name": "视频播放器",
+            "type": "tag-value"
+        },
+        {
+            "id": "地图导航",
+            "parentId": "商旅出行",
+            "name": "地图导航",
+            "type": "tag-value"
+        },
+        {
+            "id": "代驾",
+            "parentId": "商旅出行",
+            "name": "代驾",
+            "type": "tag-value"
+        },
+        {
+            "id": "打车",
+            "parentId": "商旅出行",
+            "name": "打车",
+            "type": "tag-value"
+        },
+        {
+            "id": "租车",
+            "parentId": "商旅出行",
+            "name": "租车",
+            "type": "tag-value"
+        },
+        {
+            "id": "航班",
+            "parentId": "商旅出行",
+            "name": "航班",
+            "type": "tag-value"
+        },
+        {
+            "id": "公交",
+            "parentId": "商旅出行",
+            "name": "公交",
+            "type": "tag-value"
+        },
+        {
+            "id": "火车",
+            "parentId": "商旅出行",
+            "name": "火车",
+            "type": "tag-value"
+        },
+        {
+            "id": "酒店应用",
+            "parentId": "商旅出行",
+            "name": "酒店应用",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游资讯",
+            "parentId": "商旅出行",
+            "name": "旅游资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "共享单车",
+            "parentId": "商旅出行",
+            "name": "共享单车",
+            "type": "tag-value"
+        },
+        {
+            "id": "共享汽车",
+            "parentId": "商旅出行",
+            "name": "共享汽车",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合预定",
+            "parentId": "商旅出行",
+            "name": "综合预定",
+            "type": "tag-value"
+        },
+        {
+            "id": "行程管理",
+            "parentId": "商旅出行",
+            "name": "行程管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "民宿短租",
+            "parentId": "商旅出行",
+            "name": "民宿短租",
+            "type": "tag-value"
+        },
+        {
+            "id": "拼车",
+            "parentId": "商旅出行",
+            "name": "拼车",
+            "type": "tag-value"
+        },
+        {
+            "id": "装潢",
+            "parentId": "家居",
+            "name": "装潢",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居用品",
+            "parentId": "家居",
+            "name": "家居用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能家居",
+            "parentId": "家居",
+            "name": "智能家居",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康医疗",
+            "parentId": "应用类别",
+            "name": "健康医疗",
+            "type": "tag-value"
+        },
+        {
+            "id": "减肥",
+            "parentId": "健康",
+            "name": "减肥",
+            "type": "tag-value"
+        },
+        {
+            "id": "运动健身",
+            "parentId": "健康",
+            "name": "运动健身",
+            "type": "tag-value"
+        },
+        {
+            "id": "养生",
+            "parentId": "健康",
+            "name": "养生",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康管理",
+            "parentId": "健康",
+            "name": "健康管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能健康",
+            "parentId": "健康",
+            "name": "智能健康",
+            "type": "tag-value"
+        },
+        {
+            "id": "预约挂号",
+            "parentId": "健康",
+            "name": "预约挂号",
+            "type": "tag-value"
+        },
+        {
+            "id": "问诊咨询",
+            "parentId": "健康",
+            "name": "问诊咨询",
+            "type": "tag-value"
+        },
+        {
+            "id": "医药服务",
+            "parentId": "健康",
+            "name": "医药服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗辅助工具",
+            "parentId": "健康",
+            "name": "医疗辅助工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗资讯文献",
+            "parentId": "健康",
+            "name": "医疗资讯文献",
+            "type": "tag-value"
+        },
+        {
+            "id": "拍照摄影",
+            "parentId": "生活",
+            "name": "拍照摄影",
+            "type": "tag-value"
+        },
+        {
+            "id": "文玩收藏",
+            "parentId": "生活",
+            "name": "文玩收藏",
+            "type": "tag-value"
+        },
+        {
+            "id": "外卖订餐",
+            "parentId": "生活",
+            "name": "外卖订餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "优惠券",
+            "parentId": "生活",
+            "name": "优惠券",
+            "type": "tag-value"
+        },
+        {
+            "id": "点评",
+            "parentId": "生活",
+            "name": "点评",
+            "type": "tag-value"
+        },
+        {
+            "id": "食谱",
+            "parentId": "生活",
+            "name": "食谱",
+            "type": "tag-value"
+        },
+        {
+            "id": "快递",
+            "parentId": "生活",
+            "name": "快递",
+            "type": "tag-value"
+        },
+        {
+            "id": "时尚穿搭",
+            "parentId": "生活",
+            "name": "时尚穿搭",
+            "type": "tag-value"
+        },
+        {
+            "id": "家政",
+            "parentId": "生活",
+            "name": "家政",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活综合",
+            "parentId": "生活",
+            "name": "生活综合",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活工具",
+            "parentId": "生活",
+            "name": "生活工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "美食社交",
+            "parentId": "生活",
+            "name": "美食社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "美食",
+            "parentId": "生活",
+            "name": "美食",
+            "type": "tag-value"
+        },
+        {
+            "id": "社区购物",
+            "parentId": "生活",
+            "name": "社区购物",
+            "type": "tag-value"
+        },
+        {
+            "id": "婚庆服务",
+            "parentId": "生活",
+            "name": "婚庆服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物服务",
+            "parentId": "生活",
+            "name": "宠物服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "政务服务",
+            "parentId": "生活",
+            "name": "政务服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "法律咨询",
+            "parentId": "生活",
+            "name": "法律咨询",
+            "type": "tag-value"
+        },
+        {
+            "id": "招聘求职",
+            "parentId": "工作",
+            "name": "招聘求职",
+            "type": "tag-value"
+        },
+        {
+            "id": "店铺管理",
+            "parentId": "工作",
+            "name": "店铺管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "工程制图",
+            "parentId": "工作",
+            "name": "工程制图",
+            "type": "tag-value"
+        },
+        {
+            "id": "职业社交",
+            "parentId": "工作",
+            "name": "职业社交",
+            "type": "tag-value"
+        },
+        {
+            "id": "社保公积金",
+            "parentId": "工作",
+            "name": "社保公积金",
+            "type": "tag-value"
+        },
+        {
+            "id": "办公工具",
+            "parentId": "工作",
+            "name": "办公工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "eHR系统",
+            "parentId": "工作",
+            "name": "eHR系统",
+            "type": "tag-value"
+        },
+        {
+            "id": "HR资讯",
+            "parentId": "工作",
+            "name": "HR资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "系统工具",
+            "parentId": "手机工具",
+            "name": "系统工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "应用商店",
+            "parentId": "手机工具",
+            "name": "应用商店",
+            "type": "tag-value"
+        },
+        {
+            "id": "桌面美化",
+            "parentId": "手机工具",
+            "name": "桌面美化",
+            "type": "tag-value"
+        },
+        {
+            "id": "实用工具",
+            "parentId": "手机工具",
+            "name": "实用工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "厂商商店",
+            "parentId": "手机工具",
+            "name": "厂商商店",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏商店",
+            "parentId": "手机工具",
+            "name": "游戏商店",
+            "type": "tag-value"
+        },
+        {
+            "id": "直销银行",
+            "parentId": "金融理财",
+            "name": "直销银行",
+            "type": "tag-value"
+        },
+        {
+            "id": "众筹融资",
+            "parentId": "金融理财",
+            "name": "众筹融资",
+            "type": "tag-value"
+        },
+        {
+            "id": "彩票",
+            "parentId": "金融理财",
+            "name": "彩票",
+            "type": "tag-value"
+        },
+        {
+            "id": "支付",
+            "parentId": "金融理财",
+            "name": "支付",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机银行",
+            "parentId": "金融理财",
+            "name": "手机银行",
+            "type": "tag-value"
+        },
+        {
+            "id": "传统券商证券",
+            "parentId": "金融理财",
+            "name": "传统券商证券",
+            "type": "tag-value"
+        },
+        {
+            "id": "P2P网贷",
+            "parentId": "金融理财",
+            "name": "P2P网贷",
+            "type": "tag-value"
+        },
+        {
+            "id": "记账",
+            "parentId": "金融理财",
+            "name": "记账",
+            "type": "tag-value"
+        },
+        {
+            "id": "第三方卡管理",
+            "parentId": "金融理财",
+            "name": "第三方卡管理",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网理财",
+            "parentId": "金融理财",
+            "name": "互联网理财",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融资讯",
+            "parentId": "金融理财",
+            "name": "金融资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "消费金融",
+            "parentId": "金融理财",
+            "name": "消费金融",
+            "type": "tag-value"
+        },
+        {
+            "id": "传统保险",
+            "parentId": "金融理财",
+            "name": "传统保险",
+            "type": "tag-value"
+        },
+        {
+            "id": "传统基金",
+            "parentId": "金融理财",
+            "name": "传统基金",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网证券",
+            "parentId": "金融理财",
+            "name": "互联网证券",
+            "type": "tag-value"
+        },
+        {
+            "id": "银行信用卡",
+            "parentId": "金融理财",
+            "name": "银行信用卡",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网保险",
+            "parentId": "金融理财",
+            "name": "互联网保险",
+            "type": "tag-value"
+        },
+        {
+            "id": "互联网基金",
+            "parentId": "金融理财",
+            "name": "互联网基金",
+            "type": "tag-value"
+        },
+        {
+            "id": "租房",
+            "parentId": "房产",
+            "name": "租房",
+            "type": "tag-value"
+        },
+        {
+            "id": "业主服务",
+            "parentId": "房产",
+            "name": "业主服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产金融",
+            "parentId": "房产",
+            "name": "房产金融",
+            "type": "tag-value"
+        },
+        {
+            "id": "买卖租房",
+            "parentId": "房产",
+            "name": "买卖租房",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产经纪人",
+            "parentId": "房产",
+            "name": "房产经纪人",
+            "type": "tag-value"
+        },
+        {
+            "id": "海外房产",
+            "parentId": "房产",
+            "name": "海外房产",
+            "type": "tag-value"
+        },
+        {
+            "id": "怀孕备孕",
+            "parentId": "母婴",
+            "name": "怀孕备孕",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴用品类",
+            "parentId": "母婴",
+            "name": "母婴用品类",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴健康助手",
+            "parentId": "母婴",
+            "name": "母婴健康助手",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴实用工具",
+            "parentId": "母婴",
+            "name": "母婴实用工具",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴社区",
+            "parentId": "母婴",
+            "name": "母婴社区",
+            "type": "tag-value"
+        },
+        {
+            "id": "KTV",
+            "parentId": "娱乐",
+            "name": "KTV",
+            "type": "tag-value"
+        },
+        {
+            "id": "演出",
+            "parentId": "娱乐",
+            "name": "演出",
+            "type": "tag-value"
+        },
+        {
+            "id": "电影",
+            "parentId": "娱乐",
+            "name": "电影",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车资讯",
+            "parentId": "汽车",
+            "name": "汽车资讯",
+            "type": "tag-value"
+        },
+        {
+            "id": "买卖车",
+            "parentId": "汽车",
+            "name": "买卖车",
+            "type": "tag-value"
+        },
+        {
+            "id": "驾考摇号",
+            "parentId": "汽车",
+            "name": "驾考摇号",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车养护",
+            "parentId": "汽车",
+            "name": "汽车养护",
+            "type": "tag-value"
+        },
+        {
+            "id": "违章车险",
+            "parentId": "汽车",
+            "name": "违章车险",
+            "type": "tag-value"
+        },
+        {
+            "id": "加油油耗",
+            "parentId": "汽车",
+            "name": "加油油耗",
+            "type": "tag-value"
+        },
+        {
+            "id": "行车辅助",
+            "parentId": "汽车",
+            "name": "行车辅助",
+            "type": "tag-value"
+        },
+        {
+            "id": "综合汽车服务",
+            "parentId": "汽车",
+            "name": "综合汽车服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "电动汽车服务",
+            "parentId": "汽车",
+            "name": "电动汽车服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "物流货运",
+            "parentId": "汽车",
+            "name": "物流货运",
+            "type": "tag-value"
+        },
+        {
+            "id": "美妆",
+            "parentId": "个护美容",
+            "name": "美妆",
+            "type": "tag-value"
+        },
+        {
+            "id": "医美",
+            "parentId": "个护美容",
+            "name": "医美",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能穿戴",
+            "parentId": "智能硬件",
+            "name": "智能穿戴",
+            "type": "tag-value"
+        },
+        {
+            "id": "智能安防",
+            "parentId": "智能硬件",
+            "name": "智能安防",
+            "type": "tag-value"
+        },
+        {
+            "id": "VR（虚拟现实）",
+            "parentId": "扩展现实",
+            "name": "VR（虚拟现实）",
+            "type": "tag-value"
+        },
+        {
+            "id": "AR（增强现实）",
+            "parentId": "扩展现实",
+            "name": "AR（增强现实）",
+            "type": "tag-value"
+        },
+        {
+            "id": "男",
+            "parentId": "性别",
+            "name": "男",
+            "type": "tag-value"
+        },
+        {
+            "id": "女",
+            "parentId": "性别",
+            "name": "女",
+            "type": "tag-value"
+        },
+        {
+            "id": "大学生",
+            "parentId": "身份职业",
+            "name": "大学生",
+            "type": "tag-value"
+        },
+        {
+            "id": "医生",
+            "parentId": "身份职业",
+            "name": "医生",
+            "type": "tag-value"
+        },
+        {
+            "id": "教师",
+            "parentId": "身份职业",
+            "name": "教师",
+            "type": "tag-value"
+        },
+        {
+            "id": "司机",
+            "parentId": "身份职业",
+            "name": "司机",
+            "type": "tag-value"
+        },
+        {
+            "id": "快递员",
+            "parentId": "身份职业",
+            "name": "快递员",
+            "type": "tag-value"
+        },
+        {
+            "id": "已婚",
+            "parentId": "婚育情况",
+            "name": "已婚",
+            "type": "tag-value"
+        },
+        {
+            "id": "有车",
+            "parentId": "车辆情况",
+            "name": "有车",
+            "type": "tag-value"
+        },
+        {
+            "id": "17岁及以下",
+            "parentId": "人生阶段2.1",
+            "name": "17岁及以下",
+            "type": "tag-value"
+        },
+        {
+            "id": "18-24岁",
+            "parentId": "人生阶段2.1",
+            "name": "18-24岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "25-29岁",
+            "parentId": "人生阶段2.1",
+            "name": "25-29岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "30-34岁",
+            "parentId": "人生阶段2.1",
+            "name": "30-34岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "35-39岁",
+            "parentId": "人生阶段2.1",
+            "name": "35-39岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "40-44岁",
+            "parentId": "人生阶段2.1",
+            "name": "40-44岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "45-49岁",
+            "parentId": "人生阶段2.1",
+            "name": "45-49岁",
+            "type": "tag-value"
+        },
+        {
+            "id": "50岁及以上",
+            "parentId": "人生阶段2.1",
+            "name": "50岁及以上",
+            "type": "tag-value"
+        },
+        {
+            "id": "品牌手表",
+            "parentId": "珠宝手表",
+            "name": "品牌手表",
+            "type": "tag-value"
+        },
+        {
+            "id": "珠宝饰品",
+            "parentId": "珠宝手表",
+            "name": "珠宝饰品",
+            "type": "tag-value"
+        },
+        {
+            "id": "女装",
+            "parentId": "服饰鞋帽",
+            "name": "女装",
+            "type": "tag-value"
+        },
+        {
+            "id": "女鞋",
+            "parentId": "服饰鞋帽",
+            "name": "女鞋",
+            "type": "tag-value"
+        },
+        {
+            "id": "男装",
+            "parentId": "服饰鞋帽",
+            "name": "男装",
+            "type": "tag-value"
+        },
+        {
+            "id": "男鞋",
+            "parentId": "服饰鞋帽",
+            "name": "男鞋",
+            "type": "tag-value"
+        },
+        {
+            "id": "内衣",
+            "parentId": "服饰鞋帽",
+            "name": "内衣",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居服装",
+            "parentId": "服饰鞋帽",
+            "name": "家居服装",
+            "type": "tag-value"
+        },
+        {
+            "id": "配饰",
+            "parentId": "服饰鞋帽",
+            "name": "配饰",
+            "type": "tag-value"
+        },
+        {
+            "id": "童装",
+            "parentId": "服饰鞋帽",
+            "name": "童装",
+            "type": "tag-value"
+        },
+        {
+            "id": "童鞋",
+            "parentId": "服饰鞋帽",
+            "name": "童鞋",
+            "type": "tag-value"
+        },
+        {
+            "id": "集合店",
+            "parentId": "服饰鞋帽",
+            "name": "集合店",
+            "type": "tag-value"
+        },
+        {
+            "id": "奢侈品服饰",
+            "parentId": "服饰鞋帽",
+            "name": "奢侈品服饰",
+            "type": "tag-value"
+        },
+        {
+            "id": "床上用品",
+            "parentId": "家居厨具",
+            "name": "床上用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "家居装饰",
+            "parentId": "家居厨具",
+            "name": "家居装饰",
+            "type": "tag-value"
+        },
+        {
+            "id": "卫浴产品",
+            "parentId": "家居厨具",
+            "name": "卫浴产品",
+            "type": "tag-value"
+        },
+        {
+            "id": "装修建材",
+            "parentId": "家居厨具",
+            "name": "装修建材",
+            "type": "tag-value"
+        },
+        {
+            "id": "家具",
+            "parentId": "家居厨具",
+            "name": "家具",
+            "type": "tag-value"
+        },
+        {
+            "id": "厨具",
+            "parentId": "家居厨具",
+            "name": "厨具",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐具",
+            "parentId": "家居厨具",
+            "name": "餐具",
+            "type": "tag-value"
+        },
+        {
+            "id": "茶具杯具",
+            "parentId": "家居厨具",
+            "name": "茶具杯具",
+            "type": "tag-value"
+        },
+        {
+            "id": "户外装备",
+            "parentId": "运动健康",
+            "name": "户外装备",
+            "type": "tag-value"
+        },
+        {
+            "id": "游泳用品",
+            "parentId": "运动健康",
+            "name": "游泳用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "健身器材",
+            "parentId": "运动健康",
+            "name": "健身器材",
+            "type": "tag-value"
+        },
+        {
+            "id": "骑行运动",
+            "parentId": "运动健康",
+            "name": "骑行运动",
+            "type": "tag-value"
+        },
+        {
+            "id": "垂钓用品",
+            "parentId": "运动健康",
+            "name": "垂钓用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "舞蹈",
+            "parentId": "运动健康",
+            "name": "舞蹈",
+            "type": "tag-value"
+        },
+        {
+            "id": "体育用品",
+            "parentId": "运动健康",
+            "name": "体育用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "女包",
+            "parentId": "箱包",
+            "name": "女包",
+            "type": "tag-value"
+        },
+        {
+            "id": "男包",
+            "parentId": "箱包",
+            "name": "男包",
+            "type": "tag-value"
+        },
+        {
+            "id": "钱包",
+            "parentId": "箱包",
+            "name": "钱包",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅行箱",
+            "parentId": "箱包",
+            "name": "旅行箱",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴用品",
+            "parentId": "消费品类",
+            "name": "母婴用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "相机",
+            "parentId": "数码",
+            "name": "相机",
+            "type": "tag-value"
+        },
+        {
+            "id": "手机",
+            "parentId": "数码",
+            "name": "手机",
+            "type": "tag-value"
+        },
+        {
+            "id": "数码配件",
+            "parentId": "数码",
+            "name": "数码配件",
+            "type": "tag-value"
+        },
+        {
+            "id": "电脑",
+            "parentId": "数码",
+            "name": "电脑",
+            "type": "tag-value"
+        },
+        {
+            "id": "耳机音响",
+            "parentId": "数码",
+            "name": "耳机音响",
+            "type": "tag-value"
+        },
+        {
+            "id": "数码卖场",
+            "parentId": "数码",
+            "name": "数码卖场",
+            "type": "tag-value"
+        },
+        {
+            "id": "办公文具",
+            "parentId": "文化教育",
+            "name": "办公文具",
+            "type": "tag-value"
+        },
+        {
+            "id": "工艺收藏",
+            "parentId": "文化教育",
+            "name": "工艺收藏",
+            "type": "tag-value"
+        },
+        {
+            "id": "儿童玩具",
+            "parentId": "文化教育",
+            "name": "儿童玩具",
+            "type": "tag-value"
+        },
+        {
+            "id": "书店",
+            "parentId": "文化教育",
+            "name": "书店",
+            "type": "tag-value"
+        },
+        {
+            "id": "乐器行",
+            "parentId": "文化教育",
+            "name": "乐器行",
+            "type": "tag-value"
+        },
+        {
+            "id": "香氛精油",
+            "parentId": "化妆品",
+            "name": "香氛精油",
+            "type": "tag-value"
+        },
+        {
+            "id": "彩妆",
+            "parentId": "化妆品",
+            "name": "彩妆",
+            "type": "tag-value"
+        },
+        {
+            "id": "护肤",
+            "parentId": "化妆品",
+            "name": "护肤",
+            "type": "tag-value"
+        },
+        {
+            "id": "假发",
+            "parentId": "化妆品",
+            "name": "假发",
+            "type": "tag-value"
+        },
+        {
+            "id": "快餐简餐",
+            "parentId": "餐饮",
+            "name": "快餐简餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "日料",
+            "parentId": "餐饮",
+            "name": "日料",
+            "type": "tag-value"
+        },
+        {
+            "id": "西餐正餐",
+            "parentId": "餐饮",
+            "name": "西餐正餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "咖啡水吧",
+            "parentId": "餐饮",
+            "name": "咖啡水吧",
+            "type": "tag-value"
+        },
+        {
+            "id": "零食小吃",
+            "parentId": "餐饮",
+            "name": "零食小吃",
+            "type": "tag-value"
+        },
+        {
+            "id": "韩食",
+            "parentId": "餐饮",
+            "name": "韩食",
+            "type": "tag-value"
+        },
+        {
+            "id": "中餐正餐",
+            "parentId": "餐饮",
+            "name": "中餐正餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "面包甜点",
+            "parentId": "餐饮",
+            "name": "面包甜点",
+            "type": "tag-value"
+        },
+        {
+            "id": "火锅涮锅",
+            "parentId": "餐饮",
+            "name": "火锅涮锅",
+            "type": "tag-value"
+        },
+        {
+            "id": "自助餐",
+            "parentId": "餐饮",
+            "name": "自助餐",
+            "type": "tag-value"
+        },
+        {
+            "id": "茶座",
+            "parentId": "餐饮",
+            "name": "茶座",
+            "type": "tag-value"
+        },
+        {
+            "id": "小家电",
+            "parentId": "家用电器",
+            "name": "小家电",
+            "type": "tag-value"
+        },
+        {
+            "id": "厨房电器",
+            "parentId": "家用电器",
+            "name": "厨房电器",
+            "type": "tag-value"
+        },
+        {
+            "id": "大家电",
+            "parentId": "家用电器",
+            "name": "大家电",
+            "type": "tag-value"
+        },
+        {
+            "id": "家电卖场",
+            "parentId": "家用电器",
+            "name": "家电卖场",
+            "type": "tag-value"
+        },
+        {
+            "id": "快照冲印",
+            "parentId": "生活服务",
+            "name": "快照冲印",
+            "type": "tag-value"
+        },
+        {
+            "id": "花店或水果铺",
+            "parentId": "生活服务",
+            "name": "花店或水果铺",
+            "type": "tag-value"
+        },
+        {
+            "id": "药店",
+            "parentId": "生活服务",
+            "name": "药店",
+            "type": "tag-value"
+        },
+        {
+            "id": "保健品",
+            "parentId": "生活服务",
+            "name": "保健品",
+            "type": "tag-value"
+        },
+        {
+            "id": "皮具保养",
+            "parentId": "生活服务",
+            "name": "皮具保养",
+            "type": "tag-value"
+        },
+        {
+            "id": "图文快印",
+            "parentId": "生活服务",
+            "name": "图文快印",
+            "type": "tag-value"
+        },
+        {
+            "id": "邮局",
+            "parentId": "生活服务",
+            "name": "邮局",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅行社",
+            "parentId": "生活服务",
+            "name": "旅行社",
+            "type": "tag-value"
+        },
+        {
+            "id": "眼镜店",
+            "parentId": "生活服务",
+            "name": "眼镜店",
+            "type": "tag-value"
+        },
+        {
+            "id": "快递公司",
+            "parentId": "生活服务",
+            "name": "快递公司",
+            "type": "tag-value"
+        },
+        {
+            "id": "结婚",
+            "parentId": "消费品类",
+            "name": "结婚",
+            "type": "tag-value"
+        },
+        {
+            "id": "亲子教育",
+            "parentId": "亲子",
+            "name": "亲子教育",
+            "type": "tag-value"
+        },
+        {
+            "id": "月子中心",
+            "parentId": "亲子",
+            "name": "月子中心",
+            "type": "tag-value"
+        },
+        {
+            "id": "亲子游乐",
+            "parentId": "亲子",
+            "name": "亲子游乐",
+            "type": "tag-value"
+        },
+        {
+            "id": "儿童用品",
+            "parentId": "亲子",
+            "name": "儿童用品",
+            "type": "tag-value"
+        },
+        {
+            "id": "考试培训",
+            "parentId": "培训机构",
+            "name": "考试培训",
+            "type": "tag-value"
+        },
+        {
+            "id": "语言培训",
+            "parentId": "培训机构",
+            "name": "语言培训",
+            "type": "tag-value"
+        },
+        {
+            "id": "中端品牌",
+            "parentId": "消费定位",
+            "name": "中端品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "高端品牌",
+            "parentId": "消费定位",
+            "name": "高端品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "大众品牌",
+            "parentId": "消费定位",
+            "name": "大众品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "奢侈品牌",
+            "parentId": "消费定位",
+            "name": "奢侈品牌",
+            "type": "tag-value"
+        },
+        {
+            "id": "瑞士",
+            "parentId": "品牌国家地区",
+            "name": "瑞士",
+            "type": "tag-value"
+        },
+        {
+            "id": "法国",
+            "parentId": "品牌国家地区",
+            "name": "法国",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国香港",
+            "parentId": "品牌国家地区",
+            "name": "中国香港",
+            "type": "tag-value"
+        },
+        {
+            "id": "日本",
+            "parentId": "品牌国家地区",
+            "name": "日本",
+            "type": "tag-value"
+        },
+        {
+            "id": "美国",
+            "parentId": "品牌国家地区",
+            "name": "美国",
+            "type": "tag-value"
+        },
+        {
+            "id": "德国",
+            "parentId": "品牌国家地区",
+            "name": "德国",
+            "type": "tag-value"
+        },
+        {
+            "id": "瑞典",
+            "parentId": "品牌国家地区",
+            "name": "瑞典",
+            "type": "tag-value"
+        },
+        {
+            "id": "意大利",
+            "parentId": "品牌国家地区",
+            "name": "意大利",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国大陆",
+            "parentId": "品牌国家地区",
+            "name": "中国大陆",
+            "type": "tag-value"
+        },
+        {
+            "id": "中国台湾",
+            "parentId": "品牌国家地区",
+            "name": "中国台湾",
+            "type": "tag-value"
+        },
+        {
+            "id": "加拿大",
+            "parentId": "品牌国家地区",
+            "name": "加拿大",
+            "type": "tag-value"
+        },
+        {
+            "id": "英国",
+            "parentId": "品牌国家地区",
+            "name": "英国",
+            "type": "tag-value"
+        },
+        {
+            "id": "韩国",
+            "parentId": "品牌国家地区",
+            "name": "韩国",
+            "type": "tag-value"
+        },
+        {
+            "id": "奥地利",
+            "parentId": "品牌国家地区",
+            "name": "奥地利",
+            "type": "tag-value"
+        },
+        {
+            "id": "西班牙",
+            "parentId": "品牌国家地区",
+            "name": "西班牙",
+            "type": "tag-value"
+        },
+        {
+            "id": "挪威",
+            "parentId": "品牌国家地区",
+            "name": "挪威",
+            "type": "tag-value"
+        },
+        {
+            "id": "澳大利亚",
+            "parentId": "品牌国家地区",
+            "name": "澳大利亚",
+            "type": "tag-value"
+        },
+        {
+            "id": "葡萄牙",
+            "parentId": "品牌国家地区",
+            "name": "葡萄牙",
+            "type": "tag-value"
+        },
+        {
+            "id": "新加坡",
+            "parentId": "品牌国家地区",
+            "name": "新加坡",
+            "type": "tag-value"
+        },
+        {
+            "id": "泰国",
+            "parentId": "品牌国家地区",
+            "name": "泰国",
+            "type": "tag-value"
+        },
+        {
+            "id": "比利时",
+            "parentId": "品牌国家地区",
+            "name": "比利时",
+            "type": "tag-value"
+        },
+        {
+            "id": "丹麦",
+            "parentId": "品牌国家地区",
+            "name": "丹麦",
+            "type": "tag-value"
+        },
+        {
+            "id": "希腊",
+            "parentId": "品牌国家地区",
+            "name": "希腊",
+            "type": "tag-value"
+        },
+        {
+            "id": "荷兰",
+            "parentId": "品牌国家地区",
+            "name": "荷兰",
+            "type": "tag-value"
+        },
+        {
+            "id": "拉脱维亚",
+            "parentId": "品牌国家地区",
+            "name": "拉脱维亚",
+            "type": "tag-value"
+        },
+        {
+            "id": "巴西",
+            "parentId": "品牌国家地区",
+            "name": "巴西",
+            "type": "tag-value"
+        },
+        {
+            "id": "马来西亚",
+            "parentId": "品牌国家地区",
+            "name": "马来西亚",
+            "type": "tag-value"
+        },
+        {
+            "id": "芬兰",
+            "parentId": "品牌国家地区",
+            "name": "芬兰",
+            "type": "tag-value"
+        },
+        {
+            "id": "菲律宾",
+            "parentId": "品牌国家地区",
+            "name": "菲律宾",
+            "type": "tag-value"
+        },
+        {
+            "id": "咖啡店",
+            "parentId": "休闲场所",
+            "name": "咖啡店",
+            "type": "tag-value"
+        },
+        {
+            "id": "电影院",
+            "parentId": "休闲场所",
+            "name": "电影院",
+            "type": "tag-value"
+        },
+        {
+            "id": "美容美甲",
+            "parentId": "休闲场所",
+            "name": "美容美甲",
+            "type": "tag-value"
+        },
+        {
+            "id": "宠物店",
+            "parentId": "休闲场所",
+            "name": "宠物店",
+            "type": "tag-value"
+        },
+        {
+            "id": "茶室",
+            "parentId": "休闲场所",
+            "name": "茶室",
+            "type": "tag-value"
+        },
+        {
+            "id": "摄影",
+            "parentId": "休闲场所",
+            "name": "摄影",
+            "type": "tag-value"
+        },
+        {
+            "id": "轰趴馆",
+            "parentId": "休闲场所",
+            "name": "轰趴馆",
+            "type": "tag-value"
+        },
+        {
+            "id": "酒吧",
+            "parentId": "休闲场所",
+            "name": "酒吧",
+            "type": "tag-value"
+        },
+        {
+            "id": "洗浴足疗",
+            "parentId": "休闲场所",
+            "name": "洗浴足疗",
+            "type": "tag-value"
+        },
+        {
+            "id": "网吧网咖",
+            "parentId": "休闲场所",
+            "name": "网吧网咖",
+            "type": "tag-value"
+        },
+        {
+            "id": "棋牌室",
+            "parentId": "休闲场所",
+            "name": "棋牌室",
+            "type": "tag-value"
+        },
+        {
+            "id": "台球厅",
+            "parentId": "休闲场所",
+            "name": "台球厅",
+            "type": "tag-value"
+        },
+        {
+            "id": "购物中心",
+            "parentId": "线下购物",
+            "name": "购物中心",
+            "type": "tag-value"
+        },
+        {
+            "id": "超市",
+            "parentId": "线下购物",
+            "name": "超市",
+            "type": "tag-value"
+        },
+        {
+            "id": "便利店",
+            "parentId": "购物场所",
+            "name": "便利店",
+            "type": "tag-value"
+        },
+        {
+            "id": "百货商场",
+            "parentId": "购物场所",
+            "name": "百货商场",
+            "type": "tag-value"
+        },
+        {
+            "id": "五星级酒店",
+            "parentId": "酒店",
+            "name": "五星级酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "四星级酒店",
+            "parentId": "酒店",
+            "name": "四星级酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "经济型连锁酒店",
+            "parentId": "酒店",
+            "name": "经济型连锁酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "三星及以下酒店",
+            "parentId": "酒店",
+            "name": "三星及以下酒店",
+            "type": "tag-value"
+        },
+        {
+            "id": "飞机场",
+            "parentId": "交通枢纽",
+            "name": "飞机场",
+            "type": "tag-value"
+        },
+        {
+            "id": "长途汽车站",
+            "parentId": "交通枢纽",
+            "name": "长途汽车站",
+            "type": "tag-value"
+        },
+        {
+            "id": "火车站",
+            "parentId": "交通枢纽",
+            "name": "火车站",
+            "type": "tag-value"
+        },
+        {
+            "id": "景区",
+            "parentId": "旅游景区",
+            "name": "景区",
+            "type": "tag-value"
+        },
+        {
+            "id": "公园",
+            "parentId": "旅游景区",
+            "name": "公园",
+            "type": "tag-value"
+        },
+        {
+            "id": "博物馆",
+            "parentId": "旅游景区",
+            "name": "博物馆",
+            "type": "tag-value"
+        },
+        {
+            "id": "游乐场",
+            "parentId": "旅游景区",
+            "name": "游乐场",
+            "type": "tag-value"
+        },
+        {
+            "id": "动物园",
+            "parentId": "旅游景区",
+            "name": "动物园",
+            "type": "tag-value"
+        },
+        {
+            "id": "植物园",
+            "parentId": "旅游景区",
+            "name": "植物园",
+            "type": "tag-value"
+        },
+        {
+            "id": "高等院校",
+            "parentId": "大学",
+            "name": "高等院校",
+            "type": "tag-value"
+        },
+        {
+            "id": "职业技术学校",
+            "parentId": "大学",
+            "name": "职业技术学校",
+            "type": "tag-value"
+        },
+        {
+            "id": "中学",
+            "parentId": "科教文化",
+            "name": "中学",
+            "type": "tag-value"
+        },
+        {
+            "id": "小学",
+            "parentId": "科教文化",
+            "name": "小学",
+            "type": "tag-value"
+        },
+        {
+            "id": "学前教育",
+            "parentId": "科教文化",
+            "name": "学前教育",
+            "type": "tag-value"
+        },
+        {
+            "id": "艺术兴趣",
+            "parentId": "科教文化",
+            "name": "艺术兴趣",
+            "type": "tag-value"
+        },
+        {
+            "id": "银行",
+            "parentId": "金融服务",
+            "name": "银行",
+            "type": "tag-value"
+        },
+        {
+            "id": "证券",
+            "parentId": "金融服务",
+            "name": "证券",
+            "type": "tag-value"
+        },
+        {
+            "id": "保险",
+            "parentId": "金融服务",
+            "name": "保险",
+            "type": "tag-value"
+        },
+        {
+            "id": "医院",
+            "parentId": "医疗健康",
+            "name": "医院",
+            "type": "tag-value"
+        },
+        {
+            "id": "滑雪场",
+            "parentId": "运动场所",
+            "name": "滑雪场",
+            "type": "tag-value"
+        },
+        {
+            "id": "高尔夫球会",
+            "parentId": "运动场所",
+            "name": "高尔夫球会",
+            "type": "tag-value"
+        },
+        {
+            "id": "健身房",
+            "parentId": "运动场所",
+            "name": "健身房",
+            "type": "tag-value"
+        },
+        {
+            "id": "4S店",
+            "parentId": "汽车相关",
+            "name": "4S店",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车服务",
+            "parentId": "汽车相关",
+            "name": "汽车服务",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车维修",
+            "parentId": "汽车相关",
+            "name": "汽车维修",
+            "type": "tag-value"
+        },
+        {
+            "id": "高（有过付费行为）",
+            "parentId": "游戏付费意愿",
+            "name": "高（有过付费行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "100以下（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "100以下（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "100-500（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "100-500（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "500-1000（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "500-1000（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "1000-5000（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "1000-5000（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "5000以上（近30天付费）",
+            "parentId": "游戏付费额度",
+            "name": "5000以上（近30天付费）",
+            "type": "tag-value"
+        },
+        {
+            "id": "超高频（连续七天以上游戏行为）",
+            "parentId": "游戏频度",
+            "name": "超高频（连续七天以上游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "高频（连续七天有游戏行为）",
+            "parentId": "游戏频度",
+            "name": "高频（连续七天有游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "中频（连续三天有游戏行为）",
+            "parentId": "游戏频度",
+            "name": "中频（连续三天有游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "低频（仅最近一天有游戏行为）",
+            "parentId": "游戏频度",
+            "name": "低频（仅最近一天有游戏行为）",
+            "type": "tag-value"
+        },
+        {
+            "id": "高安装（安装超过7款游戏）",
+            "parentId": "游戏安装",
+            "name": "高安装（安装超过7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "中安装（安装3-7款游戏）",
+            "parentId": "游戏安装",
+            "name": "中安装（安装3-7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "低安装（仅安装1-2款游戏）",
+            "parentId": "游戏安装",
+            "name": "低安装（仅安装1-2款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "高活跃（近30天玩过7款游戏）",
+            "parentId": "游戏活跃",
+            "name": "高活跃（近30天玩过7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "中活跃（近30天玩过3-7款游戏）",
+            "parentId": "游戏活跃",
+            "name": "中活跃（近30天玩过3-7款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "低活跃（近30天玩过1-2款游戏）",
+            "parentId": "游戏活跃",
+            "name": "低活跃（近30天玩过1-2款游戏）",
+            "type": "tag-value"
+        },
+        {
+            "id": "准备要娃",
+            "parentId": "母婴人群",
+            "name": "准备要娃",
+            "type": "tag-value"
+        },
+        {
+            "id": "育儿阶段",
+            "parentId": "家有宝宝",
+            "name": "育儿阶段",
+            "type": "tag-value"
+        },
+        {
+            "id": "家有大宝宝",
+            "parentId": "家有宝宝",
+            "name": "家有大宝宝",
+            "type": "tag-value"
+        },
+        {
+            "id": "家有小宝宝",
+            "parentId": "家有宝宝",
+            "name": "家有小宝宝",
+            "type": "tag-value"
+        },
+        {
+            "id": "孕婴童",
+            "parentId": "母婴人群",
+            "name": "孕婴童",
+            "type": "tag-value"
+        },
+        {
+            "id": "青年大学生",
+            "parentId": "家庭结构",
+            "name": "青年大学生",
+            "type": "tag-value"
+        },
+        {
+            "id": "小小太阳（有0-6岁小孩）",
+            "parentId": "家庭结构",
+            "name": "小小太阳（有0-6岁小孩）",
+            "type": "tag-value"
+        },
+        {
+            "id": "小太阳（有7-17岁小孩）",
+            "parentId": "家庭结构",
+            "name": "小太阳（有7-17岁小孩）",
+            "type": "tag-value"
+        },
+        {
+            "id": "有7-12岁孩童家庭",
+            "parentId": "小太阳",
+            "name": "有7-12岁孩童家庭",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融兴趣人群",
+            "parentId": "金融营销人群",
+            "name": "金融兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "金融触达人群",
+            "parentId": "金融营销人群",
+            "name": "金融触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏兴趣人群",
+            "parentId": "游戏营销人群",
+            "name": "游戏兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "游戏触达人群",
+            "parentId": "游戏营销人群",
+            "name": "游戏触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "电商兴趣人群",
+            "parentId": "电商营销人群",
+            "name": "电商兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "电商触达人群",
+            "parentId": "电商营销人群",
+            "name": "电商触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "社交兴趣人群",
+            "parentId": "社交营销人群",
+            "name": "社交兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "社交触达人群",
+            "parentId": "社交营销人群",
+            "name": "社交触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游兴趣人群",
+            "parentId": "旅游营销人群",
+            "name": "旅游兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "旅游触达人群",
+            "parentId": "旅游营销人群",
+            "name": "旅游触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "出行兴趣人群",
+            "parentId": "出行营销人群",
+            "name": "出行兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "出行触达人群",
+            "parentId": "出行营销人群",
+            "name": "出行触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育兴趣人群",
+            "parentId": "教育营销人群",
+            "name": "教育兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "教育触达人群",
+            "parentId": "教育营销人群",
+            "name": "教育触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读兴趣人群",
+            "parentId": "阅读营销人群",
+            "name": "阅读兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "阅读触达人群",
+            "parentId": "阅读营销人群",
+            "name": "阅读触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐饮兴趣人群",
+            "parentId": "餐饮营销人群",
+            "name": "餐饮兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "餐饮触达人群",
+            "parentId": "餐饮营销人群",
+            "name": "餐饮触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴兴趣人群",
+            "parentId": "母婴营销人群",
+            "name": "母婴兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "母婴触达人群",
+            "parentId": "母婴营销人群",
+            "name": "母婴触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗兴趣人群",
+            "parentId": "医疗营销人群",
+            "name": "医疗兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "医疗触达人群",
+            "parentId": "医疗营销人群",
+            "name": "医疗触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活兴趣人群",
+            "parentId": "生活营销人群",
+            "name": "生活兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "生活触达人群",
+            "parentId": "生活营销人群",
+            "name": "生活触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车兴趣人群",
+            "parentId": "汽车营销人群",
+            "name": "汽车兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "汽车触达人群",
+            "parentId": "汽车营销人群",
+            "name": "汽车触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "美妆兴趣人群",
+            "parentId": "美妆营销人群",
+            "name": "美妆兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "美妆触达人群",
+            "parentId": "美妆营销人群",
+            "name": "美妆触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康兴趣人群",
+            "parentId": "健康营销人群",
+            "name": "健康兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "健康触达人群",
+            "parentId": "健康营销人群",
+            "name": "健康触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "新闻兴趣人群",
+            "parentId": "新闻营销人群",
+            "name": "新闻兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "新闻触达人群",
+            "parentId": "新闻营销人群",
+            "name": "新闻触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "视频兴趣人群",
+            "parentId": "视频营销人群",
+            "name": "视频兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "视频触达人群",
+            "parentId": "视频营销人群",
+            "name": "视频触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐兴趣人群",
+            "parentId": "音乐营销人群",
+            "name": "音乐兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "音乐触达人群",
+            "parentId": "音乐营销人群",
+            "name": "音乐触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产兴趣人群",
+            "parentId": "房产营销人群",
+            "name": "房产兴趣人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "房产触达人群",
+            "parentId": "房产营销人群",
+            "name": "房产触达人群",
+            "type": "tag-value"
+        },
+        {
+            "id": "境内商旅人群30天",
+            "parentId": "商旅人群",
+            "name": "境内商旅人群30天",
+            "type": "tag-value"
+        },
+        {
+            "id": "境外商旅人群30天",
+            "parentId": "商旅人群",
+            "name": "境外商旅人群30天",
+            "type": "tag-value"
+        },
+        {
+            "id": "境内商旅人群90天",
+            "parentId": "商旅人群",
+            "name": "境内商旅人群90天",
+            "type": "tag-value"
+        },
+        {
+            "id": "境外商旅人群90天",
+            "parentId": "商旅人群",
+            "name": "境外商旅人群90天",
+            "type": "tag-value"
+        }
+    ]
+}

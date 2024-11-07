@@ -1,0 +1,46 @@
+html,
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  font-family: Helvetica Neue, PingFang SC, Microsoft Yahei, Arial, Monaco, Menlo, Consolas,
+    DejaVu Sans Mono, monospace;
+  // font-family: Roboto, Helvetica Neue, sans-serif, Monaco, Menlo, Consolas, DejaVu Sans Mono, monospace, Microsoft Yahei, Roboto, Helvetica Neue, sans-serif;
+}
+
+.custom-scroll-container::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+.custom-scroll-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+}
+
+.custom-scroll-container::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.custom-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 2px;
+}
+
+// 全局的写法影响到了antd库提供的组件样式
+::-webkit-scrollbar {
+   width: 4px; /* 纵向滚动条*/
+   height: 4px; /* 横向滚动条 */
+}
+
+/*定义滚动条轨道 内阴影*/
+::-webkit-scrollbar-track {
+ background-color: #f6f6f6;
+ border-radius: 4px;
+}
+
+/*定义滑块 内阴影*/
+::-webkit-scrollbar-thumb {
+ background-color: #c5cfd8ff;
+ border-radius: 4px;
+}

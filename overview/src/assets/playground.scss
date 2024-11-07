@@ -1,0 +1,67 @@
+
+
+.inner-component {
+    width: 200px; height: 200px;
+    background: white;
+}
+
+.animate-border-container {
+    // width: 100%; height: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 3px;
+
+    // mask: 
+    //     linear-gradient(#000, #000 3px, transparent 3px, transparent calc(100% - 3px), #000 calc(100% - 3px), #000),
+    //     linear-gradient(90deg, #000, #000 3px, transparent 3px, transparent, transparent calc(100% - 3px), #000 calc(100% - 3px), #000);
+}
+
+.animate-border-container::before {
+    content: '';
+    position: absolute;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(#ddebf9, #1890ff 25%, transparent 25%, transparent); // conic-gradient(#399953, #399953 25%, #fbb300 25%, #fbb300 50%, #d53e33 50%, #d53e33 75%, #377af5 75%, #377af5);
+    
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+	100% {
+		transform: rotate(1turn);
+	}
+}
+
+
+
+.limit-fetch-pipe {
+    height: 40px;
+    position: relative;
+    
+    .fetch-log-item {
+        display: inline-block;
+        height: 100%;
+        position: absolute;
+        // border-right: 1px solid #1890ff;
+        // border-right: 1px solid #E0E0E0;
+        color: white;
+        line-height: 40px;
+        font-size: 12px;
+    }
+}
+
+.limit-fetch-pipe:not(:last-child) {
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.time-start-flag, .time-cost-flag {
+    position: absolute;
+    color: #333;
+    font-size: 13px;
+    &::before {
+        
+    }
+}

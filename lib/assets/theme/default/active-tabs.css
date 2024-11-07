@@ -1,0 +1,167 @@
+.cc-active-tabs .iconfont {
+  font-size: inherit;
+  color: inherit; }
+
+.cc-active-tabs .ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; }
+
+.cc-active-tabs .badge-icon {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block; }
+  .cc-active-tabs .badge-icon.success {
+    background: #66b54e; }
+  .cc-active-tabs .badge-icon.error {
+    background: #f25b8e; }
+
+.active-tabs-nav {
+  display: flex; }
+  .active-tabs-nav button {
+    border: none;
+    background: #fff;
+    cursor: pointer; }
+  .active-tabs-nav .wrapper {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    border: 1px solid #e2e8ed; }
+    .active-tabs-nav .wrapper .nav-underline {
+      position: absolute;
+      bottom: 0;
+      display: block;
+      height: 2px;
+      background-color: #1790e4;
+      transition: all 0.2s ease-out;
+      z-index: 6; }
+  .active-tabs-nav .item {
+    position: relative;
+    display: flex;
+    height: 22px;
+    line-height: 22px;
+    background: #fff;
+    font-size: 12px;
+    color: #6f6e6e;
+    cursor: pointer; }
+    .active-tabs-nav .item:not(:first-child) {
+      border-left: 1px solid #e2e8ed; }
+    .active-tabs-nav .item:hover::after {
+      z-index: 1;
+      opacity: 1; }
+    .active-tabs-nav .item:hover .item-actions {
+      z-index: 2; }
+    .active-tabs-nav .item::after {
+      content: attr(data-title);
+      opacity: 0;
+      z-index: -1;
+      position: absolute;
+      bottom: -40px;
+      left: 12px;
+      background: #ffffff;
+      border-radius: 2px;
+      padding: 4px 8px;
+      box-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.1);
+      white-space: nowrap;
+      transition: all 500ms; }
+    .active-tabs-nav .item .title {
+      flex: auto;
+      padding-left: 8px; }
+    .active-tabs-nav .item .status {
+      width: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-right: 4px;
+      color: #1790e4; }
+      .active-tabs-nav .item .status.loading > * {
+        animation: rotate 1.5s ease-in infinite; }
+  .active-tabs-nav .item-actions {
+    font-size: 12px;
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    right: 0; }
+    .active-tabs-nav .item-actions button {
+      padding: 0 4px; }
+      .active-tabs-nav .item-actions button:hover {
+        color: #1790e4; }
+
+.active-tabs-actions {
+  min-width: 80px;
+  flex: 1;
+  padding: 0 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; }
+  .active-tabs-actions .cricle-button {
+    border-radius: 50%;
+    background: #edf0f4;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin-left: 2px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 16px;
+    cursor: pointer; }
+    .active-tabs-actions .cricle-button:hover {
+      background: #e2e7ed; }
+  .active-tabs-actions .text-button {
+    border-radius: 2px;
+    background: #edf0f4;
+    color: #6f6e6e;
+    height: 24px; }
+    .active-tabs-actions .text-button:hover {
+      background: #e2e7ed; }
+    .active-tabs-actions .text-button.visible .icon {
+      transform: rotate(180deg); }
+    .active-tabs-actions .text-button .icon {
+      display: inline-block;
+      transform: rotate(0);
+      font-size: 16px;
+      transition: all 300ms; }
+  .active-tabs-actions .text {
+    padding-right: 4px; }
+  .active-tabs-actions i {
+    font-style: normal;
+    color: #a2aab0; }
+
+.active-tabs-container {
+  background: #fff; }
+  .active-tabs-container .hidden {
+    display: none; }
+
+.active-tabs-dropdown {
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.1);
+  transform: translateX(-100%);
+  margin-left: 40px; }
+  .active-tabs-dropdown.button-more-dropdown .active-tabs-dropdown-list .item {
+    text-align: left; }
+  .active-tabs-dropdown-list {
+    padding: 6px 0;
+    margin: 0;
+    max-height: 276px;
+    overflow-y: auto; }
+    .active-tabs-dropdown-list .item {
+      height: 24px;
+      line-height: 24px;
+      font-size: 12px;
+      padding: 0 8px;
+      margin: 2px 0;
+      color: #6f6e6e;
+      list-style: none;
+      text-align: center;
+      cursor: pointer;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      position: relative; }
+      .active-tabs-dropdown-list .item:hover {
+        background: rgba(23, 144, 228, 0.06);
+        color: #1790e4; }

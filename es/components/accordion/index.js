@@ -1,0 +1,57 @@
+import React, { useCallback, useState } from 'react';
+import classNames from 'classnames';
+import PropTypes from 'prop-types';
+import AccordionItem, { ItemTriggerClickHandlerClass } from './AccordionItem';
+const propTypes = {
+  isMulti: PropTypes.bool,
+  activeIndex: PropTypes.number,
+  activeIndexes: PropTypes.arrayOf(PropTypes.number),
+  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
+};
+
+/**
+ * @example
+ * <Accordion isMulti>
+ *     <Accordion.Item title="AccordionTitle1" />
+ * </Accordion>
+ */
+function Accordion(props) {
+  const {
+    isMulti,
+    children
+  } = props;
+  const [activeIndexes, setActiveIndexes] = useState(props.activeIndexes || []);
+  const [activeIndex, setActiveIndex] = useState(props.activeIndex);
+  const checkIsActive = useCallback(idx => {
+    return isMulti ? activeIndexes === null || activeIndexes === void 0 ? void 0 : activeIndexes.includes(idx) : activeIndex > -1 && activeIndex === idx;
+  }, [isMulti, activeIndex, activeIndexes]);
+  const toggleActive = useCallback(idx => {
+    if (isMulti) {
+      setActiveIndexes(activeIndexes.includes(idx) ? activeIndexes.filter(index => index !== idx) : [...activeIndexes, idx]);
+      return;
+    }
+    setActiveIndex(idx);
+  }, [activeIndexes, isMulti]);
+  const clickAccordion = useCallback((e, idx) => {
+    var _e$target, _e$target$className;
+    if ((_e$target = e.target) !== null && _e$target !== void 0 && (_e$target$className = _e$target.className) !== null && _e$target$className !== void 0 && _e$target$className.includes(ItemTriggerClickHandlerClass)) {
+      toggleActive(idx);
+    }
+  }, [toggleActive]);
+  const filterChildren = () => {
+    return React.Children.toArray(children).filter(childEle => (childEle === null || childEle === void 0 ? void 0 : childEle.type) === AccordionItem);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "cc-accordion"
+  }, filterChildren().map((childEle, idx) => /*#__PURE__*/React.createElement("div", {
+    key: idx,
+    className: classNames('cc-accordion-item-wrap', {
+      active: checkIsActive(idx)
+    }),
+    onClick: e => clickAccordion(e, idx)
+  }, childEle)));
+}
+Accordion.propTypes = propTypes;
+Accordion.Item = AccordionItem;
+export default Accordion;
+//# sourceMappingURL=index.js.map

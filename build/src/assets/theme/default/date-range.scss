@@ -1,0 +1,41 @@
+.cc-date-range {
+    display: inline-block;
+    box-shadow: 0px 0px 5px 0px #c5cfd8;
+
+    .calendar-item-wrap {
+        display: inline-block;
+        vertical-align: middle;
+        .prev-btn,
+        .next-btn {
+            display: none;
+        }
+
+        .cc-calendar {
+            box-shadow: none;
+        }
+    }
+    .calendar-item-wrap.first {
+        .prev-btn {
+            display: block;
+        }
+    }
+    .calendar-item-wrap.last {
+        .next-btn {
+            display: block;
+        }
+    }
+}
+
+.cc-date-range-picker-drop-panel {
+    min-width: 496px;
+}
+
+.cc-date-picker.cc-daterange-picker.cc-daterange-picker-holdpanel {
+    min-width: 496px;
+}
+
+.cc-date-picker.cc-daterange-picker-holdpanel {
+    .cc-date-picker-drop-panel {
+        position: relative;
+    }
+}

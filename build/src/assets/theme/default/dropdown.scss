@@ -1,0 +1,68 @@
+.dropdown-container {
+    font-size: 12px;
+    color: #333;
+
+    position: absolute;
+    z-index: 100;
+    min-width: 100px;
+    min-height: 20px;
+    // box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+    // border-radius: 3px;
+
+    // background: #fff;
+}
+
+.popup-container {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+    background: #fff;
+}
+
+.drop-dimmer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    // bottom: 0;
+    height: 1px;
+    // background: rgba(0, 0, 0, 0.02);
+    // z-index: 90;
+}
+
+
+.dropdown-top-arrow, .dropdown-bottom-arrow {
+    display: block;
+    position: absolute;
+    width: 0px;
+    /* height: 18px; */
+    left: 10px;
+    top: -18px;
+    background: transparent;
+    border: 9px solid transparent;
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-top-arrow::after, .dropdown-bottom-arrow::after {
+    content: ' ';
+    display: inline-block;
+    position: absolute;
+    /* width: 18px; */
+    /* height: 18px; */
+    left: -9px;
+    top: -8px;
+    background: transparent;
+    border: 9px solid transparent;
+    border-bottom-color: white;
+}
+
+.dropdown-bottom-arrow {
+    top: 100%;
+    border-bottom-color: transparent;
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-bottom-arrow::after {
+    top: -10px;
+    background: transparent;
+    border: 9px solid transparent;
+    border-top-color: white;
+}

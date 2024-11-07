@@ -1,0 +1,164 @@
+.cc-select-wrapper.cc-form-input-wrap {
+  position: relative;
+  vertical-align: middle;
+  color: #67717a;
+  width: 150px; }
+  .cc-select-wrapper.cc-form-input-wrap .cc-select-value {
+    display: block;
+    padding-right: 20px;
+    height: 26px;
+    line-height: 26px;
+    min-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; }
+  .cc-select-wrapper.cc-form-input-wrap .cc-select-value-empty {
+    color: #ccc; }
+  .cc-select-wrapper.cc-form-input-wrap .icon-drop {
+    position: absolute;
+    font-size: 20px;
+    height: 16px;
+    line-height: 16px;
+    right: 10px;
+    top: 50%;
+    margin-top: -8px;
+    color: #858D95; }
+  .cc-select-wrapper.cc-form-input-wrap .dropdown-container.dropdown-panel-container {
+    width: 100%;
+    min-height: 32px;
+    left: 0;
+    top: 100%;
+    margin-top: 2px; }
+
+.cc-select-option {
+  line-height: 28px;
+  padding: 0px 10px;
+  color: #67717a;
+  display: inline;
+  vertical-align: middle; }
+
+.cc-select-option-wrapper {
+  cursor: pointer;
+  padding: 1px 0; }
+
+.cc-select-option-wrapper.hide {
+  display: none; }
+
+.cc-select-option-wrapper:not(.disabled) .cc-select-option.selected {
+  color: #1790e4; }
+
+.cc-select-option-wrapper:not(.disabled):hover {
+  background: rgba(23, 144, 228, 0.06); }
+
+.cc-select-option-wrapper.multi-mode .cc-checkbox.block-mode {
+  display: block; }
+
+.cc-select-option-wrapper.multi-mode .cc-checkbox {
+  padding-left: 10px;
+  margin-right: 0;
+  display: inline-block;
+  vertical-align: middle; }
+
+.cc-select-option-wrapper.multi-mode .cc-select-option {
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: 0px; }
+
+.cc-select-option-group .group-option-label {
+  color: #67717a;
+  line-height: 28px;
+  padding-left: 8px;
+  opacity: 0.5; }
+
+.cc-select-option-group .cc-select-option {
+  padding-left: 18px; }
+
+.cc-select-options-container {
+  max-height: 300px;
+  min-height: 30px;
+  overflow-y: auto; }
+  .cc-select-options-container .cc-checkbox {
+    padding-top: 0;
+    padding-bottom: 0; }
+
+.cc-select-options-container::-webkit-scrollbar {
+  width: 2px;
+  height: 2px; }
+
+.cc-select-options-container::-webkit-scrollbar-thumb {
+  background: #ccc; }
+
+.cc-select-options-container::-webkit-scrollbar-corner {
+  background: transparent; }
+
+.cc-select-options-container::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 2px; }
+
+.cc-select-wrapper.pos-top.cc-form-input-wrap .dropdown-container.dropdown-panel-container {
+  top: unset;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 2px; }
+
+.cc-select-wrapper.disabled {
+  opacity: 0.6; }
+
+.cc-select-option-wrapper.disabled {
+  opacity: 0.6; }
+
+.cc-select-wrapper .cc-select-option-wrapper.multi-mode .cc-select-option {
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  max-width: 270px; }
+
+.cc-select-wrapper.cc-form-input-wrap .cc-select-value.multi-mode {
+  height: unset;
+  min-height: 26px;
+  max-width: 370px;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; }
+
+.cc-select-wrapper.cc-form-input-wrap.tag-mode .cc-select-value.multi-mode {
+  overflow-x: unset;
+  text-overflow: unset;
+  white-space: unset; }
+
+.multi-operations-wrap {
+  padding: 0 10px;
+  font-size: 12px; }
+  .multi-operations-wrap .multi-selectall {
+    padding-right: 10px; }
+  .multi-operations-wrap .multi-selectall,
+  .multi-operations-wrap .multi-cancelselectall {
+    cursor: pointer; }
+  .multi-operations-wrap .multi-selectall:hover,
+  .multi-operations-wrap .multi-cancelselectall:hover {
+    color: #1790e4; }
+
+.cc-select-dropdown.popup-container {
+  min-width: 200px; }
+  .cc-select-dropdown.popup-container .super-tree-wrapper .group-tree-node {
+    min-width: 200px; }
+  .cc-select-dropdown.popup-container .super-tree-wrapper .group-tree-node .tree-node-content-wrapper {
+    margin-left: -16px;
+    margin-right: -16px; }
+  .cc-select-dropdown.popup-container .super-tree-wrapper .group-tree-node .tree-node-content.selected {
+    border-left-color: transparent; }
+
+.cc-selected-value-tag {
+  padding: 4px 8px;
+  background: #F3F6FB;
+  margin: 0 2px;
+  border-radius: 2px;
+  padding-right: 18px;
+  position: relative;
+  white-space: nowrap; }
+  .cc-selected-value-tag .remove-icon {
+    position: absolute;
+    right: 4px;
+    font-size: 12px;
+    color: #858D95;
+    transform: scale(0.9);
+    cursor: pointer; }

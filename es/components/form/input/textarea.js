@@ -1,0 +1,41 @@
+import React, { Component } from 'react';
+import { classes } from './../../../utils';
+import Input from './index';
+export default class Textarea extends Input {
+  classesMap() {
+    let classNameMap = {
+      'cc-form-input-wrap': true,
+      'cc-form-textarea-wrap': true,
+      invalid: this.state.invalid,
+      focus: this.state.focus
+    };
+    this.props.className && (classNameMap[this.props.className] = true);
+    return classNameMap;
+  }
+  renderCount() {
+    if (this.props.maxLength > 0) {
+      let currentNum = this.state.value ? this.state.value.length : 0;
+      return /*#__PURE__*/React.createElement("span", {
+        className: "cc-form-text-count"
+      }, currentNum, "/", this.props.maxLength);
+    }
+    return null;
+  }
+  renderInput() {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("textarea", {
+      className: "custom-scroll-container",
+      ref: "iptEle",
+      required: true,
+      placeholder: this.props.placeholder || this.getDefaultPlaceHolder(),
+      defaultValue: this.state.value || '',
+      onChange: this.onChange,
+      onFocus: e => this.setState({
+        focus: true
+      }, () => this.triggerOriginEvent('onFocus', e)),
+      onBlur: e => this.setState({
+        focus: false
+      }, () => this.triggerOriginEvent('onBlur', e))
+    }), this.renderCount());
+  }
+}
+//# sourceMappingURL=textarea.js.map

@@ -1,0 +1,156 @@
+.cc-calendar {
+  min-width: 248px;
+  width: 100%;
+  max-width: 330px;
+  background: #fefefe;
+  box-shadow: 0px 0px 5px 0px #c5cfd8; }
+  .cc-calendar .cc-calendar-header {
+    width: 100%;
+    font-size: 12px;
+    font-family: HelveticaNeue, HelveticaNeue-Medium;
+    font-weight: 600;
+    text-align: center;
+    color: #35393f;
+    line-height: 40px;
+    border-bottom: 1px solid #e0e0e0;
+    position: relative; }
+    .cc-calendar .cc-calendar-header .cc-calendar-header-year-label {
+      margin-right: 4px; }
+    .cc-calendar .cc-calendar-header .cc-calendar-header-year-label,
+    .cc-calendar .cc-calendar-header .cc-calendar-header-month-label {
+      display: inline-block;
+      cursor: default; }
+    .cc-calendar .cc-calendar-header .cc-calendar-header-year-label:hover,
+    .cc-calendar .cc-calendar-header .cc-calendar-header-month-label:hover {
+      color: #1790e4; }
+    .cc-calendar .cc-calendar-header .icon-arrow {
+      position: absolute;
+      font-size: 14px;
+      height: 14px;
+      line-height: 14px;
+      top: 50%;
+      margin-top: -7px;
+      cursor: pointer;
+      color: rgba(0, 0, 0, 0.45); }
+    .cc-calendar .cc-calendar-header .icon-arrow.cuicon-double-arrow-left {
+      left: 20px; }
+    .cc-calendar .cc-calendar-header .icon-arrow.cuicon-arrow-left {
+      left: 40px; }
+    .cc-calendar .cc-calendar-header .icon-arrow.cuicon-double-arrow-right {
+      right: 20px; }
+    .cc-calendar .cc-calendar-header .icon-arrow.cuicon-arrow-right1 {
+      right: 40px; }
+  .cc-calendar .cc-calendar-day-container {
+    padding: 8px 10px;
+    overflow: hidden; }
+  .cc-calendar .cc-calendar-date-week-row {
+    margin: 0 -0.9;
+    font-size: 0; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece {
+      font-size: 12px;
+      display: inline-block;
+      vertical-align: middle;
+      width: 14%;
+      text-align: center;
+      height: 30px;
+      line-height: 30px;
+      cursor: default;
+      position: relative; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.week-label {
+      font-weight: 600; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece:not(.week-label):not(.selected):not(.disabled):hover .date-number-wrap {
+      background: rgba(23, 144, 228, 0.06);
+      color: #1790e4; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.is-today .date-number-wrap {
+      border: 1px solid #1790e4;
+      border-radius: 2px;
+      color: #1790e4; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.selected .date-number-wrap {
+      background: #1790e4;
+      color: #fff;
+      border: 1px solid #1790e4; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.not-current .date-number-wrap {
+      color: #d0d4d7; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.disabled .date-number-wrap {
+      opacity: 0.6; }
+    .cc-calendar .cc-calendar-date-week-row .date-number-wrap {
+      padding: 4px 0;
+      border-radius: 2px; }
+    .cc-calendar .cc-calendar-date-week-row .date-number {
+      display: inline-block;
+      text-align: center;
+      width: 20px; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.covered .cc-calendar-date-day-piece-rect {
+      display: block;
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      right: 0px;
+      left: 0px;
+      background: rgba(43, 149, 179, 0.06); }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current:first-child.covered .cc-calendar-date-day-piece-rect {
+      left: 15%; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current:last-child.covered .cc-calendar-date-day-piece-rect {
+      right: 15%; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.hover-covered .cc-calendar-date-day-piece-rect {
+      display: block;
+      position: absolute;
+      top: 2px;
+      bottom: 3px;
+      right: 1px;
+      left: 1px;
+      border-style: dashed;
+      border-width: 0px;
+      border-top-width: 1px;
+      border-bottom-width: 1px; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.covered.start .cc-calendar-date-day-piece-rect {
+      left: 15%; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.covered.end .cc-calendar-date-day-piece-rect {
+      right: 15%; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current:first-child.hover-covered .cc-calendar-date-day-piece-rect {
+      left: 15%;
+      border-left-width: 1px; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current:last-child.hover-covered .cc-calendar-date-day-piece-rect {
+      right: 15%;
+      border-right-width: 1px; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.hover-covered.hover-end .cc-calendar-date-day-piece-rect {
+      right: 15%;
+      border-right-width: 1px; }
+    .cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.hover-covered.hover-start .cc-calendar-date-day-piece-rect {
+      left: 15%;
+      border-left-width: 1px; }
+  .cc-calendar .cc-calendar-month-container {
+    padding: 8px 10px;
+    overflow: hidden; }
+  .cc-calendar .cc-calendar-date-month-row {
+    font-size: 0; }
+    .cc-calendar .cc-calendar-date-month-row .cc-calendar-date-month-piece {
+      font-size: 12px;
+      width: 25%;
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+      height: 30px;
+      line-height: 30px;
+      color: #67717a;
+      cursor: default; }
+    .cc-calendar .cc-calendar-date-month-row .month-label-wrap {
+      padding: 4px 0; }
+    .cc-calendar .cc-calendar-date-month-row .month-label {
+      display: inline-block;
+      text-align: center;
+      width: 44px; }
+    .cc-calendar .cc-calendar-date-month-row .cc-calendar-date-month-piece:not(.selected):hover .month-label-wrap {
+      background: rgba(43, 149, 179, 0.06);
+      color: #1790e4; }
+    .cc-calendar .cc-calendar-date-month-row .cc-calendar-date-month-piece.selected .month-label-wrap {
+      background: #1790e4;
+      color: #fff; }
+  .cc-calendar .cc-calendar-footer {
+    padding: 7px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0; }
+  .cc-calendar .cc-calendar-today-btn {
+    color: #1790e4;
+    cursor: default;
+    font-size: 12px; }

@@ -1,0 +1,42 @@
+{
+    "DATA_TABLE_LABEL_PAGE": "Page",
+    "DATA_TABLE_LABEL_ROWS_PER_PAGE": "Row per page",
+    "DATA_TABLE_LABEL_OF": "of",
+    "CHANGE_YOUR_PASSWORD": "Change your password",
+    "LOG_OUT": "Log out",
+    "HOME": "Home",
+    "RESET": "Reset",
+
+    "TODAY": "Today",
+    "Sun": "Sun", "Mon": "Mon", "Tue": "Tue", "Wed": "Wed", "Thu": "Thu", "Fri": "Fri", "Sat": "Sat",
+
+
+    "TOTAL_OF": "",
+    "UNIT_RECORDS": "record(s)",
+    "CURRENT_RECORDS": "currently ",
+    "EACH_PAGE_COUNT": "item(s) per page",
+
+    "NEW": "Create",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+
+    "NAME": "Name",
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm",
+    "SELECT_DATE": "Select Date",
+    "SELECT_DATETIME": "Select DateTime",
+    "SELECT_TIME": "Select Time",
+    "START_DATE": "Start Date",
+    "END_DATE": "End Date",
+    "NOW": "Now",
+    "CHOOSE": "Choose...",
+    "CHOOSE_ALL": "All",
+    "CLEAR_ALL": "Clear",
+    "SEARCH": "Search",
+    "ALL": "All",
+    "NO_DATA": "No Data",
+    "NO_DATA_OR_NO_PRIVILEGES": "No content or permission, please search again",
+    "LAST_X_DAYS": "Last {x} days",
+    "CLEAR": "Clear",
+    "LOADING": "loading"
+}

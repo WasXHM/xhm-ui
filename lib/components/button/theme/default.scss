@@ -1,0 +1,129 @@
+@import './../../../assets/theme/default/variables.scss';
+
+.cc-btn {
+  display: inline-block;
+  min-width: 64px;
+  padding: 0 8px;
+  height: 28px;
+  line-height: 28px;
+  // padding: 4px 15px;
+  font-size: 13px;
+  border-radius: 2px;
+  border: 1px solid #d9d9d9;
+  color: #67717a;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  margin: 0 4px;
+  box-sizing: content-box;
+  font-size: 0;
+  vertical-align: middle;
+
+  .cc-btn-left-icon {
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 16px;
+      height: 16px;
+      margin-right: 4px;
+  }
+
+  // margin-bottom:10px;
+  .cuicon-loading,
+  .cuicon-loadingOuter {
+    display: inline-block;
+    vertical-align: middle;
+    // margin-right: 8px;
+    animation: rotate 1.5s ease-in infinite;
+    line-height: 16px;
+    height: 16px;
+    margin-right: 4px;
+  }
+
+  .label {
+    display: inline-block;
+    font-size: 12px;
+    vertical-align: middle;
+  }
+}
+
+.cc-btn.size-tiny {
+  min-width: 50px;
+  // font-size: 12px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 4px;
+}
+
+.cc-btn.size-large {
+  min-width: 100px;
+  font-size: 15px;
+  height: 36px;
+  line-height: 36px;
+  margin: 0 4px;
+}
+
+.cc-btn:not(.type-primary):not(.disabled):hover {
+  color: $primary-color;
+  opacity: 0.9;
+}
+
+.cc-btn:not(.type-text):not(.disabled):not(.loading):hover {
+  border-color: $primary-color;
+  opacity: .9;
+}
+
+.cc-btn.type-primary {
+  color: #fff;
+  background: $primary-color;
+  border-color: transparent;
+}
+
+.cc-btn.type-cancel {
+  border-color: transparent;
+}
+
+.cc-btn.type-text {
+  border-color: transparent;
+  color: $primary-color;
+}
+
+.cc-btn.type-text:hover {
+  color: $primary-color;
+  opacity: .9;
+}
+
+.cc-btn.type-primary:not(.disabled):hover {
+  background: $primary-color;
+  opacity: .9;
+}
+
+.cc-btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+  &:hover{
+    opacity: 0.3;
+  }
+  // background: #f7f9fa;
+  // color: #d0d4d7;
+  // border-color: #e2e6e9;
+}
+
+.cc-btn.loading {
+  cursor: not-allowed;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+.ant-layout {
+  .cc-btn {
+    box-sizing: content-box;
+  }
+}

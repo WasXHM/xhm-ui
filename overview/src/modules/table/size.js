@@ -1,0 +1,83 @@
+import React, { Component } from 'react';
+
+import { Table } from 'xhm-ui';
+
+export default class TableDemo extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {};
+    this.state.dataSource = [
+      {
+        key: '1',
+        name: '小红帽',
+        nickName: 'XHM',
+        age: 25,
+        address: '西湖区湖底公园1号',
+        favorite: ['草莓', '西瓜', '火锅', '钵钵鸡']
+      },
+      {
+        key: '2',
+        name: '大灰狼',
+        nickName: 'DHL',
+        age: 32,
+        address: '西湖区湖底公园1号',
+        favorite: ['火龙果', '柚子', '猪手爪', '烤鱼']
+      },
+      {
+        key: '3',
+        name: '哆啦A梦',
+        nickName: 'Doraemon',
+        age: 1000,
+        address: '日本富山县',
+        favorite: ['铜锣烧']
+      },
+      {
+        key: '4',
+        name: '三花田园猫',
+        nickName: 'Three Color Cat',
+        age: 0.2,
+        address: '宜山路900号',
+        favorite: ['鱼', '旺仔小馒头']
+      }
+    ];
+    this.state.columns = [
+      {
+        title: 'ID',
+        dataIndex: 'key',
+        key: 'key'
+      },
+      {
+        title: '姓名',
+        dataIndex: 'name',
+        key: 'name'
+        // percentWidth: '20'
+      },
+      {
+        title: '昵称',
+        dataIndex: 'nickName',
+        key: 'nickName',
+        data: function (data) {
+          return data && data['nickName'] && 'WAS-' + data['nickName'];
+        }
+        // percentWidth: '20'
+      },
+      {
+        title: '年龄',
+        dataIndex: 'age',
+        key: 'age',
+        percentWidth: '10'
+      }
+    ];
+  }
+
+  render() {
+    return <div style={{ width: '620px' }}><Table 
+      size="tiny"
+      dataSource={this.state.dataSource} 
+      columns={this.state.columns} 
+      rowClassName={function (data, rowIdx) { return `row${rowIdx}`; }}
+      rowStyle={function (data, rowIdx) { return rowIdx%2 == 0 ? {  } : { background: 'rgba(24, 144, 255, 0.06)' } }}
+    ></Table></div>;
+  }
+}

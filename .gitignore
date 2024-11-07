@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+src/.DS_Store
+dll/
+coverage/
+.idea
+*.log
+*sublime*
+*.bat
+config.json
+yarn.lock
+.vscode/
+overview-dist/
+package-lock.json
+.npmrc

@@ -1,0 +1,8 @@
+.cc-popup-portal {
+  box-shadow: 0px 0px 5px 0px #c5cfd8;
+  font-size: 12px;
+  padding: 2px 6px;
+  color: #919da3;
+  background: #fff;
+  z-index: 2000;
+  position: fixed; }

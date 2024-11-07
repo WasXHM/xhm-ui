@@ -1,0 +1,159 @@
+.cc-date-picker {
+  display: inline-block;
+  position: relative; }
+  .cc-date-picker .cc-date-picker-drop-panel {
+    position: absolute;
+    display: none;
+    top: 100%;
+    left: 0;
+    min-width: 100%;
+    z-index: 10; }
+  .cc-date-picker .cc-date-picker-drop-panel.visible {
+    display: block; }
+
+.cc-date-picker.disabled {
+  opacity: 0.6; }
+
+.cc-date-picker .cc-form-input-wrap {
+  width: 100%;
+  padding-right: 24px; }
+  .cc-date-picker .cc-form-input-wrap .cc-date-picker-input {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; }
+
+.cc-date-picker .date-icon,
+.cc-date-picker .time-icon {
+  position: absolute;
+  font-size: 16px;
+  line-height: 14px;
+  height: 14px;
+  right: 8px;
+  top: 50%;
+  margin-top: -7px;
+  color: #919da3; }
+
+.cc-time-picker .cc-timer {
+  box-shadow: none; }
+
+.cc-time-picker .cc-timer-wrap {
+  box-shadow: 0px 0px 5px 0px #c5cfd8; }
+
+.cc-time-picker .cc-time-picker-footer {
+  padding: 7px;
+  border-top: 1px solid #e0e0e0;
+  position: relative;
+  text-align: right;
+  background: #fff; }
+
+.cc-time-picker .cc-time-now-btn {
+  color: #1790e4;
+  cursor: default;
+  font-size: 12px;
+  padding: 3px 12px;
+  position: absolute;
+  left: 7px;
+  display: inline-block; }
+
+.cc-time-picker .cc-time-submit-btn {
+  background: #1790e4;
+  cursor: default;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 12px;
+  border-radius: 2px;
+  text-align: center;
+  display: inline-block; }
+
+.cc-time-picker .cc-time-submit-btn.disabled {
+  color: #e2e6e9;
+  background: #edf0f4;
+  border: 1px solid #e2e6e9;
+  padding: 2px 11px;
+  cursor: default; }
+
+.cc-date-picker-drop-panel.visible {
+  box-shadow: 0px 0px 5px 0px #c5cfd8; }
+
+.cc-datetime-picker-drops-container.time-column-count-3 {
+  padding-right: 248px; }
+  .cc-datetime-picker-drops-container.time-column-count-3 .cc-timer.column_count_3 {
+    width: 248px; }
+
+.cc-datetime-picker-drops-container.time-column-count-2 {
+  padding-right: 166px; }
+  .cc-datetime-picker-drops-container.time-column-count-2 .cc-timer.column_count_2 {
+    width: 166px; }
+
+.cc-datetime-picker-drops-container.time-column-count-1 {
+  padding-right: 83px; }
+  .cc-datetime-picker-drops-container.time-column-count-1 .cc-timer.column_count_1 {
+    width: 83px; }
+
+.cc-datetime-picker-drops-container {
+  position: relative;
+  padding-right: 248px; }
+  .cc-datetime-picker-drops-container .cc-timer {
+    box-shadow: none; }
+  .cc-datetime-picker-drops-container .cc-calendar {
+    box-shadow: none; }
+  .cc-datetime-picker-drops-container .cc-timer {
+    position: absolute;
+    right: -1px;
+    top: 0;
+    width: 248px;
+    height: 100%;
+    border-left: 1px solid #e0e0e0;
+    min-height: 200px; }
+  .cc-datetime-picker-drops-container .cc-timer.column_count_3 {
+    width: 248px; }
+
+.cc-datetime-picker-drops-footer {
+  border-top: 1px solid #e0e0e0;
+  padding: 7px;
+  position: relative;
+  text-align: right;
+  background: #fff; }
+  .cc-datetime-picker-drops-footer .cc-datetime-now-btn {
+    color: #1790e4;
+    cursor: default;
+    font-size: 12px;
+    padding: 3px 12px;
+    position: absolute;
+    left: 7px;
+    display: inline-block; }
+  .cc-datetime-picker-drops-footer .cc-datetime-submit-btn {
+    background: #1790e4;
+    cursor: default;
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 2px;
+    text-align: center;
+    display: inline-block; }
+  .cc-datetime-picker-drops-footer .cc-datetime-submit-btn.disabled {
+    color: #e2e6e9;
+    background: #edf0f4;
+    border: 1px solid #e2e6e9;
+    padding: 2px 11px;
+    cursor: default; }
+
+.cc-daterange-picker .cc-form-input-wrap {
+  padding-right: 24px; }
+  .cc-daterange-picker .cc-form-input-wrap .split-flag {
+    font-size: 12px;
+    padding: 0 10px; }
+  .cc-daterange-picker .cc-form-input-wrap input {
+    width: calc(50% - 16px);
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; }
+
+.cc-date-picker-drop-panel .cc-date-range {
+  box-shadow: none;
+  border-bottom: 1px solid #e0e0e0; }
+
+.cc-daterange-picker-footer {
+  padding: 6px 8px;
+  padding-left: 0; }

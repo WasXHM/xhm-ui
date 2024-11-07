@@ -1,0 +1,183 @@
+import React, { Component } from 'react';
+
+import Checkbox from './checkbox';
+
+import AnyMap from './../../../core/anyMap';
+import ObserverService from './../../../core/observerService';
+import ObserverComponent from './../../../core/observerComponent';
+
+const OPTION_SELECTED_CHANGED = 'OPTION_SELECTED_CHANGED';
+const OPTION_ALL_SELECTED_CHANGED = 'OPTION_ALL_SELECTED_CHANGED';
+
+class CheckboxCollectionService extends ObserverService {
+    constructor(options, value) {
+        super();
+
+        this.selectedValue = value || [];
+        this.options = options || [];
+        this.optionMap = new AnyMap();
+        this.options.map(option => {
+            option.selected = (this.selectedValue.indexOf(option.value) > -1)
+
+            this.optionMap.set(option.value, option)
+        });
+    }
+
+    setValue(selectedValueList) {
+        this.selectedValue = selectedValueList || [];
+        this.options.map(option => {
+            option.selected = (this.selectedValue.indexOf(option.value) > -1)
+            // this.triggerEvent(OPTION_SELECTED_CHANGED, option);
+        });
+
+        // this.triggerEvent(OPTION_ALL_SELECTED_CHANGED, this.getStatus().all);
+    }
+
+    selectOption(value, selected) {
+        let option = this.optionMap.get(value);
+        option.selected = selected;
+
+        this.triggerEvent(OPTION_SELECTED_CHANGED, option);
+    }
+
+    selectAllOption(selected) {
+        this.options.map(option => (option.selected = selected));
+
+        this.triggerEvent(OPTION_SELECTED_CHANGED);
+
+        this.triggerEvent(OPTION_ALL_SELECTED_CHANGED, selected);
+    }
+
+    getStatus() {
+        let allSelected = true,
+            indeterminate = false;
+        this.options.map(option => {
+            allSelected = allSelected && option.selected;
+            indeterminate = indeterminate || option.selected;
+        });
+        let allNotSeleted = !allSelected && !indeterminate; // 非全选 也 非半选 才代表 全未选中
+
+        const isOptionsEmpty = !this.options?.length;
+
+        return {
+            all: allSelected && !isOptionsEmpty,
+            indeterminate: indeterminate && !isOptionsEmpty,
+            allNot: allNotSeleted || isOptionsEmpty,
+            selectedData: this.options.filter(option => option.selected).map(option => option.value)
+        };
+    }
+
+    getOptionSelected(value) {
+        let selectedData = this.getStatus().selectedData || [];
+        return selectedData.indexOf(value) > -1;
+    }
+}
+
+const CheckboxCollectionGenerator = function (options, value) {
+    let observer = new CheckboxCollectionService(options, value);
+
+    class ObserverAllCheckbox extends ObserverComponent {
+        constructor(props) {
+            super(props);
+
+            this.service = observer;
+
+            // this.state = { selected: this.props.selected };
+            this.state = { selected: this.service.getStatus().all }
+
+            this.selectOption = this.selectOption.bind(this);
+        }
+
+        selectOption(selected) {
+            this.state.selected = selected;
+            this.service.selectAllOption(selected);
+            this.props.onChange &&
+                typeof this.props.onChange == 'function' &&
+                this.props.onChange(selected, null);
+        }
+
+        render() {
+            let selected = this.service.getStatus().all;
+
+            return (
+                <Checkbox
+                    {...this.props}
+                    selected={selected}
+                    onChange={this.selectOption}
+                ></Checkbox>
+            );
+        }
+
+        componentDidMount() {
+            // this.bindEvent(OPTION_SELECTED_CHANGED, value => {
+            //     let status = this.service.getStatus();
+            //     if (this.state.selected != status.all) {
+            //         this.state.selected = status.all;
+            //         this.setState({ selected: this.state.selected });
+            //     }
+            // });
+
+            this.bindEvent(OPTION_SELECTED_CHANGED, () => {
+                this.setState({ ...this.state });
+            });
+        }
+    }
+
+    class ObserverCheckbox extends ObserverComponent {
+        constructor(props) {
+            super(props);
+
+            this.service = observer;
+
+            this.state = {
+                // selected: this.service.getOptionSelected(this.props.value) //this.props.selected
+            };
+
+            this.selectOption = this.selectOption.bind(this);
+        }
+
+        selectOption(selected) {
+            // this.state.selected = selected;
+            this.service.selectOption(this.props.value, selected);
+
+            this.props.onChange &&
+                typeof this.props.onChange == 'function' &&
+                this.props.onChange(selected, this.props.value);
+        }
+
+        render() {
+            let selected = this.service.getOptionSelected(this.props.value);
+
+            return (
+                <Checkbox
+                    {...this.props}
+                    selected={selected}
+                    onChange={this.selectOption}
+                ></Checkbox>
+            );
+        }
+
+        componentDidMount() {
+            // this.bindEvent(OPTION_ALL_SELECTED_CHANGED, allSelected => {
+            //     this.state.selected = allSelected;
+            //     this.setState({ selected: this.state.selected });
+            // });
+
+            this.bindEvent(OPTION_SELECTED_CHANGED, () => {
+                this.setState({ ...this.state });
+            });
+
+            // this.bindEvent(OPTION_SELECTED_CHANGED, () => {
+            //     let selected = this.service.getOptionSelected(this.props.value);
+            //     if (this.state.selected !== selected) {
+            //         // this.setState({ selected: selected });
+            //         this.selectOption(selected);
+            //     }
+            // });
+        }
+    }
+
+    return { AllCheckbox: ObserverAllCheckbox, Checkbox: ObserverCheckbox, observer: observer };
+};
+
+export default CheckboxCollectionGenerator;

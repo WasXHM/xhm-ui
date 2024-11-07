@@ -1,0 +1,79 @@
+.tree-operator-menu,
+.tree-operator-editor {
+    min-width: 80px;
+    background: white;
+    box-shadow: 0px 0px 5px 0px #c5cfd8;
+    border-radius: 2px;
+    font-size: 12px;
+    color: #67717a;
+
+    .tree-operator-menu-item {
+        line-height: 28px;
+        text-align: center;
+        cursor: pointer;
+    }
+    .tree-operator-menu-item:hover {
+        background-color: rgba(43, 149, 179, 0.06);
+    }
+}
+.tree-operator-menu {
+    padding: 2px 0;
+}
+
+.tree-operator-editor {
+    margin-top: -30px;
+    margin-left: 10px;
+    width: 340px;
+    .tree-operator-title {
+        width: 100%;
+        box-sizing: border-box;
+        line-height: 36px;
+        padding: 0 18px;
+        font-size: 13px;
+        position: relative;
+        border-bottom: 1px solid #e0e0e0;
+        .close-icon {
+            font-size: 13px;
+            height: 20px;
+            line-height: 20px;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            margin-top: -10px;
+            cursor: pointer;
+        }
+        .arrow-icon {
+            display: inline-block;
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            box-shadow: -1px -1px 1px -1px #c5cfd8;
+            top: 50%;
+            margin-top: -6px;
+            left: -6px;
+            z-index: 10000;
+            background: white;
+            transform: rotate(-45deg);
+        }
+    }
+
+    .tree-operator-form {
+        padding: 0 16px;
+        height: 50px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        align-content: center;
+        justify-content: flex-start;
+    }
+
+    .tree-operator-footer {
+        border-top: 1px solid #e0e0e0;
+        height: 36px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        align-content: center;
+        justify-content: flex-end;
+    }
+}

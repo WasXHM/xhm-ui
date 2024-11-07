@@ -1,0 +1,28 @@
+.detail-panel {
+    padding: 6px 10px;
+
+    .detail-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        min-width: 100px;
+        line-height: 24px;
+
+        .detail-label {
+            padding-right: 20px;
+        }
+        .detail-content {
+            font-weight: 600;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: right;
+            min-width: 100px;
+        }
+    }
+}
+
+.special-super-tree .search-ipt-container-wrap {
+    padding-right: 40px;
+}

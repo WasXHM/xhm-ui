@@ -1,0 +1,114 @@
+.favorite-tag {
+    padding: 2px 8px;
+    margin: 0 4px;
+    background: #e6f7ff;
+    // color: #1890ff; //$pirmary-color; // #1890ff;
+    display: inline-block;
+}
+.favorite-tag:last-child {
+    margin-right: 0;
+}
+
+
+.page {
+    padding: 10px 20px;
+    font-size: 12px;
+
+    .page-title {
+        font-size: 16px;
+        line-height: 24px;
+        margin-bottom: 20px;
+    }
+
+    .page-description {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .page-content-title, .content-title {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .page-content-body {
+        color: #666; line-height: 20px; margin-bottom: 20px;
+
+        .content-pg { margin-bottom: 8px; }
+
+        .line-label { font-weight: 500; color: #333; }
+        .content-important {
+            font-weight: 500; margin: 0 4px;
+            color: #1890ff;
+        }
+        .content-danger { font-weight: 500; margin: 0 4px; color: red; }
+    }
+
+    .unorder-list-container {
+        padding: 10px 20px;
+        line-height: 30px;
+        font-size: 12px;
+        color: #111;
+    }
+
+    .props-desc-table {
+        max-width: 1200px;
+    }
+
+    .sample-box {
+        // max-width: none;
+        width: 600px;
+        border: 1px solid #eee;
+        margin: 6px;
+        margin-bottom:20px;
+        display: inline-block;
+        vertical-align: top;
+
+
+        .sample-title {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .sample-description {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .component-panel {
+            padding: 10px;
+            .h-split {
+                padding:4px;
+            }
+        }
+        .code-panel {
+            border-top: 1px solid #eee;
+            padding: 10px;
+            font-size: 12px;
+
+            .cc-tabs .tabs-nav .tabs-nav-title {
+                font-size: 12px;
+                line-height: 30px;
+                height: 30px;
+            }
+        }
+    }
+}
+
+
+.panel-operations {
+    padding: 8px 10px; border-top: 1px solid #e0e0e0; text-align: center;
+    .iconfont { font-size: 18px; margin: 6px; cursor: pointer; }
+    .iconfont.active { color: #1890ff; }
+}
+
+.card {
+    margin: 10px; max-width: 620px;
+}
+
+.cc-table-demo-page .sample-box {
+    width: 1000px;
+}
+
+.cc-active-tabs-demo-page .sample-box {
+  width: 100%;
+}

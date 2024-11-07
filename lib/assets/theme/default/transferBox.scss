@@ -1,0 +1,46 @@
+.cc-transfer-box {
+    display: flex;
+    align-items: flex-start;
+    font-size: 12px;
+    border: 1px solid #e0e0e0;
+    .cc-transfer-split {
+        height: 100%; width: 1px; background: #E0E0E0;
+    }
+
+    .cc-transfer-left, .cc-transfer-right {
+        flex: 1; display: flex;
+        overflow-y: hidden;
+        overflow-x: hidden;
+        flex-direction: column;
+        height: 100%;
+
+        .cc-transfer-options-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            .option-item {
+                padding: 4px 12px;
+                padding-right: 20px;
+                position: relative;
+                cursor: default;
+
+                .operator-icon {
+                    display: none; cursor: pointer;
+                    font-size: 14px; height: 14px; line-height: 14px;
+                    position: absolute; right: 10px; top: 50%; margin-top: -7px;
+                }
+            }
+            .option-item.disabled { opacity: 0.6; }
+            .option-item:not(.disabled):hover .operator-icon { display: block; }
+        }
+    }
+    .cc-transfer-options-container::-webkit-scrollbar {
+        width: 2px;
+    }
+}
+
+.cc-transfer-box { height: 200px; }
+        .cc-transfer-box .cc-transfer-left .option-item, .cc-transfer-box .cc-transfer-right .option-item {
+            padding-right: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }

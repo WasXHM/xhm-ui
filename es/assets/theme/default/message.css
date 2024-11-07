@@ -1,0 +1,16 @@
+.cc-message-model.active {
+  bottom: 1px;
+  height: 1px; }
+
+.cc-dialog.cc-message {
+  top: 40px;
+  transform: translate(-50%, 0); }
+  .cc-dialog.cc-message .message-wrap {
+    display: flex;
+    align-items: center; }
+  .cc-dialog.cc-message .message-icon {
+    font-size: 18px;
+    line-height: 16px;
+    margin-right: 4px; }
+  .cc-dialog.cc-message .message-content {
+    font-size: 14px; }

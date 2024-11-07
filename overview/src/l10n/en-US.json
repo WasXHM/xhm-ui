@@ -1,0 +1,73 @@
+{
+    "通用组件集合": "Common Component Collection",
+    "或自定义主题色": "Or Set Custom Theme Color",
+
+    "概述": "Summary",
+    "示例": "Examples",
+
+    "参数": "Prop Name",
+    "说明": "Description",
+    "类型": "Instance Type",
+    "(可选)值(示例)": "Code Examples",
+
+    "属性Api描述": "API Description",
+
+    "组件总览": "Overview",
+    "表单": "Form",
+    "交互": "Interactive",
+    "多维数据描述": "Data Matrix",
+
+    "按钮": "Button",
+    "下拉弹框": "DropDown",
+    "日历": "Calendar",
+    "输入框": "Input",
+    "Checkbox": "Checkbox",
+    "Checkbox集合": "CheckboxGroup",
+    "Radiobox": "Radiobox",
+    "日期选择": "DatePicker",
+    "日期范围选择": "DateRangePicker",
+    "日期时间选择": "DateTimePicker",
+    "时刻选择": "TimePicker",
+    "下拉选择": "Select",
+    "穿梭框": "TransferBox",
+    "表格": "Table",
+    "分页": "Pagination",
+    "动态选项卡": "ActiveTab",
+    "树": "Tree",
+    "气泡": "Popup",
+    "悬浮提示": "Tooltip",
+    "对话框": "Dialog",
+    "抽屉": "Drawer",
+
+
+
+    "选中日期(YYYY-MM-DD)": "Selected Date (YYYY-MM-DD)",
+    "视图模式(天/月/年)": "View Mode (day/month/year)",
+    "选中日期变化事件": "Date Selected Event",
+    "底部是否需要跳转“今天”按钮": "Render Today Button on the Bottom",
+    "针对Calendar组件最外层DOM的InlineStyle定制": "Styles for Container",
+
+    "日历视图模式": "Calendar View Mode",
+    "日历组件支持“天/月/年”模式": "Calendar Can be set as “day/month/year” mode",
+    "选中日期事件": "Date Selected Event",
+    "onChange 事件": "onChange event",
+    "底部跳转“今天”按钮": "Today Button on the bottom",
+    "Calendar -- CCUI 日历 组件": "CCUI Calendar Component",
+
+    "常规使用方式": "General usage",
+    "默认": "General",
+    "节点图标": "Node Icon",
+    "节点图标提供基本的定制方式": "Customization of Node icon",
+    "额外信息": "Extra Info",
+    "较多场景总结的定制功能， 快速渲染节点的额外附属信息": "Custom Feature From Produce Design",
+    "Loading状态控制": "Loading State Control",
+    "“加载中”状态管理": "Control The Loading State",
+    "搜索": "Search",
+    "开启搜索功能": "Make Search Feature Enable",
+    "节点增删改 - 指定默认弹出框中可用操作": "Node CDU - Enable the operations of the node contextMenu",
+    "设置针对该节点的可用操作范围": "Enable the operations of the node contextMenu",
+    "节点增删改 - 默认操作弹框下 静态节点以及层级限制": "Node CDU - Static Node And Level Limit For Default ContextMenu",
+    "实际场景下“全部”节点不可改变": "Many Cases Reflet that 'All' Node should be Static",
+    "节点增删改 - 定制实际业务逻辑操作": "Node CDU - Customize the operations of the node contextMenu",
+    "实际业务场景下， 针对树形节点的操作多数需要对接API， 比如， 创建页面节点之前需要先获取服务端创建新节点的ID， 删除节点时， 可能需要服务端返回删除是否真正成功 等。 所以Tree组件需要提供通用的前置操作入口， 定制操作的实际动作， 获取相应信息后再执行树的增删改": "In the actual business scenario, most operations on tree nodes need to interface with the API. For example, before creating a page node, you need to obtain the ID of the new node created by the server. When deleting a node, you may need the server to return whether the deletion is really successful. Therefore, the tree component needs to provide a general front-end operation entry to customize the actual action of the operation, and then execute the addition, deletion and modification of the tree after obtaining the corresponding information"
+}

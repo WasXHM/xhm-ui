@@ -1,0 +1,22 @@
+.eslintrc.js
+./index.js
+./commitlint.config.js
+webpack*.js
+src/assets/
+src/core/
+src/components/form/
+src/components/select/
+src/components/tree/
+src/components/dropdown/
+overview/
+overview-dist/
+dist/
+build/
+# don't ever lint node_modules
+node_modules
+# don't lint .vscode
+.vscode
+docs
+*.svg
+*.png
+package.json

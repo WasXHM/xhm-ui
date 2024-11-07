@@ -1,0 +1,26 @@
+{
+    "DATA_TABLE_LABEL_PAGE": "当前页数",
+    "DATA_TABLE_LABEL_ROWS_PER_PAGE": "每页显示",
+    "DATA_TABLE_LABEL_OF": "共",
+    "CHANGE_YOUR_PASSWORD": "修改密码",
+    "LOG_OUT": "退出",
+    "HOME": "首页",
+    "RESET": "重置",
+
+    "TODAY": "今天",
+    "Sun": "日", "Mon": "一", "Tue": "二", "Wed": "三", "Thu": "四", "Fri": "五", "Sat": "六",
+    "Jan": "一月", "Feb": "二月", "Mar": "三月", "Apr": "四月", "May": "五月", "June": "六月", "July": "七月", "Aug": "八月", "Sep": "九月", "Oct": "十月", "Nov": "十一月", "Dec": "十二月",
+
+    "TOTAL_OF": "共",
+    "UNIT_RECORDS": "条记录",
+    "CURRENT_RECORDS": "当前为",
+    "EACH_PAGE_COUNT": "条\/页",
+
+    "NEW": "新建",
+    "EDIT": "编辑",
+    "DELETE": "删除",
+
+    "NAME": "名称",
+    "CANCEL": "取消",
+    "CONFIRM": "确定"
+}

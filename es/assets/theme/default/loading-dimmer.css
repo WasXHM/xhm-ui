@@ -1,0 +1,32 @@
+.loading-dimmer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0; }
+  .loading-dimmer .iconfont,
+  .loading-dimmer .loading-icon {
+    font-size: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 20px;
+    width: 20px;
+    line-height: 20px;
+    margin-top: -10px;
+    margin-left: -10px; }
+  .loading-dimmer .iconfont.loading-icon {
+    -webkit-animation: loadingSpin 1s linear 1s 5 alternate;
+    animation: loadingSpin 1s linear infinite; }
+
+@-webkit-keyframes loadingSpin {
+  from {
+    -webkit-transform: rotate(0deg); }
+  to {
+    -webkit-transform: rotate(360deg); } }
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg); }
+  to {
+    transform: rotate(360deg); } }
