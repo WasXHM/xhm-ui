@@ -6,6 +6,7 @@ import Playground from './playground';
 import Button from './button';
 import DropDown from './dropDown';
 import Calendar from './calendar';
+import CalendarGroup from './calendar_group';
 import Input from './input';
 import Select from './select';
 import TimePicker from './timePicker';
@@ -83,6 +84,12 @@ export const componentRoutes = [
         path: '/calendar',
         component: Calendar,
         title: '日历',
+        categoryId: 'dataMatrix'
+    },
+    {
+        path: '/calendar_group',
+        component: CalendarGroup,
+        title: '日历组合',
         categoryId: 'dataMatrix'
     },
     {

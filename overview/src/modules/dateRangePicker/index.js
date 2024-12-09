@@ -30,7 +30,7 @@ const CommonDemo = function (props) {
 
     return (
         <div>
-            <DateRangePicker value={dateRange} onChange={value => changeDateRange(value)} disabled/>
+            <DateRangePicker value={dateRange} onChange={value => changeDateRange(value)} />
             <span style={{ marginLeft: '20px' }}>
                 {' '}
                 Value: {dateRange && `${dateRange[0]}~${dateRange[1]}`}

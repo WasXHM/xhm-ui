@@ -128,7 +128,7 @@ class CalendarGroup extends Component {
                             <RangeCalendar
                                 first={data.first}
                                 last={data.last}
-                                weekRowCounts={6}
+                                weekRowCount={6}
                                 value={this.state.value}
                                 hoverSelectedStartDate={this.state.hoverSelectedStartDate}
                                 hoverSelectedEndDate={this.state.hoverSelectedEndDate}

@@ -15,7 +15,7 @@ export const propTypes = {
     onChange: PropTypes.func,
     onChangeMode: PropTypes.func,
     onNav: PropTypes.func,
-    weekRowCounts: PropTypes.number,
+    weekRowCount: PropTypes.number,
     style: PropTypes.object
 };
 
@@ -23,7 +23,7 @@ export const propTypes = {
 
 // *******************
 // Props:
-// value: '2020-03-11',
+// value: '2020-03-11', // 选中日期值
 // selectMode: 'day', // 'day': 天选择视图, 'month': 月选择视图, 'year': 年选择视图
 // onChange: function (selectedDate) {} // 选中变化事件
 // withTodayBtn: false // 底部是否需要跳转“今天”按钮
@@ -31,7 +31,10 @@ export const propTypes = {
 
 // *******************
 // Other Props:
-// weekRowCounts: 6, // 固定行数设置
+// max: '2020-03-01', // 可选中日期范围最大值
+// min: '2020-01-01', // 可选中日期范围最小值
+// weekRowCount: 6, // 固定行数设置 - 多日历模式可用于对齐版面
+// viewDate: '2022-03-11', // 初始展示日期月份坐标（可只精确到月份）
 // *******************
 class Calendar extends Component {
     constructor(props) {
@@ -157,7 +160,7 @@ class Calendar extends Component {
         // debugger;
         let selectedDate = moment(date).format('YYYY-MM-DD');
         let viewDate = selectedDate;
-        console.log(' Calendar Select -> ', selectedDate);
+        // console.log(' Calendar Select -> ', selectedDate);
         // this.setState({ selectedDate: selectedDate, viewDate: viewDate }, () => {
         //     return this.updateState(this.triggerOnChange);
         // });
@@ -314,7 +317,7 @@ class Calendar extends Component {
         let weeklyDaysRows = this.cDExportService.getMonthlyBlockWeekDaysRows(
             monthNum,
             yearNum,
-            this.props.weekRowCounts
+            this.props.weekRowCount
         );
         return weeklyDaysRows.map((datesRow, idx) => (
             <div className="cc-calendar-date-week-row" key={idx}>
@@ -372,9 +375,7 @@ class Calendar extends Component {
 
     selectYear(year) {
         let currentViewDate = this.state.viewDate;
-        // this.state.viewDate = moment(currentViewDate).year(year).format('YYYY-MM-DD');
 
-        // this.state.selectMode = 'month';
         this.updateState({
             selectMode: 'month',
             viewDate: moment(currentViewDate).year(year).format('YYYY-MM-DD')
@@ -462,8 +463,6 @@ class Calendar extends Component {
     }
 
     triggerOnChange() {
-        console.log(' Calendar Send -> ', this.state.selectedDate);
-
         this.triggerOnNav();
 
         this.props.onChange &&

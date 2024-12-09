@@ -151,13 +151,14 @@ class DatePicker extends Component {
         }
         // this.state.calendarVisible = true;
         this.setState({ calendarVisible: true }, () => {
-            window.removeEventListener('click', this.hideCalendar);
-            window.addEventListener('click', this.hideCalendar);
+            // window.removeEventListener('click', this.hideCalendar);
+            // window.addEventListener('click', this.hideCalendar);
         });
     }
 
     hideCalendar() {
         // this.state.calendarVisible = false;
+        // debugger
         this.setState({ calendarVisible: false }, () => {
             window.removeEventListener('click', this.hideCalendar);
         });
@@ -174,8 +175,8 @@ class DatePicker extends Component {
 
     render() {
         return (
-            <div className={classes({ "cc-date-picker": true, "disabled": this.props.disabled })}  onClick={this.inputClick} style={this.state.style}>
-                <DropDown visible={this.state.calendarVisible} disabled={this.props.disabled} trigger={[]}>
+            <div className={classes({ "cc-date-picker": true, "disabled": this.props.disabled })} style={this.state.style}>
+                <DropDown visible={this.state.calendarVisible} disabled={this.props.disabled} trigger={['click']} onVisibleChange={visible => this.setState({ calendarVisible: !!visible })}>
                     <div
                         className={
                             'cc-form-input-wrap' +
