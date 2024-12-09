@@ -10,7 +10,7 @@ import LimitAsyncGenerator, { getLimitAsyncManagerState, setLimitAsyncCount, bin
 // 动态 className 生成器
 export const classes = function (ClassObj) {
     return Object.keys(ClassObj)
-        .filter(cn => ClassObj && ClassObj !== 'undefined' && ClassObj[cn])
+        .filter(cn => cn && (cn !== 'undefined') && ClassObj[cn])
         .join(' ');
 };
 

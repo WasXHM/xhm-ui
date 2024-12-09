@@ -4,7 +4,6 @@ import Radiobox, { RadioboxGroup } from './radiobox/radiobox';
 // import Checkbox, { CheckboxGroup } from './checkbox';
 import Checkbox from './checkbox/checkbox';
 import CheckboxGroup from './checkbox/checkbox-group';
-import Select from './../select';
 import SuperSelect from './../select/super-select';
 import DatePicker from './../date-picker';
 import DateTimePicker from './../datetime-picker';
@@ -26,9 +25,6 @@ export default class Form extends Component {
 
     // this.manageFormElementsData();
   }
-  UNSAFE_componentWillReceiveProps(newProps, newStatus) {
-    Component.prototype.UNSAFE_componentWillReceiveProps.call(this, newProps, newStatus);
-  }
   manageFormElements() {
     let children = this.children;
     return children;
@@ -38,11 +34,11 @@ export default class Form extends Component {
     let formData = this.formData || {};
 
     // children = updateExtendNestedChildren(children, (childEle) => (
-    children = cloneExtendNestedChildren(children, childEle => childEle.type == RadioboxGroup || childEle.type == Radiobox || childEle.type == CheckboxGroup || childEle.type == Checkbox || childEle.type == Input || childEle.type == 'input' || childEle.type == SearchInput || childEle.type == Select || childEle.type == SuperSelect || childEle.type == DatePicker || childEle.type == DateTimePicker || childEle.type == DateRangePicker || childEle.type == TimePicker || childEle.type == Button || childEle.props && childEle.props.name, childEle => {
+    children = cloneExtendNestedChildren(children, childEle => childEle.type == RadioboxGroup || childEle.type == Radiobox || childEle.type == CheckboxGroup || childEle.type == Checkbox || childEle.type == Input || childEle.type == 'input' || childEle.type == SearchInput || childEle.type == SuperSelect || childEle.type == DatePicker || childEle.type == DateTimePicker || childEle.type == DateRangePicker || childEle.type == TimePicker || childEle.type == Button || childEle.props && childEle.props.name, childEle => {
       let childProps = childEle.props || {};
       let name = childProps.name;
       if (name) {
-        if (childEle.type == RadioboxGroup || childEle.type == CheckboxGroup || childEle.type == Input || childEle.type == Select || childEle.type == SuperSelect || childEle.type == DatePicker || childEle.type == DateTimePicker || childEle.type == DateRangePicker || childEle.type == TimePicker || childEle.type == SearchInput) {
+        if (childEle.type == RadioboxGroup || childEle.type == CheckboxGroup || childEle.type == Input || childEle.type == SuperSelect || childEle.type == DatePicker || childEle.type == DateTimePicker || childEle.type == DateRangePicker || childEle.type == TimePicker || childEle.type == SearchInput) {
           name = name || this.generateFormName(childEle);
           formData[name] = formData[name] || {};
           formData[name].value = childProps.value;

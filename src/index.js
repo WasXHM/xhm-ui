@@ -34,7 +34,7 @@ import NumberInput from './components/form/input/numberInput';
 import Textarea from './components/form/input/textarea';
 import Form from './components/form';
 
-import Select from './components/select';
+import Select from './components/select/super-select';
 import SuperSelect from './components/select/super-select';
 
 import Button from './components/button';
@@ -55,7 +55,7 @@ import Upload from './components/upload';
 import Table from './components/table/selection';
 import LoadingDimmer from './components/loadingDimmer';
 
-import Piece from './components/piece';
+import Piece, { PieceList } from './components/piece';
 import WaterMark from './components/water-mark';
 
 import Modal from './components/modal';
@@ -106,7 +106,7 @@ export {
     ObserverComponent,
     ObserverService,
     Pagination,
-    Piece,
+    Piece, PieceList,
     Popup,
     Radiobox,
     RadioboxGroup,
@@ -169,7 +169,7 @@ export default {
     ObserverComponent,
     ObserverService,
     Pagination,
-    Piece,
+    Piece, PieceList,
     Popup,
     Radiobox,
     RadioboxGroup,

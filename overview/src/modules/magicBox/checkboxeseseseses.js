@@ -14,8 +14,7 @@ import {
   Checkbox,
   CheckboxGroup,
   Form,
-  Input,
-  Select
+  Input
 } from 'xhm-ui';
 
 export default class MyForm extends Component {

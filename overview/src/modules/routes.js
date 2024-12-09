@@ -1,7 +1,6 @@
 import React from 'react';
 
 import Home from './home';
-import Components from './components/index';
 import Overview from './overview';
 import Playground from './playground';
 import Button from './button';

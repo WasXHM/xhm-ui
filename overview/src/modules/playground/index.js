@@ -18,7 +18,7 @@ import {
     RadioboxGroup,
     SuperSelect as Select,
     Form,
-    Piece,
+    Piece, PieceList,
     Modal,
     TransferBox,
     Timer,
@@ -56,7 +56,8 @@ export default class Playground extends Component {
                 { value: 'milk5', label: 'milk5' },
             ],
             selectedFoods: [],
-            themePrimaryColor: ''
+            themePrimaryColor: '',
+            idTypes: [ "HASH_MOBILE", "IDFA", "IMEI", "WECHAT_OPENID", "WECHAT_UNIONID" ]
         };
 
         this.setThemeColor = this.setThemeColor.bind(this);
@@ -502,7 +503,10 @@ export default class Playground extends Component {
                 {/* <CCButton onClick={() => this.openConfirmDialog()}>Confirm</CCButton>
                 <CCButton onClick={() => this.openAlertDialog()}>Alert</CCButton> */}
 
-                <LimitAsyncDemo />
+                {/* <LimitAsyncDemo /> */}
+
+                <PieceList deleteAble addAble options={this.state.idTypes}></PieceList>
+
             </div>
         );
     }

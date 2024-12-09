@@ -4,7 +4,6 @@ import Radiobox, { RadioboxGroup } from './radiobox/radiobox';
 // import Checkbox, { CheckboxGroup } from './checkbox';
 import Checkbox from './checkbox/checkbox';
 import CheckboxGroup from './checkbox/checkbox-group';
-import Select from './../select';
 import SuperSelect from './../select/super-select';
 import DatePicker from './../date-picker';
 import DateTimePicker from './../datetime-picker';
@@ -30,10 +29,6 @@ export default class Form extends Component {
         // this.manageFormElementsData();
     }
 
-    UNSAFE_componentWillReceiveProps (newProps, newStatus) {
-        Component.prototype.UNSAFE_componentWillReceiveProps.call(this, newProps, newStatus)
-    }
-
     manageFormElements() {
         let children = this.children;
 
@@ -55,7 +50,6 @@ export default class Form extends Component {
                 childEle.type == Input ||
                 childEle.type == 'input' ||
                 childEle.type == SearchInput ||
-                childEle.type == Select ||
                 childEle.type == SuperSelect ||
                 childEle.type == DatePicker ||
                 childEle.type == DateTimePicker ||
@@ -71,7 +65,6 @@ export default class Form extends Component {
                         childEle.type == RadioboxGroup ||
                         childEle.type == CheckboxGroup ||
                         childEle.type == Input ||
-                        childEle.type == Select ||
                         childEle.type == SuperSelect ||
                         childEle.type == DatePicker ||
                         childEle.type == DateTimePicker ||

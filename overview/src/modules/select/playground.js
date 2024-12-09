@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import ReactDom from 'react-dom';
 
-import { Accordion, Select, SuperSelect } from 'xhm-ui';
+import { Accordion, SuperSelect } from 'xhm-ui';
 import DropDownDemo from '../dropDown/demo1';
 
 import ManyCheckbox from './../magicBox/checkboxeseseseses';
@@ -77,19 +77,6 @@ export default class Lzf extends Component {
                 <Accordion activeIndex={0}>
                     <Accordion.Item title={'Select'}>
                         <div style={{ padding: '10px' }}>
-                            <Select
-                                onChange={console.log}
-                                value={this.state.selectedValue}
-                                disabled={false}
-                                searchAble
-                                multi
-                            >
-                                {(this.state.selectDataList || []).map(item => (
-                                    <Select.Option key={item.value} value={item.value}>
-                                        {item.label}
-                                    </Select.Option>
-                                ))}
-                            </Select>
                         </div>
                     </Accordion.Item>
                 </Accordion>

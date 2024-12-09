@@ -47,6 +47,12 @@
     border-radius: 2px;
 }
 
+.cc-form-input-wrap.tiny {
+    input {
+        line-height: 16px;
+    }
+}
+
 .cc-form-input-wrap.cc-form-textarea-wrap {
     padding: 6px 8px;
     display: flex;

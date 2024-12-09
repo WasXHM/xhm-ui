@@ -145,7 +145,8 @@ export default class Input extends Component {
       'cc-form-input-wrap': true,
       invalid: invalidInfo.invalid,
       focus: this.state.focus,
-      disabled: this.state.disabled
+      disabled: this.state.disabled,
+      [this.props.size]: true
     };
     this.props.className && (classNameMap[this.props.className] = true);
     return classNameMap;

@@ -1,6 +1,6 @@
 import React, { Component, useState } from 'react';
 
-import { Drawer, Button, Input, Select } from 'xhm-ui';
+import { Drawer, Button, Input } from 'xhm-ui';
 
 import XHMImg from './xhm.img';
 

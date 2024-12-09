@@ -479,7 +479,7 @@ export class CheckableTree extends CheckableBaseTree {
         });
     }
 
-    selectAll() {  console.log('ccccccccc===========',this.state.predicate);
+    selectAll() { 
         this.service.toggleCheckAll(true);
     }
 

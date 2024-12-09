@@ -366,6 +366,9 @@ body {
   .cc-form-textarea-wrap input {
     line-height: 26px; }
 
+.cc-form-input-wrap.tiny input {
+  line-height: 16px; }
+
 .cc-form-input-wrap.cc-form-textarea-wrap {
   padding: 6px 8px;
   display: flex;
@@ -1659,7 +1662,7 @@ textarea {
 .cc-select-dropdown.popup-container {
   min-width: 200px; }
   .cc-select-dropdown.popup-container .super-tree-wrapper .group-tree-node {
-    min-width: 200px; }
+    min-width: 198px; }
   .cc-select-dropdown.popup-container .super-tree-wrapper .group-tree-node .tree-node-content-wrapper {
     margin-left: -16px;
     margin-right: -16px; }
@@ -2440,6 +2443,18 @@ textarea {
     justify-content: center; }
     .cc-piece .cc-piece-delete:hover .cuicon-cancel {
       display: inline-block; }
+
+.cc-piece.with-delete-icon {
+  padding-right: 18px; }
+
+.add-piece-icon {
+  display: inline-block;
+  vertical-align: middle;
+  height: 16px;
+  line-height: 16px;
+  color: #67717a;
+  margin-left: 2px;
+  cursor: pointer; }
 
 .water-mark-modal {
   position: fixed;

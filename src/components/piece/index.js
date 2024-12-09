@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { classes } from './../../utils';
+import Input from './../form/input';
 
 const Piece = function (props) {
     const { className, children, onDelete, ...reset } = props;
 
     return (
-        <span className={classes({ [className]: true, 'cc-piece': true })} {...reset}>
+        <span className={classes({ [className]: true, 'cc-piece': true, "with-delete-icon": !!onDelete })} {...reset}>
             {children}
             {onDelete && (
                 <span className="cc-piece-delete" onClick={onDelete}>
@@ -22,5 +23,56 @@ Piece.propTypes = {
     onDelete: PropTypes.func,
     children: PropTypes.node.isRequired
 };
+
+export const PieceList = function (props) {
+    const { deleteAble, addAble, onChange } = props;
+    let [ options, setOptions ] = useState(props.options);
+    let [ addMode, setAddMode ] = useState(false);
+    let [ addPieceTxt, setAddPieceTxt ] = useState('')
+
+    useEffect(function () {
+        if (options !== props.options) {
+            setOptions(props.options);
+        }
+    }, [ props.options ]);
+
+    useEffect(function () {
+        if (options !== props.options) {
+            onChange && typeof onChange === 'function' && onChange(options);
+        }
+    }, [ options ]);
+
+    let pieceOptions = (options || []).map(opt => {
+        if (opt && typeof opt === 'object') {
+            let id = opt.id || opt.value;
+            let name = opt.name || opt.label;
+            return { id, name, origOpt: opt };
+        } else {
+            return {
+                id: opt, name: opt.toString(), 
+                origOpt: opt
+            };
+        }
+    });
+
+    let deletePiece = function (targetOptId) {
+        let newPieceOptions = pieceOptions.filter(opt => opt.id !== targetOptId);
+        setOptions(newPieceOptions.map(opt => opt.origOpt));
+    };
+
+    let addPiece = function () {
+        setOptions([].concat(options).concat([ addPieceTxt ]));
+        setAddPieceTxt("");
+        setAddMode(false);
+    };
+
+    return (
+        <div className='cc-piece-list'>
+            { pieceOptions && pieceOptions.length > 0 && pieceOptions.map(opt => <Piece key={opt.id} onDelete={deleteAble ? function () { deletePiece(opt.id); } : null}>{opt.name}</Piece>) }
+            { addAble && !addMode && <span className="iconfont cuicon-add_form add-piece-icon" onClick={function () { setAddMode(true); }}></span> }
+            { addAble && addMode && <Input size="tiny" value={addPieceTxt} onChange={setAddPieceTxt} onEnter={addPiece} /> }
+        </div>
+    );
+}
 
 export default Piece;

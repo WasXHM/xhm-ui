@@ -31,7 +31,7 @@ import SearchInput from './components/form/input/searchInput';
 import NumberInput from './components/form/input/numberInput';
 import Textarea from './components/form/input/textarea';
 import Form from './components/form';
-import Select from './components/select';
+import Select from './components/select/super-select';
 import SuperSelect from './components/select/super-select';
 import Button from './components/button';
 import Pagination from './components/pagination';
@@ -46,7 +46,7 @@ import Dialog, { useDialog, useConfirmDialog } from './components/dialog/index_v
 import Upload from './components/upload';
 import Table from './components/table/selection';
 import LoadingDimmer from './components/loadingDimmer';
-import Piece from './components/piece';
+import Piece, { PieceList } from './components/piece';
 import WaterMark from './components/water-mark';
 import Modal from './components/modal';
 import TransferBox from './components/transferBox';
@@ -62,7 +62,7 @@ import { ThemeRollerContainer, ThemeRollerWrapper } from './utils/themeRoller';
 // import dynamicCSSGenerater from './core/dynamicCSSGenerater';
 
 import './core/waterMark';
-export { Accordion, ActiveTabs, Button, Calendar, RangeCalendar, CalendarGroup, Checkbox, CheckboxGenerator, CheckboxGroup, DatePicker, DateTimePicker, DateRangePicker, Dialog, useDialog, useConfirmDialog, DraggableNode, DraggableTree, Drawer, DropDown, $ccDropDown, DropDownV2, Form, Input, LoadingDimmer, Nav, ObserverComponent, ObserverService, Pagination, Piece, Popup, Radiobox, RadioboxGroup, Textarea, SearchInput, NumberInput, Select, SuperSelect, Steps, Table, Tabs, TimePicker, Timer, Tree, TreeComponentMaker, TreeDraggableService, TreeNode, TreeService, CheckableTree, Upload, Utils, WaterMark, Modal, Message, Tooltip, $ccTooltip, Empty, TransferBox, AnyMap, TranslateWrapper, HilightTextWrapper, ThemeRollerContainer, ThemeRollerWrapper
+export { Accordion, ActiveTabs, Button, Calendar, RangeCalendar, CalendarGroup, Checkbox, CheckboxGenerator, CheckboxGroup, DatePicker, DateTimePicker, DateRangePicker, Dialog, useDialog, useConfirmDialog, DraggableNode, DraggableTree, Drawer, DropDown, $ccDropDown, DropDownV2, Form, Input, LoadingDimmer, Nav, ObserverComponent, ObserverService, Pagination, Piece, PieceList, Popup, Radiobox, RadioboxGroup, Textarea, SearchInput, NumberInput, Select, SuperSelect, Steps, Table, Tabs, TimePicker, Timer, Tree, TreeComponentMaker, TreeDraggableService, TreeNode, TreeService, CheckableTree, Upload, Utils, WaterMark, Modal, Message, Tooltip, $ccTooltip, Empty, TransferBox, AnyMap, TranslateWrapper, HilightTextWrapper, ThemeRollerContainer, ThemeRollerWrapper
 // dynamicCSSGenerater
 };
 export default {
@@ -95,6 +95,7 @@ export default {
   ObserverService,
   Pagination,
   Piece,
+  PieceList,
   Popup,
   Radiobox,
   RadioboxGroup,

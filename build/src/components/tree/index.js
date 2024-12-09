@@ -426,7 +426,6 @@ class CheckableTree extends CheckableBaseTree {
     });
   }
   selectAll() {
-    console.log('ccccccccc===========', this.state.predicate);
     this.service.toggleCheckAll(true);
   }
   cancelSelectAll() {

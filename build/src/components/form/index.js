@@ -7,7 +7,6 @@ var _react = _interopRequireWildcard(require("react"));
 var _radiobox = _interopRequireWildcard(require("./radiobox/radiobox"));
 var _checkbox = _interopRequireDefault(require("./checkbox/checkbox"));
 var _checkboxGroup = _interopRequireDefault(require("./checkbox/checkbox-group"));
-var _select = _interopRequireDefault(require("./../select"));
 var _superSelect = _interopRequireDefault(require("./../select/super-select"));
 var _datePicker = _interopRequireDefault(require("./../date-picker"));
 var _datetimePicker = _interopRequireDefault(require("./../datetime-picker"));
@@ -34,9 +33,6 @@ class Form extends _react.Component {
 
     // this.manageFormElementsData();
   }
-  UNSAFE_componentWillReceiveProps(newProps, newStatus) {
-    _react.Component.prototype.UNSAFE_componentWillReceiveProps.call(this, newProps, newStatus);
-  }
   manageFormElements() {
     let children = this.children;
     return children;
@@ -46,11 +42,11 @@ class Form extends _react.Component {
     let formData = this.formData || {};
 
     // children = updateExtendNestedChildren(children, (childEle) => (
-    children = (0, _utils.cloneExtendNestedChildren)(children, childEle => childEle.type == _radiobox.RadioboxGroup || childEle.type == _radiobox.default || childEle.type == _checkboxGroup.default || childEle.type == _checkbox.default || childEle.type == _input.default || childEle.type == 'input' || childEle.type == _searchInput.default || childEle.type == _select.default || childEle.type == _superSelect.default || childEle.type == _datePicker.default || childEle.type == _datetimePicker.default || childEle.type == _dateRangePicker.default || childEle.type == _timePicker.default || childEle.type == _button.default || childEle.props && childEle.props.name, childEle => {
+    children = (0, _utils.cloneExtendNestedChildren)(children, childEle => childEle.type == _radiobox.RadioboxGroup || childEle.type == _radiobox.default || childEle.type == _checkboxGroup.default || childEle.type == _checkbox.default || childEle.type == _input.default || childEle.type == 'input' || childEle.type == _searchInput.default || childEle.type == _superSelect.default || childEle.type == _datePicker.default || childEle.type == _datetimePicker.default || childEle.type == _dateRangePicker.default || childEle.type == _timePicker.default || childEle.type == _button.default || childEle.props && childEle.props.name, childEle => {
       let childProps = childEle.props || {};
       let name = childProps.name;
       if (name) {
-        if (childEle.type == _radiobox.RadioboxGroup || childEle.type == _checkboxGroup.default || childEle.type == _input.default || childEle.type == _select.default || childEle.type == _superSelect.default || childEle.type == _datePicker.default || childEle.type == _datetimePicker.default || childEle.type == _dateRangePicker.default || childEle.type == _timePicker.default || childEle.type == _searchInput.default) {
+        if (childEle.type == _radiobox.RadioboxGroup || childEle.type == _checkboxGroup.default || childEle.type == _input.default || childEle.type == _superSelect.default || childEle.type == _datePicker.default || childEle.type == _datetimePicker.default || childEle.type == _dateRangePicker.default || childEle.type == _timePicker.default || childEle.type == _searchInput.default) {
           name = name || this.generateFormName(childEle);
           formData[name] = formData[name] || {};
           formData[name].value = childProps.value;

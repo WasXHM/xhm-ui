@@ -27,3 +27,15 @@
     justify-content: center; }
     .cc-piece .cc-piece-delete:hover .cuicon-cancel {
       display: inline-block; }
+
+.cc-piece.with-delete-icon {
+  padding-right: 18px; }
+
+.add-piece-icon {
+  display: inline-block;
+  vertical-align: middle;
+  height: 16px;
+  line-height: 16px;
+  color: #67717a;
+  margin-left: 2px;
+  cursor: pointer; }
