@@ -148,12 +148,13 @@ class DatePicker extends _react.Component {
     this.setState({
       calendarVisible: true
     }, () => {
-      window.removeEventListener('click', this.hideCalendar);
-      window.addEventListener('click', this.hideCalendar);
+      // window.removeEventListener('click', this.hideCalendar);
+      // window.addEventListener('click', this.hideCalendar);
     });
   }
   hideCalendar() {
     // this.state.calendarVisible = false;
+    // debugger
     this.setState({
       calendarVisible: false
     }, () => {
@@ -174,12 +175,14 @@ class DatePicker extends _react.Component {
         "cc-date-picker": true,
         "disabled": this.props.disabled
       }),
-      onClick: this.inputClick,
       style: this.state.style
     }, /*#__PURE__*/_react.default.createElement(_index_v.default, {
       visible: this.state.calendarVisible,
       disabled: this.props.disabled,
-      trigger: []
+      trigger: ['click'],
+      onVisibleChange: visible => this.setState({
+        calendarVisible: !!visible
+      })
     }, /*#__PURE__*/_react.default.createElement("div", {
       className: 'cc-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid') + (this.state.focus || this.state.calendarVisible ? ' focus' : '')
     }, /*#__PURE__*/_react.default.createElement("input", {

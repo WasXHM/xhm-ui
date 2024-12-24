@@ -19,7 +19,7 @@ const propTypes = exports.propTypes = {
   onChange: _propTypes.default.func,
   onChangeMode: _propTypes.default.func,
   onNav: _propTypes.default.func,
-  weekRowCounts: _propTypes.default.number,
+  weekRowCount: _propTypes.default.number,
   style: _propTypes.default.object
 };
 
@@ -27,7 +27,7 @@ const propTypes = exports.propTypes = {
 
 // *******************
 // Props:
-// value: '2020-03-11',
+// value: '2020-03-11', // 选中日期值
 // selectMode: 'day', // 'day': 天选择视图, 'month': 月选择视图, 'year': 年选择视图
 // onChange: function (selectedDate) {} // 选中变化事件
 // withTodayBtn: false // 底部是否需要跳转“今天”按钮
@@ -35,7 +35,10 @@ const propTypes = exports.propTypes = {
 
 // *******************
 // Other Props:
-// weekRowCounts: 6, // 固定行数设置
+// max: '2020-03-01', // 可选中日期范围最大值
+// min: '2020-01-01', // 可选中日期范围最小值
+// weekRowCount: 6, // 固定行数设置 - 多日历模式可用于对齐版面
+// viewDate: '2022-03-11', // 初始展示日期月份坐标（可只精确到月份）
 // *******************
 class Calendar extends _react.Component {
   constructor(props) {
@@ -145,7 +148,7 @@ class Calendar extends _react.Component {
     // debugger;
     let selectedDate = (0, _moment.default)(date).format('YYYY-MM-DD');
     let viewDate = selectedDate;
-    console.log(' Calendar Select -> ', selectedDate);
+    // console.log(' Calendar Select -> ', selectedDate);
     // this.setState({ selectedDate: selectedDate, viewDate: viewDate }, () => {
     //     return this.updateState(this.triggerOnChange);
     // });
@@ -255,7 +258,7 @@ class Calendar extends _react.Component {
     let dateNumMap = this.state.currentDateNumMap || {};
     let yearNum = dateNumMap.y,
       monthNum = dateNumMap.m;
-    let weeklyDaysRows = this.cDExportService.getMonthlyBlockWeekDaysRows(monthNum, yearNum, this.props.weekRowCounts);
+    let weeklyDaysRows = this.cDExportService.getMonthlyBlockWeekDaysRows(monthNum, yearNum, this.props.weekRowCount);
     return weeklyDaysRows.map((datesRow, idx) => /*#__PURE__*/_react.default.createElement("div", {
       className: "cc-calendar-date-week-row",
       key: idx
@@ -297,9 +300,6 @@ class Calendar extends _react.Component {
   }
   selectYear(year) {
     let currentViewDate = this.state.viewDate;
-    // this.state.viewDate = moment(currentViewDate).year(year).format('YYYY-MM-DD');
-
-    // this.state.selectMode = 'month';
     this.updateState({
       selectMode: 'month',
       viewDate: (0, _moment.default)(currentViewDate).year(year).format('YYYY-MM-DD')
@@ -358,7 +358,6 @@ class Calendar extends _react.Component {
     }, this.generateYearPiecesMatrix()), this.generateFooter());
   }
   triggerOnChange() {
-    console.log(' Calendar Send -> ', this.state.selectedDate);
     this.triggerOnNav();
     this.props.onChange && typeof this.props.onChange === 'function' && this.props.onChange(this.state.selectedDate);
   }

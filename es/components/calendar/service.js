@@ -51,8 +51,8 @@ export default class CalendarDataExportService {
   }
 
   // 获取当月方格框日期列表
-  getMonthlyBlockDays(monthNum, yearNum, weekRowCounts) {
-    let range = getMonthlyBlockDays(monthNum, yearNum, weekRowCounts);
+  getMonthlyBlockDays(monthNum, yearNum, weekRowCount) {
+    let range = getMonthlyBlockDays(monthNum, yearNum, weekRowCount);
     let startDayMoment = range.start;
     let endDayMoment = range.end;
     let days = [startDayMoment.format('YYYY-MM-DD')];
@@ -65,8 +65,8 @@ export default class CalendarDataExportService {
   }
 
   // 获取当月方格框日期 按 星期切分 的矩阵
-  getMonthlyBlockWeekDaysRows(monthNum, yearNum, weekRowCounts) {
-    return ArrToMatrix(this.getMonthlyBlockDays(monthNum, yearNum, weekRowCounts), 7);
+  getMonthlyBlockWeekDaysRows(monthNum, yearNum, weekRowCount) {
+    return ArrToMatrix(this.getMonthlyBlockDays(monthNum, yearNum, weekRowCount), 7);
   }
   getWeeklyRowDays(weekNum, yearNum) {
     let range = getWeeklyRowDateRange(weekNum, yearNum);

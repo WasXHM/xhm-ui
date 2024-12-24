@@ -44,6 +44,7 @@ class Table extends Component {
         this.CSManager.bindEvent('adjust', this.adjustAfterRender);
 
         this.triggerBodyContainerScroll = this.triggerBodyContainerScroll.bind(this);
+        this.windowResizeCallback = this.windowResizeCallback.bind(this);
     }
 
     /** RENDER METHODS **/
@@ -63,6 +64,9 @@ class Table extends Component {
         }
         if (column.computed && typeof column.computed === 'function') {
             return <span>{column.computed(data, dataSource)}</span>;
+        }
+        if (newProps.columns !== this.props.columns) {
+            needRefresh = true;
         }
         if (column.key || column.dataKey || column.dataIndex) {
             return <span>{data[column.key || column.dataKey || column.dataIndex]}</span>;
@@ -399,18 +403,19 @@ class Table extends Component {
         this.tableBodyContainer.addEventListener('scroll', this.triggerBodyContainerScroll);
     }
 
+    windowResizeCallback () {
+        this.refreshDoms();
+        this.CSManager.updateRowSizeList(this.rowDoms);
+        this.adjustRowHeight();
+    }
+
     componentDidMount () {
         this.refreshDoms();
 
-        this.updateColumnsSize();
+        this.CSManager.adjustAfterRender(Array.from(this.cellDoms));
         this.bindBodyScroll();
 
-        window.addEventListener('resize', () => {
-            this.refreshDoms();
-
-            this.CSManager.updateRowSizeList(this.rowDoms);
-            this.adjustRowHeight();
-        });
+        window.addEventListener('resize', this.windowResizeCallback);
     }
 
     refreshDoms () {
@@ -424,6 +429,7 @@ class Table extends Component {
     componentWillUnmount () {
         this.CSManager.unbindEvent('adjust', this.adjustAfterRender);
         this.CSManager.destroy();
+        window.removeEventListener('resize', this.windowResizeCallback);
     }
 
     getCellMatrixId (rowIndex, cellIndex) {

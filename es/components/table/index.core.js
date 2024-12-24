@@ -37,6 +37,7 @@ class Table extends Component {
     this.adjustAfterRender = this.adjustAfterRender.bind(this);
     this.CSManager.bindEvent('adjust', this.adjustAfterRender);
     this.triggerBodyContainerScroll = this.triggerBodyContainerScroll.bind(this);
+    this.windowResizeCallback = this.windowResizeCallback.bind(this);
   }
 
   /** RENDER METHODS **/
@@ -54,6 +55,9 @@ class Table extends Component {
     }
     if (column.computed && typeof column.computed === 'function') {
       return /*#__PURE__*/React.createElement("span", null, column.computed(data, dataSource));
+    }
+    if (newProps.columns !== this.props.columns) {
+      needRefresh = true;
     }
     if (column.key || column.dataKey || column.dataIndex) {
       return /*#__PURE__*/React.createElement("span", null, data[column.key || column.dataKey || column.dataIndex]);
@@ -389,15 +393,16 @@ class Table extends Component {
   bindBodyScroll() {
     this.tableBodyContainer.addEventListener('scroll', this.triggerBodyContainerScroll);
   }
+  windowResizeCallback() {
+    this.refreshDoms();
+    this.CSManager.updateRowSizeList(this.rowDoms);
+    this.adjustRowHeight();
+  }
   componentDidMount() {
     this.refreshDoms();
-    this.updateColumnsSize();
+    this.CSManager.adjustAfterRender(Array.from(this.cellDoms));
     this.bindBodyScroll();
-    window.addEventListener('resize', () => {
-      this.refreshDoms();
-      this.CSManager.updateRowSizeList(this.rowDoms);
-      this.adjustRowHeight();
-    });
+    window.addEventListener('resize', this.windowResizeCallback);
   }
   refreshDoms() {
     this.tableDom = document.getElementById(this.domId);
@@ -409,6 +414,7 @@ class Table extends Component {
   componentWillUnmount() {
     this.CSManager.unbindEvent('adjust', this.adjustAfterRender);
     this.CSManager.destroy();
+    window.removeEventListener('resize', this.windowResizeCallback);
   }
   getCellMatrixId(rowIndex, cellIndex) {
     return 'CCTableCell_' + rowIndex + '_' + cellIndex;
