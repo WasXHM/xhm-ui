@@ -15,7 +15,7 @@ const Content = ({ children, className }) => {
     return (
         <div
             className={classes({
-                'cc-active-tabs-content': true,
+                'xhm-active-tabs-content': true,
                 className
             })}
         >

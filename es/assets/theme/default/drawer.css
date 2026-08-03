@@ -1,8 +1,8 @@
-.cc-drawer {
+.xhm-drawer {
   position: absolute;
   display: flex;
   flex-direction: column; }
-  .cc-drawer .cc-drawer-header {
+  .xhm-drawer .xhm-drawer-header {
     padding: 10px 16px;
     font-size: 14px;
     color: #67717a;
@@ -11,13 +11,13 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between; }
-  .cc-drawer .cc-drawer-content {
+  .xhm-drawer .xhm-drawer-content {
     flex: 1; }
-  .cc-drawer .cc-drawer-footer {
+  .xhm-drawer .xhm-drawer-footer {
     text-align: right;
     padding: 10px 16px; }
-    .cc-drawer .cc-drawer-footer .cc-dialog-cancel-btn,
-    .cc-drawer .cc-drawer-footer .cc-dialog-confirm-btn {
+    .xhm-drawer .xhm-drawer-footer .xhm-dialog-cancel-btn,
+    .xhm-drawer .xhm-drawer-footer .xhm-dialog-confirm-btn {
       padding: 7px 22px;
       font-size: 13px;
       display: inline-block;
@@ -27,16 +27,16 @@
       border-radius: 2px;
       color: #67717a;
       cursor: pointer; }
-    .cc-drawer .cc-drawer-footer .cc-dialog-confirm-btn {
+    .xhm-drawer .xhm-drawer-footer .xhm-dialog-confirm-btn {
       border: 1px solid #1790e4;
       background: #1790e4;
       color: #fff; }
-  .cc-drawer .cc-drawer-footer.with-header {
+  .xhm-drawer .xhm-drawer-footer.with-header {
     border-top: 1px solid #e2e6e9; }
-    .cc-drawer .cc-drawer-footer.with-header.hide-bar-line {
+    .xhm-drawer .xhm-drawer-footer.with-header.hide-bar-line {
       border-top: none; }
 
-.cc-drawer.align-right {
+.xhm-drawer.align-right {
   min-width: 300px;
   top: 0;
   bottom: 0;

@@ -465,7 +465,7 @@ textarea {
     //
     padding: 8px 10px 8px 7px;
 
-    .cc-form-input-wrap {
+    .xhm-form-input-wrap {
         display: block;
         position: relative;
         padding-left: 22px;
@@ -805,19 +805,19 @@ textarea {
 }
 
 .super-tree-wrapper .group-tree-node .tree-node-content {
-    .cc-checkbox {
+    .xhm-checkbox {
         font-size: 12px;
         padding: 0;
         margin-right: 0;
 
-        .cc-check-label-content {
+        .xhm-check-label-content {
             // display: none;
             padding-left: 8px;
         }
     }
 
     .tree-preset-checkbox {
-        .cc-check-label-content {
+        .xhm-check-label-content {
             padding-left: 4px;
         }
     }

@@ -156,9 +156,9 @@ const Message = function (props) {
   return /*#__PURE__*/React.createElement(Dialog, _extends({
     id: messageId
   }, props, {
-    modelClassName: "cc-message-model",
+    modelClassName: "xhm-message-model",
     className: classes({
-      "cc-message": true,
+      "xhm-message": true,
       [type]: !!type
     }),
     toggle: toggle,

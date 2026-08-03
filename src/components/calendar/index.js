@@ -184,7 +184,7 @@ class Calendar extends Component {
         let selectMode = this.state.selectMode;
         if (selectMode === 'day') {
             return (
-                <div className="cc-calendar-header">
+                <div className="xhm-calendar-header">
                     <span
                         className="prev-btn icon-arrow iconfont cuicon-double-arrow-left"
                         onClick={this.prevYear}
@@ -195,13 +195,13 @@ class Calendar extends Component {
                     ></span>
 
                     <span
-                        className="cc-calendar-header-year-label"
+                        className="xhm-calendar-header-year-label"
                         onClick={() => this.changeMode('year')}
                     >
                         {currentMoment.format('YYYY')}
                     </span>
                     <span
-                        className="cc-calendar-header-month-label"
+                        className="xhm-calendar-header-month-label"
                         onClick={() => this.changeMode('month')}
                     >
                         {currentMoment.format('MM')}
@@ -220,14 +220,14 @@ class Calendar extends Component {
         }
         if (selectMode === 'month') {
             return (
-                <div className="cc-calendar-header">
+                <div className="xhm-calendar-header">
                     <span
                         className="icon-arrow iconfont cuicon-double-arrow-left"
                         onClick={this.prevYear}
                     ></span>
 
                     <span
-                        className="cc-calendar-header-year-label"
+                        className="xhm-calendar-header-year-label"
                         onClick={() => this.changeMode('year')}
                     >
                         {currentMoment.format('YYYY')}
@@ -243,13 +243,13 @@ class Calendar extends Component {
         if (selectMode === 'year') {
             let yearRangeArr = this.state.yearRangeArr || [];
             return (
-                <div className="cc-calendar-header">
+                <div className="xhm-calendar-header">
                     <span
                         className="icon-arrow iconfont cuicon-double-arrow-left"
                         onClick={this.prev12Year}
                     ></span>
 
-                    <span className="cc-calendar-header-year-label">
+                    <span className="xhm-calendar-header-year-label">
                         {yearRangeArr[0]} ~ {yearRangeArr[11]}
                     </span>
 
@@ -264,9 +264,9 @@ class Calendar extends Component {
 
     generateWeeklyHeader() {
         return (
-            <div className="cc-calendar-date-week-row">
+            <div className="xhm-calendar-date-week-row">
                 {this.cDExportService.weekDayTinyLabelArr.map(label => (
-                    <span key={label} className="cc-calendar-date-day-piece week-label">
+                    <span key={label} className="xhm-calendar-date-day-piece week-label">
                         <Tw>{label}</Tw>
                     </span>
                 ))}
@@ -294,7 +294,7 @@ class Calendar extends Component {
             <span
                 key={date}
                 className={
-                    'cc-calendar-date-day-piece' +
+                    'xhm-calendar-date-day-piece' +
                     (this.checkDateIsSelected(date) ? ' selected' : '') +
                     (IsToday(date) ? ' is-today' : '') +
                     (NotCurrentMonth(date, this.state.viewDate) ? ' not-current' : ' current') +
@@ -320,7 +320,7 @@ class Calendar extends Component {
             this.props.weekRowCount
         );
         return weeklyDaysRows.map((datesRow, idx) => (
-            <div className="cc-calendar-date-week-row" key={idx}>
+            <div className="xhm-calendar-date-week-row" key={idx}>
                 {datesRow.map(date => this.generateDayPiece(date, datesRow))}
             </div>
         ));
@@ -351,12 +351,12 @@ class Calendar extends Component {
         let currentInSelectedYear = moment(currentViewDate).year() === moment(selectedDate).year();
 
         return monthLabelMatrix.map((row, idx) => (
-            <div className="cc-calendar-date-month-row" key={idx}>
+            <div className="xhm-calendar-date-month-row" key={idx}>
                 {row.map((monthPiece, idx) => (
                     <span
                         key={idx}
                         className={
-                            'cc-calendar-date-month-piece' +
+                            'xhm-calendar-date-month-piece' +
                             (currentInSelectedYear &&
                             moment(selectedDate).month() === monthPiece.monthIdx
                                 ? ' selected'
@@ -405,12 +405,12 @@ class Calendar extends Component {
         let yearMatrix = ArrToMatrix(yearArr, 4);
 
         return yearMatrix.map((row, idx) => (
-            <div className="cc-calendar-date-month-row" key={idx}>
+            <div className="xhm-calendar-date-month-row" key={idx}>
                 {row.map((year, idx) => (
                     <span
                         key={idx}
                         className={
-                            'cc-calendar-date-month-piece' +
+                            'xhm-calendar-date-month-piece' +
                             (moment(selectedDate).year() === year ? ' selected' : '')
                         }
                         onClick={() => this.selectYear(year)}
@@ -426,9 +426,9 @@ class Calendar extends Component {
 
     generateFooter() {
         return this.state.withTodayBtn ? (
-            <div className="cc-calendar-footer">
+            <div className="xhm-calendar-footer">
                 <span
-                    className="cc-calendar-today-btn"
+                    className="xhm-calendar-today-btn"
                     onClick={() => this.selectDate(moment().format('YYYY-MM-DD'))}
                 >
                     <Tw>TODAY</Tw>
@@ -439,21 +439,21 @@ class Calendar extends Component {
 
     render() {
         return (
-            <div className="cc-calendar" style={this.props.style}>
+            <div className="xhm-calendar" style={this.props.style}>
                 {this.generateHeader()}
                 {this.state.selectMode === 'day' && (
-                    <div className="cc-calendar-day-container">
+                    <div className="xhm-calendar-day-container">
                         {this.generateWeeklyHeader()}
                         {this.generateWeeklyRows()}
                     </div>
                 )}
                 {this.state.selectMode === 'month' && (
-                    <div className="cc-calendar-month-container">
+                    <div className="xhm-calendar-month-container">
                         {this.generateMonthPiecesMatrix()}
                     </div>
                 )}
                 {this.state.selectMode === 'year' && (
-                    <div className="cc-calendar-year-container">
+                    <div className="xhm-calendar-year-container">
                         {this.generateYearPiecesMatrix()}
                     </div>
                 )}

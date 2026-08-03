@@ -1,44 +1,25 @@
-import React, { Component, useState } from 'react';
+import React, { useState } from 'react';
 
-import { Drawer, Button, Input } from 'xhm-ui';
+import { Button, Drawer, Input } from 'xhm-ui';
 
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
-
-    let [ iptValue, setIptValue ] = useState('')
+export default function DrawerConfirmStateDemo() {
+    const [open, setOpen] = useState(false);
+    const [name, setName] = useState('');
 
     return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-            </div>
-
+        <div>
+            <Button onClick={() => setOpen(true)}>打开抽屉</Button>
             <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
+                toggle={open}
+                title="新建项目"
                 buttonPosition="top"
-                style={{ width: '400px' }}
-                confirmEnable={!!iptValue}
+                style={{ width: 'min(480px, 92vw)' }}
+                confirmEnable={Boolean(name.trim())}
+                onClosed={() => setOpen(false)}
             >
-                <div>
-                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                        --- AnyThing That Inner Drop Panel ---
-                    </div>
-                    <div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            面向对象面相君, 不负代码不负卿
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <XHMImg />
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <span>请输入值， 用以激活抽屉提交按钮: </span>
-                            <Input value={iptValue} onChange={setIptValue} />
-                        </div>
-                    </div>
+                <div style={{ padding: '20px 0' }}>
+                    <div style={{ marginBottom: '8px' }}>输入项目名称后确认按钮才可用：</div>
+                    <Input value={name} onChange={setName} placeholder="项目名称" />
                 </div>
             </Drawer>
         </div>

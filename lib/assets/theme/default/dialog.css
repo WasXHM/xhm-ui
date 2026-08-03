@@ -1,4 +1,4 @@
-.cc-dialog-model {
+.xhm-dialog-model {
   position: fixed;
   top: 100%;
   bottom: 0;
@@ -7,14 +7,14 @@
   background-color: rgba(0, 0, 0, 0.15);
   z-index: 99; }
 
-.cc-dialog-model.active {
+.xhm-dialog-model.active {
   top: 0;
   bottom: 0;
   left: 0;
   right: 0;
   background-color: rgba(0, 0, 0, 0.15); }
 
-.cc-dialog {
+.xhm-dialog {
   min-width: 300px;
   position: absolute;
   top: 50%;
@@ -23,13 +23,13 @@
   background: #fff;
   box-shadow: 0px 0px 4px 0px #8a949c;
   border-radius: 2px; }
-  .cc-dialog .cc-dialog-header {
+  .xhm-dialog .xhm-dialog-header {
     padding: 10px 16px;
     font-size: 14px;
     color: #67717a;
     border-bottom: 1px solid #e2e6e9;
     position: relative; }
-    .cc-dialog .cc-dialog-header .cc-dialog-header-close-icon {
+    .xhm-dialog .xhm-dialog-header .xhm-dialog-header-close-icon {
       position: absolute;
       right: 16px;
       cursor: pointer;
@@ -38,16 +38,16 @@
       line-height: 16px;
       top: 50%;
       margin-top: -8px; }
-  .cc-dialog .cc-dialog-content {
+  .xhm-dialog .xhm-dialog-content {
     padding: 10px 16px;
     max-height: 500px;
     overflow-x: hidden;
     overflow-y: auto; }
-  .cc-dialog .cc-dialog-footer {
+  .xhm-dialog .xhm-dialog-footer {
     text-align: right;
     padding: 10px 16px; }
-    .cc-dialog .cc-dialog-footer .cc-dialog-cancel-btn,
-    .cc-dialog .cc-dialog-footer .cc-dialog-confirm-btn {
+    .xhm-dialog .xhm-dialog-footer .xhm-dialog-cancel-btn,
+    .xhm-dialog .xhm-dialog-footer .xhm-dialog-confirm-btn {
       padding: 7px 22px;
       font-size: 13px;
       display: inline-block;
@@ -57,15 +57,15 @@
       border-radius: 2px;
       color: #67717a;
       cursor: pointer; }
-    .cc-dialog .cc-dialog-footer .cc-dialog-confirm-btn {
+    .xhm-dialog .xhm-dialog-footer .xhm-dialog-confirm-btn {
       border: 1px solid #1790e4;
       background: #1790e4;
       color: #fff; }
-  .cc-dialog .cc-dialog-footer.with-header {
+  .xhm-dialog .xhm-dialog-footer.with-header {
     border-top: 1px solid #e2e6e9; }
-    .cc-dialog .cc-dialog-footer.with-header.hide-bar-line {
+    .xhm-dialog .xhm-dialog-footer.with-header.hide-bar-line {
       border-top: none; }
-  .cc-dialog.cc-confirm-dialog {
+  .xhm-dialog.xhm-confirm-dialog {
     min-width: 480px;
     box-sizing: border-box;
     position: absolute;
@@ -75,17 +75,17 @@
     background: #fff;
     box-shadow: 0px 0px 4px 0px #8a949c;
     border-radius: 2px; }
-    .cc-dialog.cc-confirm-dialog .cc-dialog-content {
+    .xhm-dialog.xhm-confirm-dialog .xhm-dialog-content {
       padding: 32px 16px 32px 74px; }
-    .cc-dialog.cc-confirm-dialog .cc-dialog-footer {
+    .xhm-dialog.xhm-confirm-dialog .xhm-dialog-footer {
       padding: 0 16px 16px 40px; }
 
-.cc-confirm-dialog-content .cc-confirm-dialog-title {
+.xhm-confirm-dialog-content .xhm-confirm-dialog-title {
   height: 40px;
   line-height: 40px;
   font-size: 14px;
   position: relative; }
-  .cc-confirm-dialog-content .cc-confirm-dialog-title .info-icon {
+  .xhm-confirm-dialog-content .xhm-confirm-dialog-title .info-icon {
     position: absolute;
     font-size: 30px;
     line-height: 30px;
@@ -95,7 +95,7 @@
     left: -40px;
     color: #ff9800; }
 
-.cc-confirm-dialog-content .cc-confirm-dialog-message {
+.xhm-confirm-dialog-content .xhm-confirm-dialog-message {
   line-height: 26px;
   color: #67717a;
   font-size: 12px; }

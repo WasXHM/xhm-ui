@@ -1,52 +1,53 @@
-import React, { Component } from 'react';
-import Header from './common/header';
-
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
-import RouterSwitcher from './routerSwitcher';
+
+import Header from './common/header';
 import RouterContainer from './routerContainer';
+import RouterSwitcher from './routerSwitcher';
 
-export default class App extends Component {
-    constructor(props) {
-        super(props);
+export default function App() {
+    const [navigationVisible, setNavigationVisible] = useState(false);
 
-        this.state = {};
-        this.state.todoVisible = false;
-    }
-    render() {
-        return (
-            <div className="flex-column">
-                <BrowserRouter basename="/xhm-ui-overview/">
-                    <Header></Header>
-                    <div className="flex-column">
-                        <div
-                            className="flex-column"
-                            style={{
-                                paddingLeft: '200px',
-                                position: 'relative',
-                                flex: 1,
-                                overflow: 'auto'
-                            }}
-                        >
-                            <div
-                                style={{
-                                    position: 'absolute',
-                                    width: '200px',
-                                    left: 0,
-                                    top: 0,
-                                    bottom: 0,
-                                    borderRight: '1px solid #ccc',
-                                    overflow: 'auto'
-                                }}
-                            >
-                                <RouterSwitcher />
-                            </div>
-                            <div style={{ height: '100%', overflow: 'auto' }}>
-                                <RouterContainer />
-                            </div>
-                        </div>
-                    </div>
-                </BrowserRouter>
+    useEffect(() => {
+        if (!navigationVisible) {
+            return undefined;
+        }
+
+        const closeOnEscape = event => {
+            if (event.key === 'Escape') {
+                setNavigationVisible(false);
+            }
+        };
+
+        window.addEventListener('keydown', closeOnEscape);
+        return () => window.removeEventListener('keydown', closeOnEscape);
+    }, [navigationVisible]);
+
+    return (
+        <BrowserRouter basename="/xhm-ui-overview/">
+            <div className="docs-app">
+                <Header
+                    navigationVisible={navigationVisible}
+                    onMenuToggle={() => setNavigationVisible(visible => !visible)}
+                />
+                <div className="docs-shell">
+                    <aside
+                        className={`docs-sidebar ${navigationVisible ? 'is-visible' : ''}`}
+                        aria-label="组件文档导航"
+                    >
+                        <RouterSwitcher onNavigate={() => setNavigationVisible(false)} />
+                    </aside>
+                    <button
+                        className={`docs-sidebar-backdrop ${navigationVisible ? 'is-visible' : ''}`}
+                        type="button"
+                        aria-label="关闭导航"
+                        onClick={() => setNavigationVisible(false)}
+                    />
+                    <main className="docs-main" id="main-content" tabIndex="-1">
+                        <RouterContainer />
+                    </main>
+                </div>
             </div>
-        );
-    }
+        </BrowserRouter>
+    );
 }

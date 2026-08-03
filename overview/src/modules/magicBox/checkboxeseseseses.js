@@ -40,9 +40,9 @@ export default class MyForm extends Component {
 
     return (
       <div style={{ padding: '10px' }}>
-        <div className="cc-form-row">
-          <span className="cc-form-label">想吃什么:</span>
-          <div className="cc-form-input-container">
+        <div className="xhm-form-row">
+          <span className="xhm-form-label">想吃什么:</span>
+          <div className="xhm-form-input-container">
             <CheckboxGroup value={this.state.checkedFoods} onChange={console.log} name="xkeaLikes">
               {true && <Checkbox value="hotPot">火锅</Checkbox>}
               <Checkbox value="fish">烤鱼</Checkbox>

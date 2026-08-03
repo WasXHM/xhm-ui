@@ -1,29 +1,29 @@
-.cc-steps {
+.xhm-steps {
     width: 100%;
     height: 64px;
     line-height: 64px;
     border-bottom: 1px solid #e2e8ed;
     font-size: 0;
-    .cc-step-wrap,
-    .cc-step-arrow {
+    .xhm-step-wrap,
+    .xhm-step-arrow {
         display: inline-block;
         vertical-align: middle;
         font-size: 14px;
     }
-    .cc-step {
+    .xhm-step {
         padding: 16px 0;
         text-align: center;
         position: relative;
     }
 
-    .cc-step-arrow {
+    .xhm-step-arrow {
         // display:
         width: 4%;
         height: 10px;
         position: relative;
     }
-    .cc-step-arrow::before,
-    .cc-step-arrow::after {
+    .xhm-step-arrow::before,
+    .xhm-step-arrow::after {
         content: ' ';
         display: block;
         position: absolute;
@@ -38,24 +38,24 @@
         border-color: transparent;
         border-left-color: #d5dde3;
     }
-    .cc-step-arrow::after {
+    .xhm-step-arrow::after {
         border-left-color: #fff;
         margin-left: -6px;
     }
 
-    .cc-step-num,
-    .cc-step-name {
+    .xhm-step-num,
+    .xhm-step-name {
         display: inline-block;
         vertical-align: middle;
         font-weight: 500;
         font-family: PingFangSC, PingFangSC-Medium;
         color: #67717a;
     }
-    .cc-step-name {
+    .xhm-step-name {
         margin-left: 4px;
         position: relative;
     }
-    .cc-step-wrap:not(:last-child) .cc-step-name::after {
+    .xhm-step-wrap:not(:last-child) .xhm-step-name::after {
         content: '';
         display: inline-block;
         width: 10px;
@@ -66,7 +66,7 @@
         -webkit-transform: rotate(45deg);
         margin-left: 10px;
     }
-    .cc-step-num {
+    .xhm-step-num {
         height: 20px;
         width: 20px;
         line-height: 20px;
@@ -76,7 +76,7 @@
         text-align: center;
     }
     .current {
-        .cc-step-num {
+        .xhm-step-num {
             background: #66bb6a;
             border-width: 0;
             padding: 1px;
@@ -84,7 +84,7 @@
         }
     }
     .finished {
-        .cc-step-num {
+        .xhm-step-num {
             background: #66bb6a;
             border-width: 0;
             padding: 1px;
@@ -92,12 +92,12 @@
         }
     }
     .behind {
-        .cc-step-num {
+        .xhm-step-num {
             background: #fff;
             border-color: #e2e8ed;
             color: #e2e8ed;
         }
-        .cc-step-name {
+        .xhm-step-name {
             color: #e2e8ed;
         }
     }

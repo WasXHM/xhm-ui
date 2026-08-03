@@ -9,15 +9,15 @@ import codePieces from './codePieces';
 const PropsInfoList = [
     {
         propsName: 'onClick',
-        desc: '点击触发回调',
+        desc: '点击触发回调。返回 Promise 时，组件会在 Promise settled 前自动进入加载状态。',
         instancetType: 'Function',
-        codeExamples: `function (e) {  console.log(e);  };    // 如果onClick事件回调返回Promise， 则约定Button会在 Promise Resolve 之前默认置为 loading 状态`
+        codeExamples: `event => Promise | Any`
     },
     {
         propsName: 'type',
         desc: '按钮类型',
         instancetType: 'String',
-        codeExamples: `'primary': '常规主按钮', 不设置/'cancel': '常规次按钮', 'text': '文本按钮'`
+        codeExamples: `'primary' | 'cancel' | 'text' | undefined`
     },
     {
         propsName: 'disabled',
@@ -41,13 +41,32 @@ const PropsInfoList = [
         propsName: 'icon',
         desc: '左侧小图标',
         instancetType: 'String',
-        codeExamples: `目前仅支持 类似 'order-upload' 等 来自 icon-font xhm-ui 项目的图标名称`
+        codeExamples: `传入 cuicon- 前缀之后的图标名，例如 'order-upload'`
+    },
+    {
+        propsName: 'children',
+        desc: '按钮标签内容。',
+        instancetType: 'ReactNode',
+        codeExamples: `必填`,
+        required: true
+    },
+    {
+        propsName: 'className',
+        desc: '附加到按钮根节点的类名。',
+        instancetType: 'String',
+        codeExamples: `可选`
+    },
+    {
+        propsName: 'onSubmit',
+        desc: '在 Form 内由表单容器注入提交行为时使用，通常与 name 一起配置。',
+        instancetType: 'Function',
+        codeExamples: `formData => {}`
     },
     {
         propsName: 'style',
-        desc: 'Style',
+        desc: '按钮根节点的行内样式。',
         instancetType: 'Object',
-        codeExamples: `针对Button组件最外层DOM的InlineStyle定制`
+        codeExamples: `{ minWidth: 96 }`
     }
 ];
 
@@ -266,7 +285,7 @@ export default class ButtonDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Button -- CCUI 按钮 组件';
+        this.DemoTitle = 'Button 按钮';
 
         this.SampleList = SampleList;
     }
@@ -274,23 +293,10 @@ export default class ButtonDemoPage extends DemoPage {
     renderPageComments() {
         return (
             <div>
-                Button 组件提供 N 种<span className="content-important">类型</span>选择
-                <div className="unorder-list-container">
-                    <div>1. 主按钮：用于主要行为，带有高亮标识， 如“确定”，“提交”等动作...</div>
-                    <div>2. 默认按钮：用于一般行为，无特殊含义</div>
-                    <div>3. 文本按钮：文本类型按钮 （单纯文本无边框）</div>
-                </div>
-                以及 N 种<span className="content-important">状态</span>　
-                <div className="unorder-list-container">
-                    <div>1. 默认：默认状态</div>
-                    <div>2. 禁用：禁用状态，点击事件被屏蔽，不可点击</div>
-                    <div>3. 加载中：Loading状态，点击事件被屏蔽，不可点击</div>
-                </div>
-                以及 N 种内置<span className="content-important">尺寸</span>
-                <div className="unorder-list-container">
-                    <div>1. 默认：默认尺寸</div>
-                    <div>2. 大：大尺寸</div>
-                    <div>3. 小：小尺寸</div>
+                <p>Button 用于触发即时操作，提供主按钮、次按钮与文本按钮三种视觉层级。</p>
+                <p>disabled 与 loading 会屏蔽重复点击；onClick 返回 Promise 时会自动管理异步加载状态。</p>
+                <div className="docs-demo-note">
+                    当前根节点渲染为 div，不具备原生 button 的键盘与表单语义；无障碍要求较高的场景应额外补充语义或后续调整组件实现。
                 </div>
             </div>
         );

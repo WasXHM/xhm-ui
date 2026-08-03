@@ -85,7 +85,7 @@ class Table extends Component {
         }
 
         return (
-            <div className="cc-table-pagination-wrapper">
+            <div className="xhm-table-pagination-wrapper">
                 <Pagination {...pagination} />
             </div>
         );
@@ -182,8 +182,8 @@ class Table extends Component {
             }
 
             return expandRowEle ? (
-                <div className="cc-table-row cc-table-expand-row">
-                    <span className="cc-table-cell">{expandRowEle}</span>
+                <div className="xhm-table-row xhm-table-expand-row">
+                    <span className="xhm-table-cell">{expandRowEle}</span>
                 </div>
             ) : null;
         }
@@ -269,7 +269,7 @@ class Table extends Component {
     }
 
     renderRowClassName (data, rowIdx) {
-        let rowClassName = "cc-table-row cc-table-body-row J_table_data_row" + " CCTableRow_" + rowIdx;
+        let rowClassName = "xhm-table-row xhm-table-body-row J_table_data_row" + " CCTableRow_" + rowIdx;
         if (this.props.rowClassName) {
             let customRowClassName = '';
             if (typeof this.props.rowClassName === 'string') {
@@ -312,34 +312,34 @@ class Table extends Component {
         rowStyle.width = rowSize;
 
         return (
-            <div id={this.domId} className={classes({ 'cc-table custom-scroll-container': true, [this.props.className]: this.props.className, ['size-' + this.props.size]: !!this.props.size })} style={this.props.style}>
-                <div className={'cc-table-rows-container'} style={containerStyle}>
-                    <div className="J_table_header cc-table-header-container">
-                        <div className={"cc-table-row cc-table-header-row J_table_data_row " + " CCTableRow_Header" } style={rowStyle}>
+            <div id={this.domId} className={classes({ 'xhm-table custom-scroll-container': true, [this.props.className]: this.props.className, ['size-' + this.props.size]: !!this.props.size })} style={this.props.style}>
+                <div className={'xhm-table-rows-container'} style={containerStyle}>
+                    <div className="J_table_header xhm-table-header-container">
+                        <div className={"xhm-table-row xhm-table-header-row J_table_data_row " + " CCTableRow_Header" } style={rowStyle}>
                             {columns.map((column, idx) => (
                                 <div
-                                    className={"cc-table-cell cc-table-header" + (idx == 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
+                                    className={"xhm-table-cell xhm-table-header" + (idx == 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
                                     key={this.renderCellKey(null, column, idx)}
                                     style={Object.assign({}, column.cellStyle, this.getColumnStyle(column))}
                                 >
-                                    { (column.fix || column.fixed) && <div className={"cc-table-cell-background " + this.getCellFixSide(column)} style={{ height: this.getRowHeight('Header'), backgroundColor: this.getRowBackageGroundColor('Header') }}></div> }
+                                    { (column.fix || column.fixed) && <div className={"xhm-table-cell-background " + this.getCellFixSide(column)} style={{ height: this.getRowHeight('Header'), backgroundColor: this.getRowBackageGroundColor('Header') }}></div> }
                                     {this.renderHeaderCell(column, idx)}
                                     {this.renderOperations(column, idx)}
                                 </div>
                             ))}
                         </div>
                     </div>
-                    <div className="J_table_body cc-table-body custom-scroll-container">
+                    <div className="J_table_body xhm-table-body custom-scroll-container">
                         {!!dataSource?.length && dataSource.map((data, rowIdx) => (
                             <Fragment key={'F_' + rowIdx}>
                                 <div key={'ROW_' + rowIdx} className={this.renderRowClassName(data, rowIdx)} style={this.renderRowStyle(data, rowIdx)}>
                                     {columns.map((column, idx) => (
                                         <div
-                                            className={"cc-table-cell J_table_data_cell " + this.getCellMatrixId(rowIdx, idx) + (idx == 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
+                                            className={"xhm-table-cell J_table_data_cell " + this.getCellMatrixId(rowIdx, idx) + (idx == 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
                                             key={this.renderCellKey(data, column, idx)}
                                             style={Object.assign({}, column.cellStyle, this.getColumnStyle(column, idx))}
                                         >
-                                            { (column.fix || column.fixed) && <div className={"cc-table-cell-background " + this.getCellFixSide(column)} style={{ height: this.getRowHeight(rowIdx), backgroundColor: this.getRowBackageGroundColor() }}></div> }
+                                            { (column.fix || column.fixed) && <div className={"xhm-table-cell-background " + this.getCellFixSide(column)} style={{ height: this.getRowHeight(rowIdx), backgroundColor: this.getRowBackageGroundColor() }}></div> }
                                             {this.renderCellOperators(data, rowIdx, idx)}
                                             <span style={{ verticalAlign: 'middle' }}>
                                                 {this.renderCell(data, column, dataSource, idx, rowIdx)}

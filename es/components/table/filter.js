@@ -102,7 +102,7 @@ class ColumnFilter extends Component {
     let isActive = Array.isArray(this.state.value) ? this.state.value.length > 0 : !!this.state.value;
     return /*#__PURE__*/React.createElement("span", {
       className: classes({
-        'cc-column-filter-container': true,
+        'xhm-column-filter-container': true,
         active: isActive
       }),
       onClick: this.setDirection
@@ -121,7 +121,7 @@ class ColumnFilter extends Component {
       className: "iconfont cuicon-filter1 filter",
       onClick: this.openToggle
     }), /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-column-filter-popup-container popup-container",
+      className: "xhm-table-column-filter-popup-container popup-container",
       style: {
         padding: this.props.type == 'date-range' ? '0 1px' : '0 4px'
       }
@@ -187,7 +187,7 @@ class DataSourceFilterComponent extends Component {
   render() {
     let dataSource = this.props.dataSource || [];
     return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-filter-selector"
+      className: "xhm-table-filter-selector"
     }, false && dataSource.map(data => /*#__PURE__*/React.createElement("div", {
       key: data.name
     }, /*#__PURE__*/React.createElement(Select.Option, {
@@ -208,7 +208,7 @@ class DataSourceFilterComponent extends Component {
         selectedValue: checkedIds
       })
     })), /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-filter-btn-container"
+      className: "xhm-table-filter-btn-container"
     }, /*#__PURE__*/React.createElement(Button, {
       type: "cancel",
       size: "tiny",
@@ -232,7 +232,7 @@ class DateRangeFilterComponent extends Component {
   }
   render() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-filter-date-range-pick"
+      className: "xhm-table-filter-date-range-pick"
     }, /*#__PURE__*/React.createElement(DateRangePickerWithHoldPanel, {
       calendarVisible: true,
       value: this.props.value,

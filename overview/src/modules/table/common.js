@@ -46,12 +46,14 @@ export default class TableDemo extends Component {
         title: 'ID',
         dataIndex: 'key',
         key: 'key',
+        data: data => data.key,
         percentWidth: '5'
       },
       {
         title: '姓名',
         dataIndex: 'name',
-        key: 'name'
+        key: 'name',
+        data: data => data.name
         // percentWidth: '20'
       },
       {
@@ -67,6 +69,7 @@ export default class TableDemo extends Component {
         title: '年龄',
         dataIndex: 'age',
         key: 'age',
+        data: data => data.age,
         percentWidth: '10'
       },
       {

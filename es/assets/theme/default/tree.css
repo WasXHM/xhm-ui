@@ -310,14 +310,14 @@ textarea {
 
 .search-ipt-container-wrap {
   padding: 8px 10px 8px 7px; }
-  .search-ipt-container-wrap .cc-form-input-wrap {
+  .search-ipt-container-wrap .xhm-form-input-wrap {
     display: block;
     position: relative;
     padding-left: 22px; }
-    .search-ipt-container-wrap .cc-form-input-wrap input {
+    .search-ipt-container-wrap .xhm-form-input-wrap input {
       display: block;
       width: 100%; }
-    .search-ipt-container-wrap .cc-form-input-wrap .cuicon-search {
+    .search-ipt-container-wrap .xhm-form-input-wrap .cuicon-search {
       color: #a2aab0;
       font-size: 16px;
       display: inline-block;
@@ -626,14 +626,14 @@ textarea {
     display: inline-block;
     margin-left: 10px; }
 
-.super-tree-wrapper .group-tree-node .tree-node-content .cc-checkbox {
+.super-tree-wrapper .group-tree-node .tree-node-content .xhm-checkbox {
   font-size: 12px;
   padding: 0;
   margin-right: 0; }
-  .super-tree-wrapper .group-tree-node .tree-node-content .cc-checkbox .cc-check-label-content {
+  .super-tree-wrapper .group-tree-node .tree-node-content .xhm-checkbox .xhm-check-label-content {
     padding-left: 8px; }
 
-.super-tree-wrapper .group-tree-node .tree-node-content .tree-preset-checkbox .cc-check-label-content {
+.super-tree-wrapper .group-tree-node .tree-node-content .tree-preset-checkbox .xhm-check-label-content {
   padding-left: 4px; }
 
 .super-tree-wrapper .group-tree-node .tree-node-content .check-icon {

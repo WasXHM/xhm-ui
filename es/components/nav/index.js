@@ -32,7 +32,7 @@ class DTNav extends Component {
   render() {
     this.children = this.generateChildrenEles();
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-nav"
+      className: "xhm-nav"
     }, this.children);
   }
 }
@@ -71,7 +71,7 @@ const CPNav = function (props) {
     activeId: props.activeId
   });
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-nav"
+    className: "xhm-nav"
   }, children);
 };
 CPNav.propTypes = {
@@ -104,11 +104,11 @@ export class DTItem extends Component {
       onNavItemClick: this.props.onNavItemClick
     });
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-nav-item"
+      className: "xhm-nav-item"
     }, /*#__PURE__*/React.createElement("div", {
-      className: 'cc-nav-item-content' + (this.state.isActive ? ' active' : '')
+      className: 'xhm-nav-item-content' + (this.state.isActive ? ' active' : '')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "cc-nav-item-title"
+      className: "xhm-nav-item-title"
     }, this.state.name)), /*#__PURE__*/React.createElement(SubNav, null, this.children));
   }
 }
@@ -141,12 +141,12 @@ const CPItem = function (props) {
   };
   let isActive = props.isActive || props.activeId && props.activeId === props.id;
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-nav-item"
+    className: "xhm-nav-item"
   }, /*#__PURE__*/React.createElement("div", {
-    className: 'cc-nav-item-content' + (isActive ? ' active' : '') + (props.disabled ? ' disabled' : ''),
+    className: 'xhm-nav-item-content' + (isActive ? ' active' : '') + (props.disabled ? ' disabled' : ''),
     onClick: clickFunc
   }, /*#__PURE__*/React.createElement("div", {
-    className: "cc-nav-item-title"
+    className: "xhm-nav-item-title"
   }, props.name)), children);
 };
 CPItem.propTypes = {
@@ -169,7 +169,7 @@ const SubNav = function (props) {
     activeId: props.activeId
   });
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-sub-nav-container"
+    className: "xhm-sub-nav-container"
   }, children);
 };
 SubNav.propTypes = {

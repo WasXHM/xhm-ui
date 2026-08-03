@@ -1,10 +1,10 @@
 @import './variables.scss';
 
-.cc-date-picker {
+.xhm-date-picker {
     display: inline-block;
     position: relative;
 
-    .cc-date-picker-drop-panel {
+    .xhm-date-picker-drop-panel {
         position: absolute;
         display: none;
         top: 100%;
@@ -12,20 +12,20 @@
         min-width: 100%;
         z-index: 10;
     }
-    .cc-date-picker-drop-panel.visible {
+    .xhm-date-picker-drop-panel.visible {
         display: block;
     }
 }
 
-.cc-date-picker.disabled {
+.xhm-date-picker.disabled {
     opacity: 0.6;
 }
 
-.cc-date-picker {
-    .cc-form-input-wrap {
+.xhm-date-picker {
+    .xhm-form-input-wrap {
         // width: 100%;
         padding-right: 24px;
-        .cc-date-picker-input{
+        .xhm-date-picker-input{
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
@@ -45,21 +45,21 @@
     }
 }
 
-.cc-time-picker {
-    .cc-timer {
+.xhm-time-picker {
+    .xhm-timer {
         box-shadow: none;
     }
-    .cc-timer-wrap {
+    .xhm-timer-wrap {
         box-shadow: 0px 0px 5px 0px #c5cfd8;
     }
-    .cc-time-picker-footer {
+    .xhm-time-picker-footer {
         padding: 7px;
         border-top: 1px solid #e0e0e0;
         position: relative;
         text-align: right;
         background: #fff;
     }
-    .cc-time-now-btn {
+    .xhm-time-now-btn {
         color: $primary-color;
         cursor: default;
         font-size: 12px;
@@ -68,7 +68,7 @@
         left: 7px;
         display: inline-block;
     }
-    .cc-time-submit-btn {
+    .xhm-time-submit-btn {
         background: $primary-color;
         cursor: default;
         color: #fff;
@@ -78,7 +78,7 @@
         text-align: center;
         display: inline-block;
     }
-    .cc-time-submit-btn.disabled {
+    .xhm-time-submit-btn.disabled {
         color: #e2e6e9;
         background: #edf0f4;
         border: 1px solid #e2e6e9;
@@ -87,33 +87,33 @@
     }
 }
 
-.cc-date-picker-drop-panel.visible {
+.xhm-date-picker-drop-panel.visible {
     box-shadow: 0px 0px 5px 0px #c5cfd8;
 }
 
-.cc-datetime-picker-drops-container.time-column-count-3 {
+.xhm-datetime-picker-drops-container.time-column-count-3 {
     padding-right: 248px;
-    .cc-timer.column_count_3 { width: 248px; }
+    .xhm-timer.column_count_3 { width: 248px; }
 }
-.cc-datetime-picker-drops-container.time-column-count-2 {
+.xhm-datetime-picker-drops-container.time-column-count-2 {
     padding-right: 166px;
-    .cc-timer.column_count_2 { width: 166px; }
+    .xhm-timer.column_count_2 { width: 166px; }
 }
-.cc-datetime-picker-drops-container.time-column-count-1 {
+.xhm-datetime-picker-drops-container.time-column-count-1 {
     padding-right: 83px;
-    .cc-timer.column_count_1 { width: 83px; }
+    .xhm-timer.column_count_1 { width: 83px; }
 }
-.cc-datetime-picker-drops-container {
-    .cc-timer {
+.xhm-datetime-picker-drops-container {
+    .xhm-timer {
         box-shadow: none;
     }
-    .cc-calendar {
+    .xhm-calendar {
         box-shadow: none;
     }
 
     position: relative;
     padding-right: 248px;
-    .cc-timer {
+    .xhm-timer {
         position: absolute;
         right: -1px;
         top: 0;
@@ -122,12 +122,12 @@
         border-left: 1px solid #e0e0e0;
         min-height: 200px;
     }
-    .cc-timer.column_count_3 {
+    .xhm-timer.column_count_3 {
         width: 248px;
     }
 }
 
-.cc-datetime-picker-drops-footer {
+.xhm-datetime-picker-drops-footer {
     border-top: 1px solid #e0e0e0;
     padding: 7px;
     // border-top: 1px solid #e0e0e0;
@@ -135,7 +135,7 @@
     text-align: right;
     background: #fff;
 
-    .cc-datetime-now-btn {
+    .xhm-datetime-now-btn {
         color: $primary-color;
         cursor: default;
         font-size: 12px;
@@ -145,7 +145,7 @@
         display: inline-block;
     }
 
-    .cc-datetime-submit-btn {
+    .xhm-datetime-submit-btn {
         background: $primary-color;
         cursor: default;
         color: #fff;
@@ -155,7 +155,7 @@
         text-align: center;
         display: inline-block;
     }
-    .cc-datetime-submit-btn.disabled {
+    .xhm-datetime-submit-btn.disabled {
         color: #e2e6e9;
         background: #edf0f4;
         border: 1px solid #e2e6e9;
@@ -164,8 +164,8 @@
     }
 }
 
-.cc-daterange-picker {
-    .cc-form-input-wrap {
+.xhm-daterange-picker {
+    .xhm-form-input-wrap {
         padding-right: 24px;
         // min-width: 264px;
 
@@ -188,13 +188,13 @@
     }
 }
 
-.cc-date-picker-drop-panel {
-    .cc-date-range {
+.xhm-date-picker-drop-panel {
+    .xhm-date-range {
         box-shadow: none;
         border-bottom: 1px solid #e0e0e0;
     }
 }
-.cc-daterange-picker-footer {
+.xhm-daterange-picker-footer {
     padding: 6px 8px;
     padding-left: 0;
 }

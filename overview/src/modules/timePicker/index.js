@@ -1,147 +1,206 @@
-import React, { Component, useState, useEffect } from 'react';
-import ReactDom from 'react-dom';
+import React, { useState } from 'react';
 
 import DemoPage from './../../components/DemoPage';
 
-import { Accordion, TimePicker } from 'xhm-ui';
+import { TimePicker } from 'xhm-ui';
 
 const PropsInfoList = [
     {
         propsName: 'value',
-        desc: '选中时刻（ 默认格式 HH:mm:ss ）',
+        desc: '当前时间值，字符串结构应与 mode 一致。',
         instancetType: 'String',
-        codeExamples: `"05:07:06"`
-    },
-    {
-        propsName: 'placeholder',
-        desc: 'PlaceHolder',
-        instancetType: 'String',
-        codeExamples: ``
-    },
-    {
-        propsName: 'mode',
-        desc: '时间精确度设置， 通过标准时刻 Format 控制 时间精确度, 默认 HH:mm:ss',
-        instancetType: 'String',
-        codeExamples: `"HH:mm:ss", "HH:mm", "HH", "mm:ss"`
-    },
-    {
-        propsName: 'require',
-        desc: `标识是否必填`,
-        instancetType: 'Boolen',
-        codeExamples: `默认 false`
+        codeExamples: `'14:30:00'`
     },
     {
         propsName: 'onChange',
-        desc: 'Change事件, 传入参数为当前被选中的日期时刻字符串',
+        desc: '确认滚动选择、点击“现在”或手动输入可解析时间时触发，参数为时间字符串。',
         instancetType: 'Function',
-        codeExamples: `function (selectedTime) {}`
+        codeExamples: `function (value) {}`
+    },
+    {
+        propsName: 'mode',
+        desc: 'Moment 时间格式，同时决定面板中的时、分、秒列。该配置在组件挂载时读取，不应动态切换。',
+        instancetType: 'String',
+        codeExamples: `'HH:mm:ss'（默认）、'HH:mm'、'HH'、'mm:ss'`
+    },
+    {
+        propsName: 'min',
+        desc: '滚动面板中的最早可选时间，格式应与 mode 一致；不拦截手动输入或“现在”快捷操作。',
+        instancetType: 'String',
+        codeExamples: `'09:30:00'`
+    },
+    {
+        propsName: 'max',
+        desc: '滚动面板中的最晚可选时间，格式应与 mode 一致；不拦截手动输入或“现在”快捷操作。',
+        instancetType: 'String',
+        codeExamples: `'18:00:00'`
+    },
+    {
+        propsName: 'placeholder',
+        desc: '输入框占位文案；未传入时读取当前语言包中的时间提示。',
+        instancetType: 'String',
+        codeExamples: `'请选择时间'`
+    },
+    {
+        propsName: 'disabled',
+        desc: '阻止下拉面板交互并显示禁用样式；当前版本的文本输入仍可编辑，请勿将其作为唯一权限校验。',
+        instancetType: 'Boolean',
+        codeExamples: '默认 false'
+    },
+    {
+        propsName: 'calendarVisible',
+        desc: '设置组件挂载时面板是否展开；当前实现不会持续同步后续属性变化。',
+        instancetType: 'Boolean',
+        codeExamples: '默认 false'
+    },
+    {
+        propsName: 'style',
+        desc: '应用到组件最外层容器的行内样式。',
+        instancetType: 'Object',
+        codeExamples: `{{ width: '220px' }}`
+    },
+    {
+        propsName: 'name',
+        desc: '在 Form 中使用时的字段名。',
+        instancetType: 'String',
+        codeExamples: `'reminderTime'`
+    },
+    {
+        propsName: 'focus / require',
+        desc: '这两个属性由基础 DatePicker 的 PropTypes 继承，但 TimePicker 当前未渲染对应状态，不应依赖。',
+        instancetType: 'Boolean',
+        codeExamples: '当前版本不建议使用'
     }
 ];
 
-const Demo = function (props) {
-    let [ time, setTime ] = useState();
+const ControlledTimeDemo = function () {
+    const [value, setValue] = useState('14:30:00');
 
     return (
         <div>
-            {/*<TimePicker value={time} onChange={setTime} min={"11:11:12"} max={"14:03:12"} />*/}
-            <TimePicker value={time} onChange={setTime} />
-            <span style={{ marginLeft: "8px" }}>{time}</span>
+            <TimePicker value={value} onChange={setValue} />
+            <span style={{ marginLeft: '12px' }}>
+                当前值：<code>{value}</code>
+            </span>
         </div>
     );
-}
+};
 
-const ModeDemo = function (props) {
-    let [ time1, setTime1 ] = useState();
-    let [ time2, setTime2 ] = useState();
-    let [ time3, setTime3 ] = useState();
+const ModeRow = function ({ label, mode, initialValue }) {
+    const [value, setValue] = useState(initialValue);
+
+    return (
+        <div style={{ margin: '10px 0' }}>
+            <span style={{ display: 'inline-block', width: '88px' }}>{label}</span>
+            <TimePicker mode={mode} value={value} onChange={setValue} />
+            <code style={{ marginLeft: '12px' }}>{value}</code>
+        </div>
+    );
+};
+
+const ModeDemo = function () {
+    return (
+        <div>
+            <ModeRow label="时分秒" mode="HH:mm:ss" initialValue="14:30:15" />
+            <ModeRow label="时分" mode="HH:mm" initialValue="14:30" />
+            <ModeRow label="小时" mode="HH" initialValue="14" />
+        </div>
+    );
+};
+
+const BoundedTimeDemo = function () {
+    const [value, setValue] = useState('10:30:00');
 
     return (
         <div>
-            <div style={{ margin: "8px 0" }}>
-                <span style={{ width: "80px", marginRight: "8px", display: 'inline-block' }}>HH:mm:ss</span>
-                <TimePicker value={time1} onChange={setTime1} />
-                <span style={{ marginLeft: "8px" }}>{time1}</span>
+            <TimePicker
+                value={value}
+                min="09:30:00"
+                max="18:00:00"
+                onChange={setValue}
+            />
+            <div style={{ marginTop: '12px' }}>
+                滚动可选区间：<code>09:30:00</code> 至 <code>18:00:00</code>
             </div>
-            <div style={{ margin: "8px 0" }}>
-                <span style={{ width: "80px", marginRight: "8px", display: 'inline-block' }}>HH:mm</span>
-                <TimePicker mode="HH:mm" value={time2} onChange={setTime2} />
-                <span style={{ marginLeft: "8px" }}>{time2}</span>
-            </div>
-            <div style={{ margin: "8px 0" }}>
-                <span style={{ width: "80px", marginRight: "8px", display: 'inline-block' }}>HH</span>
-                <TimePicker mode="HH" value={time3} onChange={setTime3} style={{ width: "108px" }} />
-                <span style={{ marginLeft: "8px" }}>{time3}</span>
+            <div style={{ marginTop: '6px' }}>
+                当前值：<code>{value}</code>
             </div>
         </div>
-    )
+    );
 };
 
 const SampleList = [
     {
-        title: '默认',
-        component: <Demo />,
-        info: `常规用法`,
+        title: '受控时间',
+        component: <ControlledTimeDemo />,
+        info: '滚动选择临时时间后点击“确认”，onChange 才会提交最终值；“现在”会立即提交当前时间。',
         codeTxt: `
-    const Demo = function (props) {
-        let [ time, setTime ] = useState();
+import React, { useState } from 'react';
+import { TimePicker } from 'xhm-ui';
 
-        return (
-            <div>
-                <TimePicker value={time} onChange={setTime} />
-                <span style={{ marginLeft: "8px" }}>{time}</span>
-            </div>
-        );
-    };`
+function ControlledTime() {
+    const [value, setValue] = useState('14:30:00');
+
+    return (
+        <TimePicker value={value} onChange={setValue} />
+    );
+}`
     },
     {
-        title: 'Mode',
+        title: '时间精度',
         component: <ModeDemo />,
-        info: `精确度设置`,
+        info: 'mode 决定展示哪些滚动列，value 必须同步采用相同结构。组件挂载后不要动态更换 mode。',
         codeTxt: `
-    const ModeDemo = function (props) {
-        let [ time1, setTime1 ] = useState();
-        let [ time2, setTime2 ] = useState();
-        let [ time3, setTime3 ] = useState();
+function TimeModes() {
+    const [seconds, setSeconds] = useState('14:30:15');
+    const [minutes, setMinutes] = useState('14:30');
+    const [hours, setHours] = useState('14');
 
-        return (
-            <div>
-                <div style={{ margin: "8px 0" }}>
-                    <span style={{ width: "80px", marginRight: "8px", display: 'inline-block' }}>HH:mm:ss</span>
-                    <TimePicker value={time1} onChange={setTime1} />
-                    <span style={{ marginLeft: "8px" }}>{time1}</span>
-                </div>
-                <div style={{ margin: "8px 0" }}>
-                    <span style={{ width: "80px", marginRight: "8px", display: 'inline-block' }}>HH:mm</span>
-                    <TimePicker mode="HH:mm" value={time2} onChange={setTime2} />
-                    <span style={{ marginLeft: "8px" }}>{time2}</span>
-                </div>
-                <div style={{ margin: "8px 0" }}>
-                    <span style={{ width: "80px", marginRight: "8px", display: 'inline-block' }}>HH</span>
-                    <TimePicker mode="HH" value={time3} onChange={setTime3} style={{ width: "108px" }} />
-                    <span style={{ marginLeft: "8px" }}>{time3}</span>
-                </div>
-            </div>
-        )
-    };
-`
+    return (
+        <div>
+            <TimePicker mode="HH:mm:ss" value={seconds} onChange={setSeconds} />
+            <TimePicker mode="HH:mm" value={minutes} onChange={setMinutes} />
+            <TimePicker mode="HH" value={hours} onChange={setHours} />
+        </div>
+    );
+}`
+    },
+    {
+        title: '限定滚动范围',
+        component: <BoundedTimeDemo />,
+        info: 'min 与 max 会禁用滚动面板中的越界选项。手动输入与“现在”不受该范围拦截，提交到业务前仍需再次校验。',
+        codeTxt: `
+function BoundedTime() {
+    const [value, setValue] = useState('10:30:00');
+
+    return (
+        <TimePicker
+            value={value}
+            min="09:30:00"
+            max="18:00:00"
+            onChange={setValue}
+        />
+    );
+}`
     }
 ];
 
-export default class DatePickerDemoPage extends DemoPage {
+export default class TimePickerDemoPage extends DemoPage {
     constructor(props) {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'TimePicker -- CCUI 时间选择组件';
-
+        this.DemoTitle = 'TimePicker 时间选择器';
         this.SampleList = SampleList;
     }
 
     renderPageComments() {
         return (
-            <div>
-                <div>TimePicker 组件 时刻选择器</div>
-            </div>
+            <p>
+                TimePicker 提供文本输入与时、分、秒滚动面板。<code>mode</code> 决定值结构，
+                <code>min</code> / <code>max</code> 只限制面板选项；面向关键业务时，应在
+                <code>onChange</code> 后再次完成格式与范围校验。
+            </p>
         );
     }
 }

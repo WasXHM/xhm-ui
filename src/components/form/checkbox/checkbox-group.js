@@ -96,7 +96,7 @@ export class CheckboxGroup_DT extends Component {
 
     render() {
         return (
-            <div className="cc-checkbox-group">
+            <div className="xhm-checkbox-group">
                 {this.optionStatusList.map((option, idx) => {
                     let LabelCp = option.LabelCp,
                         WrapperCp = option.WrapperCp;
@@ -184,7 +184,7 @@ export class CheckboxGroup_CP extends Component {
 
         let children = this.injectCheckboxChildren(this.props.children);
 
-        return <div className="cc-checkbox-group">{children}</div>;
+        return <div className="xhm-checkbox-group">{children}</div>;
     }
 }
 

@@ -126,7 +126,7 @@ export default OutsideClickContainer(ListDemo);
 // -- STEP 1: 明确参数， 以及返回值。
 // taskSum 接受两个参数: 延迟时间， 回调函数， 返回一个对象， 对象有 task 方法，
 // 这个task 方法同样接受两个参数， 返回一个相同类型的对象， 可以直接是自己。
-function taskSum(delayTime, callback) {
+function taskSumSkeleton(delayTime, callback) {
   var _taskFunc = {
     task: function (delayTime, callback) {
       return _taskFunc;
@@ -138,7 +138,7 @@ function taskSum(delayTime, callback) {
 
 // -- STEP 2: 实现 taskSum 和 task 方法
 // 方法1: 当前的延迟补上等上一次的延迟时间， 实现依次运行
-function taskSum(delayTime, callback) {
+function taskSumWithTimeouts(delayTime, callback) {
   var totalDelayTime = delayTime || 0;
 
   setTimeout(function () {
@@ -161,7 +161,7 @@ function taskSum(delayTime, callback) {
 }
 
 // 方法2: Promise串行
-function taskSum(delayTime, callback) {
+function taskSumWithPromise(delayTime, callback) {
   var totalPromise = new Promise(function (resolve) {
     setTimeout(function () {
       callback();
@@ -193,7 +193,7 @@ var arr = [1, 21, 45, 44, 23, 75, 32, 34, 86, 9, 46];
 var expSum = 55;
 
 // 思路1 ： 两重遍历， 从第一个开始找， 判断余下的所有元素和第一个相加是否等于55， 如果是， 记录。
-function findExpGroup(arr, expSum) {
+function findExpGroupBruteForce(arr, expSum) {
   var resultGroupArr = [];
   for (var i = 0; i < arr.length; i++) {
     var left = arr[i];
@@ -210,7 +210,7 @@ function findExpGroup(arr, expSum) {
 // 思路2: 建立目标减数表，
 // 1 期望与 54 配对， 则有 { 54: true, 34: true, 45: true  ... },
 // 同时判断当前值是否在上述表中出现了， 出现则说明期望配对成功。
-function findExpGroup(arr, expSum) {
+function findExpGroupWithMap(arr, expSum) {
   var mMap = {};
   var resultGroupArr = [];
   for (var i = 0; i < arr.length; i++) {
@@ -223,4 +223,4 @@ function findExpGroup(arr, expSum) {
   return resultGroupArr;
 }
 
-findExpGroup(arr, expSum);
+findExpGroupWithMap(arr, expSum);

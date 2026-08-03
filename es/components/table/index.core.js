@@ -73,7 +73,7 @@ class Table extends Component {
       return null;
     }
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-pagination-wrapper"
+      className: "xhm-table-pagination-wrapper"
     }, /*#__PURE__*/React.createElement(Pagination, pagination));
   }
 
@@ -167,9 +167,9 @@ class Table extends Component {
         expandRowEle = /*#__PURE__*/React.createElement("span", null, data[expandRow.dataIndex || expandRow.key]);
       }
       return expandRowEle ? /*#__PURE__*/React.createElement("div", {
-        className: "cc-table-row cc-table-expand-row"
+        className: "xhm-table-row xhm-table-expand-row"
       }, /*#__PURE__*/React.createElement("span", {
-        className: "cc-table-cell"
+        className: "xhm-table-cell"
       }, expandRowEle)) : null;
     }
     return null;
@@ -251,7 +251,7 @@ class Table extends Component {
     }
   }
   renderRowClassName(data, rowIdx) {
-    let rowClassName = "cc-table-row cc-table-body-row J_table_data_row" + " CCTableRow_" + rowIdx;
+    let rowClassName = "xhm-table-row xhm-table-body-row J_table_data_row" + " CCTableRow_" + rowIdx;
     if (this.props.rowClassName) {
       let customRowClassName = '';
       if (typeof this.props.rowClassName === 'string') {
@@ -291,31 +291,31 @@ class Table extends Component {
     return /*#__PURE__*/React.createElement("div", {
       id: this.domId,
       className: classes({
-        'cc-table custom-scroll-container': true,
+        'xhm-table custom-scroll-container': true,
         [this.props.className]: this.props.className,
         ['size-' + this.props.size]: !!this.props.size
       }),
       style: this.props.style
     }, /*#__PURE__*/React.createElement("div", {
-      className: 'cc-table-rows-container',
+      className: 'xhm-table-rows-container',
       style: containerStyle
     }, /*#__PURE__*/React.createElement("div", {
-      className: "J_table_header cc-table-header-container"
+      className: "J_table_header xhm-table-header-container"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-row cc-table-header-row J_table_data_row " + " CCTableRow_Header",
+      className: "xhm-table-row xhm-table-header-row J_table_data_row " + " CCTableRow_Header",
       style: rowStyle
     }, columns.map((column, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-cell cc-table-header" + (idx == 0 ? ' first-child' : '') + (column.fixed || column.fix ? ' fixed-cell' : ''),
+      className: "xhm-table-cell xhm-table-header" + (idx == 0 ? ' first-child' : '') + (column.fixed || column.fix ? ' fixed-cell' : ''),
       key: this.renderCellKey(null, column, idx),
       style: Object.assign({}, column.cellStyle, this.getColumnStyle(column))
     }, (column.fix || column.fixed) && /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-cell-background " + this.getCellFixSide(column),
+      className: "xhm-table-cell-background " + this.getCellFixSide(column),
       style: {
         height: this.getRowHeight('Header'),
         backgroundColor: this.getRowBackageGroundColor('Header')
       }
     }), this.renderHeaderCell(column, idx), this.renderOperations(column, idx))))), /*#__PURE__*/React.createElement("div", {
-      className: "J_table_body cc-table-body custom-scroll-container"
+      className: "J_table_body xhm-table-body custom-scroll-container"
     }, !!(dataSource !== null && dataSource !== void 0 && dataSource.length) && dataSource.map((data, rowIdx) => /*#__PURE__*/React.createElement(Fragment, {
       key: 'F_' + rowIdx
     }, /*#__PURE__*/React.createElement("div", {
@@ -323,11 +323,11 @@ class Table extends Component {
       className: this.renderRowClassName(data, rowIdx),
       style: this.renderRowStyle(data, rowIdx)
     }, columns.map((column, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-cell J_table_data_cell " + this.getCellMatrixId(rowIdx, idx) + (idx == 0 ? ' first-child' : '') + (column.fixed || column.fix ? ' fixed-cell' : ''),
+      className: "xhm-table-cell J_table_data_cell " + this.getCellMatrixId(rowIdx, idx) + (idx == 0 ? ' first-child' : '') + (column.fixed || column.fix ? ' fixed-cell' : ''),
       key: this.renderCellKey(data, column, idx),
       style: Object.assign({}, column.cellStyle, this.getColumnStyle(column, idx))
     }, (column.fix || column.fixed) && /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-cell-background " + this.getCellFixSide(column),
+      className: "xhm-table-cell-background " + this.getCellFixSide(column),
       style: {
         height: this.getRowHeight(rowIdx),
         backgroundColor: this.getRowBackageGroundColor()

@@ -1,33 +1,16 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React from 'react';
 
 import { Popup } from 'xhm-ui';
 
-export default class Lzf extends Component {
-    constructor(props) {
-        super(props);
-
-        this.state = {};
-    }
-
-    render() {
-        return (
-            <div style={{ padding: '10px' }}>
-                <span>这是缩略文本...</span>
-                <Popup panelHold>
-                    <div>
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                    </div>
-                </Popup>
-            </div>
-        );
-    }
+export default function PopupHoldDemo() {
+    return (
+        <div style={{ padding: '10px' }}>
+            <span className="span-btn">悬浮后移入气泡</span>
+            <Popup panelHold>
+                <div style={{ maxWidth: '280px' }}>
+                    panelHold 开启后，可以把鼠标移入这里阅读或选择内容。
+                </div>
+            </Popup>
+        </div>
+    );
 }

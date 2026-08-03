@@ -114,8 +114,8 @@ class CalendarGroup extends Component {
 
     render() {
         return (
-            <div className="cc-date-range">
-                <div className="cc-calendars-container">
+            <div className="xhm-date-range">
+                <div className="xhm-calendars-container">
                     {this.state.calendarDataArr.map(data => (
                         <div
                             key={data.key}

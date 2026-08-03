@@ -53,7 +53,7 @@ const getTooltipPosition = function (handler) {
 };
 const createTooltipElement = function () {
   let domEle = document.createElement('DIV');
-  domEle.className = 'cc-popup-portal';
+  domEle.className = 'xhm-popup-portal';
   domEle.style.position = 'absolute';
   // domEle.style.color = 'red';
 

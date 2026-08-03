@@ -298,7 +298,7 @@ export function TreeComponentMaker(Service, NodeComponent = CoreNodeComponent) {
                             display: this.props.search ? 'block' : 'none'
                         }}
                     >
-                        <div className="cc-form-input-wrap">
+                        <div className="xhm-form-input-wrap">
                             <span className="iconfont cuicon-search"></span>
                             <input
                                 type="text"

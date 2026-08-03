@@ -1,4 +1,4 @@
-.cc-date-range {
+.xhm-date-range {
     display: inline-block;
     box-shadow: 0px 0px 5px 0px #c5cfd8;
 
@@ -10,7 +10,7 @@
             display: none;
         }
 
-        .cc-calendar {
+        .xhm-calendar {
             box-shadow: none;
         }
     }
@@ -26,16 +26,16 @@
     }
 }
 
-.cc-date-range-picker-drop-panel {
+.xhm-date-range-picker-drop-panel {
     min-width: 496px;
 }
 
-.cc-date-picker.cc-daterange-picker.cc-daterange-picker-holdpanel {
+.xhm-date-picker.xhm-daterange-picker.xhm-daterange-picker-holdpanel {
     min-width: 496px;
 }
 
-.cc-date-picker.cc-daterange-picker-holdpanel {
-    .cc-date-picker-drop-panel {
+.xhm-date-picker.xhm-daterange-picker-holdpanel {
+    .xhm-date-picker-drop-panel {
         position: relative;
     }
 }

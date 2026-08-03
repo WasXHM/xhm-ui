@@ -337,7 +337,7 @@ export default class TreeDemoPage extends DemoPage {
         this.NodeInfoList = NodeInfoList;
         this.CheckableTreePropsInfoList = CheckableTreePropsInfoList;
         this.DraggableTreePropsInfoList = DraggableTreePropsInfoList;
-        this.DemoTitle = 'Tree -- CCUI 树形 组件';
+        this.DemoTitle = 'Tree 树形';
 
         this.SampleList = SampleList;
         this.CheckableTreeSampleList = CheckableTreeSampleList;
@@ -364,7 +364,7 @@ export default class TreeDemoPage extends DemoPage {
                 <span className="content-important">从属关系描述</span>，{' '}
                 <span className="content-important">附属数据展开收起</span>等 典型场景。
                 <div>
-                    当前树形组件套装主要提供 N 种功能， 输出为继承派生的三个类组件：
+                    当前树形组件套装提供三类能力，对应三个组件导出：
                     <div className="unorder-list-container">
                         <div>
                             1. 基础功能 <span className="content-important">Tree</span>
@@ -379,8 +379,8 @@ export default class TreeDemoPage extends DemoPage {
                     </div>
                 </div>
                 <div>
-                    CCANT 下拉框组件 Select 使用 Tree 和 CheckableTree 实现 单选 和 多选模式 功能。
-                    只要有嵌套数据源表达需求， 都可以使用 Tree 的 能力作为基础逻辑支持。
+                    Select 的数据源模式使用 Tree 和 CheckableTree 支撑单选与多选。
+                    其他需要表达嵌套数据的场景，也可以复用同一套层级、搜索与选择能力。
                 </div>
             </div>
         );

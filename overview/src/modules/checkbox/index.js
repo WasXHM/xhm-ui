@@ -397,7 +397,7 @@ export default class CheckboxDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Checkbox -- CCUI 选择框 组件';
+        this.DemoTitle = 'Checkbox 选择框';
 
         this.SampleList = SampleList;
     }

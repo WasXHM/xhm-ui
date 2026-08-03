@@ -213,6 +213,7 @@ export default class TableDemo extends Component {
                 title: '姓名',
                 dataIndex: 'name',
                 key: 'name',
+                data: data => data.name,
                 cellStyle: {
                     // minWidth: '200px'
                     minWidth: '50px'
@@ -224,6 +225,7 @@ export default class TableDemo extends Component {
                 title: '昵称',
                 dataIndex: 'nickName',
                 key: 'nickName',
+                data: data => data.nickName,
                 filter: {
                     search: true,
                     bulk: true,
@@ -248,6 +250,7 @@ export default class TableDemo extends Component {
             {
                 title: '地址',
                 dataIndex: 'address',
+                data: data => data.address,
                 // key: 'address'
                 filter: {
                     value: this.filterOption && this.filterOption['address'],
@@ -269,6 +272,7 @@ export default class TableDemo extends Component {
             {
                 title: '生日',
                 dataIndex: 'birthday',
+                data: data => data.birthday,
                 filter: {
                     value: this.filterOption && this.filterOption['birthday'],
                     type: 'date-range',

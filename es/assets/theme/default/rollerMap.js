@@ -7,50 +7,50 @@ const ThemeRollerStylesMap = {
   '.active-tabs-nav .item-actions .button:hover': 'color: $primary-color;',
   '.active-tabs-dropdown-list .item:hover': 'background: $primary-color-60;',
   // button
-  '.cc-btn:not(.type-primary):not(.disabled):hover': 'color: $primary-color;',
-  '.cc-btn:not(.type-text):not(.disabled):not(.loading):hover': 'border-color: $primary-color;',
-  '.cc-btn.type-primary': 'background: $primary-color;',
-  '.cc-btn.type-text': 'color: $primary-color;',
-  '.cc-btn.type-text:hover': 'color: $primary-color;',
-  '.cc-btn.type-primary:not(.disabled):hover': 'background: $primary-color;',
+  '.xhm-btn:not(.type-primary):not(.disabled):hover': 'color: $primary-color;',
+  '.xhm-btn:not(.type-text):not(.disabled):not(.loading):hover': 'border-color: $primary-color;',
+  '.xhm-btn.type-primary': 'background: $primary-color;',
+  '.xhm-btn.type-text': 'color: $primary-color;',
+  '.xhm-btn.type-text:hover': 'color: $primary-color;',
+  '.xhm-btn.type-primary:not(.disabled):hover': 'background: $primary-color;',
   // calendar
-  '.cc-calendar .cc-calendar-header .cc-calendar-header-month-label:hover': 'color: $primary-color;',
-  '.cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece:not(.week-label):not(.selected).not(.disabled):hover .date-number-wrap': 'color: $primary-color; background: $primary-color-60;',
-  '.cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.is-today .date-number-wrap': 'border: 1px solid $primary-color; color: $primary-color;',
-  '.cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.selected .date-number-wrap': 'background: $primary-color; border: 1px solid $primary-color;',
-  '.cc-calendar .cc-calendar-date-month-row .cc-calendar-date-month-piece:not(.selected):hover .month-label-wrap': 'color: $primary-color;',
-  '.cc-calendar .cc-calendar-date-month-piece.selected .month-label-wrap': 'background: $primary-color;',
-  '.cc-calendar .cc-calendar-today-btn': 'color: $primary-color;',
-  '.cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.covered .cc-calendar-date-day-piece-rect': 'background: $primary-color-60;',
-  '.cc-calendar .cc-calendar-date-week-row .cc-calendar-date-day-piece.current.hover-covered .cc-calendar-date-day-piece-rect': 'border-color: $primary-color-600;',
+  '.xhm-calendar .xhm-calendar-header .xhm-calendar-header-month-label:hover': 'color: $primary-color;',
+  '.xhm-calendar .xhm-calendar-date-week-row .xhm-calendar-date-day-piece:not(.week-label):not(.selected).not(.disabled):hover .date-number-wrap': 'color: $primary-color; background: $primary-color-60;',
+  '.xhm-calendar .xhm-calendar-date-week-row .xhm-calendar-date-day-piece.is-today .date-number-wrap': 'border: 1px solid $primary-color; color: $primary-color;',
+  '.xhm-calendar .xhm-calendar-date-week-row .xhm-calendar-date-day-piece.current.selected .date-number-wrap': 'background: $primary-color; border: 1px solid $primary-color;',
+  '.xhm-calendar .xhm-calendar-date-month-row .xhm-calendar-date-month-piece:not(.selected):hover .month-label-wrap': 'color: $primary-color;',
+  '.xhm-calendar .xhm-calendar-date-month-piece.selected .month-label-wrap': 'background: $primary-color;',
+  '.xhm-calendar .xhm-calendar-today-btn': 'color: $primary-color;',
+  '.xhm-calendar .xhm-calendar-date-week-row .xhm-calendar-date-day-piece.current.covered .xhm-calendar-date-day-piece-rect': 'background: $primary-color-60;',
+  '.xhm-calendar .xhm-calendar-date-week-row .xhm-calendar-date-day-piece.current.hover-covered .xhm-calendar-date-day-piece-rect': 'border-color: $primary-color-600;',
   // date-picker
-  '.cc-time-picker .cc-time-now-btn': 'color: $primary-color;',
-  '.cc-time-picker .cc-time-submit-btn': 'background: $primary-color;',
-  '.cc-datetime-picker-drops-footer .cc-datetime-now-btn': 'color: $primary-color;',
-  '.cc-datetime-picker-drops-footer .cc-datetime-submit-btn': 'background: $primary-color;',
+  '.xhm-time-picker .xhm-time-now-btn': 'color: $primary-color;',
+  '.xhm-time-picker .xhm-time-submit-btn': 'background: $primary-color;',
+  '.xhm-datetime-picker-drops-footer .xhm-datetime-now-btn': 'color: $primary-color;',
+  '.xhm-datetime-picker-drops-footer .xhm-datetime-submit-btn': 'background: $primary-color;',
   // dialog
-  '.cc-dialog .cc-dialog-footer .cc-dialog-confirm-btn': 'border: 1px solid $primary-color; background: $primary-color;',
+  '.xhm-dialog .xhm-dialog-footer .xhm-dialog-confirm-btn': 'border: 1px solid $primary-color; background: $primary-color;',
   // form
-  '.cc-form-input-wrap:not(.invalid).focus': 'border-color: $primary-color;',
-  '.cc-radiobox.selected .radio-icon': 'color: $primary-color;',
-  '.cc-checkbox.selectedsome,.cc-checkbox.selected .check-icon': 'color: $primary-color;',
+  '.xhm-form-input-wrap:not(.invalid).focus': 'border-color: $primary-color;',
+  '.xhm-radiobox.selected .radio-icon': 'color: $primary-color;',
+  '.xhm-checkbox.selectedsome,.xhm-checkbox.selected .check-icon': 'color: $primary-color;',
   // piece
-  '.cc-piece': 'background: $primary-color-60;',
+  '.xhm-piece': 'background: $primary-color-60;',
   // select
-  '.cc-select-option-wrapper:not(.disabled) .cc-select-option.selected': 'color: $primary-color;',
-  '.cc-select-option-wrapper:not(.disabled):hover': 'background: $primary-color-60;',
-  '.cc-select-option-wrapper.selected': 'background: $primary-color-60;',
-  '.cc-select-option-wrapper.selected .cc-select-option': 'color: $primary-color; font-weight: 500;',
+  '.xhm-select-option-wrapper:not(.disabled) .xhm-select-option.selected': 'color: $primary-color;',
+  '.xhm-select-option-wrapper:not(.disabled):hover': 'background: $primary-color-60;',
+  '.xhm-select-option-wrapper.selected': 'background: $primary-color-60;',
+  '.xhm-select-option-wrapper.selected .xhm-select-option': 'color: $primary-color; font-weight: 500;',
   '.multi-operations-wrap .multi-selectall,.multi-cancelselectall': 'color: $primary-color;',
-  '.cc-select-dropdown.popup-container .super-tree-wrapper .group-tree-node .tree-node-content.selected': 'border-left-color: transparent;',
+  '.xhm-select-dropdown.popup-container .super-tree-wrapper .group-tree-node .tree-node-content.selected': 'border-left-color: transparent;',
   // table
-  '.cc-table .cc-column-filter-container.active .filter': 'color: $primary-color;',
+  '.xhm-table .xhm-column-filter-container.active .filter': 'color: $primary-color;',
   // tab
-  '.cc-tabs .tabs-nav .tabs-nav-title.active:after': 'background: $primary-color;',
-  '.cc-tabs .tabs-nav .tabs-nav-title.active': 'color: $primary-color;',
+  '.xhm-tabs .tabs-nav .tabs-nav-title.active:after': 'background: $primary-color;',
+  '.xhm-tabs .tabs-nav .tabs-nav-title.active': 'color: $primary-color;',
   // timer
-  '.cc-timer .cc-time-row:not(.selected):hover': 'background: $primary-color-60; color: $primary-color;',
-  '.cc-timer .cc-time-row.selected': 'background: $primary-color;',
+  '.xhm-timer .xhm-time-row:not(.selected):hover': 'background: $primary-color-60; color: $primary-color;',
+  '.xhm-timer .xhm-time-row.selected': 'background: $primary-color;',
   // tree
   '.super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-node-name': 'color: $primary-color;',
   [`.super-tree-wrapper .group-tree-node .tree-node-content.selected .other-info,
@@ -62,15 +62,15 @@ const ThemeRollerStylesMap = {
   '.super-tree-wrapper .group-tree-node .tree-node-content.selected': 'border-left: 2px solid $primary-color; background: $primary-color-60;',
   '.tree-node-name span.matched': 'color: $primary-color;',
   '.super-tree-wrapper .group-tree-node .tree-node-content:not(.disabled):hover,.tree-node-content:not(.disabled).active': 'background-color: $primary-color-60;',
-  '.cc-select-wrapper.cc-form-input-wrap.actived': 'border: 1px solid $primary-color-600; box-shadow: 0px 0px 2px 0px $primary-color;',
+  '.xhm-select-wrapper.xhm-form-input-wrap.actived': 'border: 1px solid $primary-color-600; box-shadow: 0px 0px 2px 0px $primary-color;',
   // loadingDimmer
   '.loading-dimmer .loading-icon': 'color: $primary-color;',
   // common highlighter
   '.hover-highlighter:not(.disabled):hover': 'color: $primary-color; background-color: $primary-color-60;',
   // message
-  '.cc-dialog.cc-message.success': 'color: $primary-color; box-shadow: 0px 0px 4px 0px $primary-color;',
-  '.cc-dialog.cc-message.warn': 'color: $warn-color; box-shadow: 0px 0px 4px 0px $warn-color;',
-  '.cc-dialog.cc-message.error': 'color: $error-color; box-shadow: 0px 0px 4px 0px $error-color;'
+  '.xhm-dialog.xhm-message.success': 'color: $primary-color; box-shadow: 0px 0px 4px 0px $primary-color;',
+  '.xhm-dialog.xhm-message.warn': 'color: $warn-color; box-shadow: 0px 0px 4px 0px $warn-color;',
+  '.xhm-dialog.xhm-message.error': 'color: $error-color; box-shadow: 0px 0px 4px 0px $error-color;'
 };
 export default ThemeRollerStylesMap;
 //# sourceMappingURL=rollerMap.js.map

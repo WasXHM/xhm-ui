@@ -174,12 +174,12 @@ class Table extends Component {
         let dataSource = this.state.dataSource;
 
         return (
-            <div className="cc-table-body">
+            <div className="xhm-table-body">
                 {!!dataSource.length && dataSource.map((data, rowIdx) => (
-                    <div key={rowIdx} className="cc-table-row">
+                    <div key={rowIdx} className="xhm-table-row">
                         {columns.map((column, idx) => (
                             <div
-                                className="cc-table-cell"
+                                className="xhm-table-cell"
                                 key={this.renderCellKey(data, column, idx)}
                                 style={Object.assign({}, column.cellStyle, {
                                     width: column.percentWidth ? column.percentWidth + '%' : 'unset'
@@ -192,7 +192,7 @@ class Table extends Component {
                     </div>
                 ))}
               {/*{*/}
-                {/*!dataSource.length && <div className="cc-tabel-empty">*/}
+                {/*!dataSource.length && <div className="xhm-tabel-empty">*/}
                   {/*暂无数据*/}
                 {/*</div>*/}
               {/*}*/}
@@ -214,12 +214,12 @@ class Table extends Component {
         // let { header,  } = this.renderSelection();
 
         return (
-            <div className="cc-table">
-                <div className="cc-table-header-container">
-                    <div className="cc-table-row cc-table-header-row">
+            <div className="xhm-table">
+                <div className="xhm-table-header-container">
+                    <div className="xhm-table-row xhm-table-header-row">
                         {columns.map((column, idx) => (
                             <div
-                                className="cc-table-cell cc-table-header"
+                                className="xhm-table-cell xhm-table-header"
                                 key={this.renderCellKey(null, column, idx)}
                                 style={Object.assign({}, column.cellStyle, {
                                     width: column.percentWidth ? column.percentWidth + '%' : 'unset'

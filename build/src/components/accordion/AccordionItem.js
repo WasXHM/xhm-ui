@@ -17,11 +17,11 @@ function AccordionItem(props) {
     children
   } = props;
   return /*#__PURE__*/_react.default.createElement("div", {
-    className: "cc-accordion-item"
+    className: "xhm-accordion-item"
   }, /*#__PURE__*/_react.default.createElement("div", {
-    className: (0, _classnames.default)('cc-accordion-item-title', ItemTriggerClickHandlerClass)
+    className: (0, _classnames.default)('xhm-accordion-item-title', ItemTriggerClickHandlerClass)
   }, title), /*#__PURE__*/_react.default.createElement("div", {
-    className: "cc-accordion-item-content"
+    className: "xhm-accordion-item-content"
   }, children));
 }
 AccordionItem.propTypes = propTypes;

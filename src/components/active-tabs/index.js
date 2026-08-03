@@ -145,7 +145,7 @@ function ActiveTabs({ children, keepAlive = true, active, onAdd, onClose, onClic
     }, [children]); // eslint-disable-line
 
     return (
-        <div className="cc-active-tabs">
+        <div className="xhm-active-tabs">
             <div className="active-tabs-nav">
                 <div className="wrapper" ref={navWrapperRef}>
                     {Array.isArray(tabs?.show) &&

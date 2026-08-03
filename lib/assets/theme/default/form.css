@@ -1,17 +1,17 @@
-.cc-form-input-wrap,
-.cc-form-textarea-wrap {
+.xhm-form-input-wrap,
+.xhm-form-textarea-wrap {
   font-size: 0;
   display: inline-block;
   padding: 2px 10px;
   border: 1px solid #e2e6e9;
   border-radius: 2px; }
-  .cc-form-input-wrap *,
-  .cc-form-textarea-wrap * {
+  .xhm-form-input-wrap *,
+  .xhm-form-textarea-wrap * {
     font-size: 12px; }
-  .cc-form-input-wrap input,
-  .cc-form-input-wrap textarea,
-  .cc-form-textarea-wrap input,
-  .cc-form-textarea-wrap textarea {
+  .xhm-form-input-wrap input,
+  .xhm-form-input-wrap textarea,
+  .xhm-form-textarea-wrap input,
+  .xhm-form-textarea-wrap textarea {
     -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
     -moz-user-focus: none;
     -webkit-appearance: none;
@@ -22,80 +22,80 @@
     width: 100%;
     padding: 0;
     background-color: unset; }
-  .cc-form-input-wrap textarea,
-  .cc-form-textarea-wrap textarea {
+  .xhm-form-input-wrap textarea,
+  .xhm-form-textarea-wrap textarea {
     height: 100%;
     resize: none;
     flex: 1;
     display: flex; }
-  .cc-form-input-wrap div:-webkit-autofill,
-  .cc-form-input-wrap input:-webkit-autofill,
-  .cc-form-input-wrap textarea:-webkit-autofill,
-  .cc-form-input-wrap select:-webkit-autofill,
-  .cc-form-textarea-wrap div:-webkit-autofill,
-  .cc-form-textarea-wrap input:-webkit-autofill,
-  .cc-form-textarea-wrap textarea:-webkit-autofill,
-  .cc-form-textarea-wrap select:-webkit-autofill {
+  .xhm-form-input-wrap div:-webkit-autofill,
+  .xhm-form-input-wrap input:-webkit-autofill,
+  .xhm-form-input-wrap textarea:-webkit-autofill,
+  .xhm-form-input-wrap select:-webkit-autofill,
+  .xhm-form-textarea-wrap div:-webkit-autofill,
+  .xhm-form-textarea-wrap input:-webkit-autofill,
+  .xhm-form-textarea-wrap textarea:-webkit-autofill,
+  .xhm-form-textarea-wrap select:-webkit-autofill {
     -webkit-box-shadow: 0 0 0px 1000px #daeeea inset;
     -webkit-text-fill-color: #666666 !important;
     outline: none; }
-  .cc-form-input-wrap input,
-  .cc-form-textarea-wrap input {
+  .xhm-form-input-wrap input,
+  .xhm-form-textarea-wrap input {
     line-height: 26px; }
 
-.cc-form-input-wrap.tiny input {
+.xhm-form-input-wrap.tiny input {
   line-height: 16px; }
 
-.cc-form-input-wrap.cc-form-textarea-wrap {
+.xhm-form-input-wrap.xhm-form-textarea-wrap {
   padding: 6px 8px;
   display: flex;
   flex-direction: column;
   min-height: 100px;
   position: relative; }
-  .cc-form-input-wrap.cc-form-textarea-wrap .cc-form-text-count {
+  .xhm-form-input-wrap.xhm-form-textarea-wrap .xhm-form-text-count {
     margin-top: 8px;
     color: #D0D4D7;
     text-align: right; }
 
-.cc-form-input-wrap input::-webkit-input-placeholder {
+.xhm-form-input-wrap input::-webkit-input-placeholder {
   /* WebKit browsers */
   color: #D0D4D7; }
 
-.cc-form-input-wrap input:-moz-placeholder {
+.xhm-form-input-wrap input:-moz-placeholder {
   /* Mozilla Firefox 4 to 18 */
   color: #D0D4D7; }
 
-.cc-form-input-wrap input::-moz-placeholder {
+.xhm-form-input-wrap input::-moz-placeholder {
   /* Mozilla Firefox 19+ */
   color: #D0D4D7; }
 
-.cc-form-input-wrap input:-ms-input-placeholder {
+.xhm-form-input-wrap input:-ms-input-placeholder {
   /* Internet Explorer 10+ */
   color: #D0D4D7; }
 
-.cc-form-textarea-wrap textarea::-webkit-input-placeholder {
+.xhm-form-textarea-wrap textarea::-webkit-input-placeholder {
   /* WebKit browsers */
   color: #D0D4D7; }
 
-.cc-form-textarea-wrap textarea:-moz-placeholder {
+.xhm-form-textarea-wrap textarea:-moz-placeholder {
   /* Mozilla Firefox 4 to 18 */
   color: #D0D4D7; }
 
-.cc-form-textarea-wrap textarea::-moz-placeholder {
+.xhm-form-textarea-wrap textarea::-moz-placeholder {
   /* Mozilla Firefox 19+ */
   color: #D0D4D7; }
 
-.cc-form-textarea-wrap textarea:-ms-input-placeholder {
+.xhm-form-textarea-wrap textarea:-ms-input-placeholder {
   /* Internet Explorer 10+ */
   color: #D0D4D7; }
 
-.cc-form-input-wrap:not(.invalid).focus {
+.xhm-form-input-wrap:not(.invalid).focus {
   border-color: #1790e4; }
 
-.cc-form-input-wrap.invalid {
+.xhm-form-input-wrap.invalid {
   border-color: red;
   position: relative; }
-  .cc-form-input-wrap.invalid .cc-invalid-msg {
+  .xhm-form-input-wrap.invalid .xhm-invalid-msg {
     position: absolute;
     top: 100%;
     left: 0;
@@ -103,23 +103,23 @@
     font-size: 12px;
     transform: scale(0.9); }
 
-.cc-form-input-wrap.disabled input {
+.xhm-form-input-wrap.disabled input {
   background: transparent;
   opacity: 0.5; }
 
-.cc-form-input-wrap.disabled textarea {
+.xhm-form-input-wrap.disabled textarea {
   background: transparent;
   opacity: 0.5; }
 
-.cc-popup-invalid-msg {
+.xhm-popup-invalid-msg {
   color: red;
   font-size: 12px;
   transform: scale(0.9); }
 
-.cc-form-search-input-wrap {
+.xhm-form-search-input-wrap {
   position: relative;
   padding-left: 22px; }
-  .cc-form-search-input-wrap .cuicon-search {
+  .xhm-form-search-input-wrap .cuicon-search {
     position: absolute;
     font-size: 14px;
     line-height: 14px;
@@ -130,15 +130,15 @@
     left: 6px;
     color: #8a949c; }
 
-.cc-radiobox {
+.xhm-radiobox {
   font-size: 0;
   display: inline-block;
   vertical-align: middle;
   padding: 4px 0;
   margin-right: 20px; }
-  .cc-radiobox * {
+  .xhm-radiobox * {
     font-size: 12px; }
-  .cc-radiobox .radio-icon {
+  .xhm-radiobox .radio-icon {
     font-size: 16px;
     border-radius: 60%;
     background: #fff;
@@ -146,7 +146,7 @@
     line-height: 18px;
     display: inline-block;
     vertical-align: middle; }
-  .cc-radiobox .cc-radio-label-content {
+  .xhm-radiobox .xhm-radio-label-content {
     font-size: 12px;
     line-height: 18px;
     display: inline-block;
@@ -155,28 +155,28 @@
     color: #67717a;
     cursor: default; }
 
-.cc-radiobox.selected .radio-icon {
+.xhm-radiobox.selected .radio-icon {
   color: #1790e4; }
 
-.cc-radiobox.disabled .radio-icon {
+.xhm-radiobox.disabled .radio-icon {
   color: #e2e6e9;
   background: #edf0f4; }
 
-.cc-checkbox {
+.xhm-checkbox {
   font-size: 0;
   display: inline-block;
   vertical-align: middle;
   padding: 4px 0;
   margin-right: 20px; }
-  .cc-checkbox * {
+  .xhm-checkbox * {
     font-size: 12px; }
-  .cc-checkbox .check-icon {
+  .xhm-checkbox .check-icon {
     font-size: 16px;
     color: #d0d4d7;
     line-height: 17px;
     display: inline-block;
     vertical-align: middle; }
-  .cc-checkbox .cc-check-label-content {
+  .xhm-checkbox .xhm-check-label-content {
     font-size: 12px;
     line-height: 18px;
     display: inline-block;
@@ -185,26 +185,26 @@
     color: #67717a;
     cursor: default; }
 
-.cc-checkbox.selectedsome .check-icon,
-.cc-checkbox.selected .check-icon {
+.xhm-checkbox.selectedsome .check-icon,
+.xhm-checkbox.selected .check-icon {
   color: #1790e4; }
 
-.cc-checkbox.disabled .check-icon {
+.xhm-checkbox.disabled .check-icon {
   color: #e2e6e9; }
 
-.cc-checkbox.disabled .check-icon.cuicon-selected:before {
+.xhm-checkbox.disabled .check-icon.cuicon-selected:before {
   background: #edf0f4; }
 
-.cc-checkbox.disabled .cc-check-label-content {
+.xhm-checkbox.disabled .xhm-check-label-content {
   opacity: 0.5; }
 
-.cc-form-row {
+.xhm-form-row {
   font-size: 12px;
   position: relative;
   padding-left: 200px;
   min-height: 20px;
   line-height: 20px; }
-  .cc-form-row .cc-form-label {
+  .xhm-form-row .xhm-form-label {
     position: absolute;
     width: 180px;
     text-align: right;
@@ -213,9 +213,9 @@
     line-height: 20px;
     height: 20px;
     margin-top: -10px; }
-  .cc-form-row .cc-form-input-wrap {
+  .xhm-form-row .xhm-form-input-wrap {
     width: 300px; }
-  .cc-form-row .cc-form-label.require::after {
+  .xhm-form-row .xhm-form-label.require::after {
     content: '*';
     position: absolute;
     display: inline-block;
@@ -223,5 +223,5 @@
     text-align: center;
     color: red; }
 
-.cc-form-row:not(:last-child) {
+.xhm-form-row:not(:last-child) {
   margin-bottom: 20px; }

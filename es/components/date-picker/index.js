@@ -165,7 +165,7 @@ class DatePicker extends Component {
   render() {
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        "cc-date-picker": true,
+        "xhm-date-picker": true,
         "disabled": this.props.disabled
       }),
       style: this.state.style
@@ -177,10 +177,10 @@ class DatePicker extends Component {
         calendarVisible: !!visible
       })
     }, /*#__PURE__*/React.createElement("div", {
-      className: 'cc-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid') + (this.state.focus || this.state.calendarVisible ? ' focus' : '')
+      className: 'xhm-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid') + (this.state.focus || this.state.calendarVisible ? ' focus' : '')
     }, /*#__PURE__*/React.createElement("input", {
       type: "text",
-      className: "cc-date-picker-input",
+      className: "xhm-date-picker-input",
       placeholder: this.state.placeholder,
       value: this.state.value || '',
       onChange: this.valueChange,
@@ -192,9 +192,9 @@ class DatePicker extends Component {
     }, /*#__PURE__*/React.createElement("div", null, this.state.value)), /*#__PURE__*/React.createElement("span", {
       className: "iconfont cuicon-calendar date-icon"
     }), this.props.require && this.state.valueEmpty && /*#__PURE__*/React.createElement("div", {
-      className: "cc-invalid-msg"
+      className: "xhm-invalid-msg"
     }, "Should Not Be Empty !!")), /*#__PURE__*/React.createElement("div", {
-      className: 'cc-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
+      className: 'xhm-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
     }, /*#__PURE__*/React.createElement(Calendar, {
       value: this.state.value,
       onChange: this.selectDate,

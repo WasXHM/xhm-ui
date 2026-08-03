@@ -81,7 +81,7 @@ class Checkbox extends _react.Component {
     disabled && (iconClass = iconClass + ' disabled');
     return /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        'cc-checkbox': true,
+        'xhm-checkbox': true,
         selected: selected,
         disabled: disabled
       }),
@@ -89,7 +89,7 @@ class Checkbox extends _react.Component {
     }, /*#__PURE__*/_react.default.createElement("span", {
       className: 'iconfont check-icon ' + iconClass
     }), /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-check-label-content"
+      className: "xhm-check-label-content"
     }, this.props.children));
   }
 }
@@ -162,7 +162,7 @@ class CheckboxGroup_DT extends _react.Component {
   }
   render() {
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-checkbox-group"
+      className: "xhm-checkbox-group"
     }, this.optionStatusList.map((option, idx) => {
       let LabelCp = option.LabelCp,
         WrapperCp = option.WrapperCp;

@@ -31,10 +31,10 @@ export default function TransferBox(props) {
     return managerOptionDataList(options);
   }, [options]);
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-transfer-box",
+    className: "xhm-transfer-box",
     style: props.style
   }, /*#__PURE__*/React.createElement("div", {
-    className: "cc-transfer-left"
+    className: "xhm-transfer-left"
   }, props.searchAble !== false && /*#__PURE__*/React.createElement("div", {
     style: {
       margin: "8px"
@@ -47,7 +47,7 @@ export default function TransferBox(props) {
     onChange: setKeyword,
     placeholder: "\u641C\u7D22"
   })), /*#__PURE__*/React.createElement("div", {
-    className: "cc-transfer-options-container"
+    className: "xhm-transfer-options-container"
   }, managedOptions.map(opt => /*#__PURE__*/React.createElement(Fragment, {
     key: opt.id
   }, /*#__PURE__*/React.createElement("div", {
@@ -66,16 +66,16 @@ export default function TransferBox(props) {
   })), /*#__PURE__*/React.createElement(Tooltip, {
     mode: "auto"
   }, opt.name))))), /*#__PURE__*/React.createElement("div", {
-    className: "cc-transfer-split"
+    className: "xhm-transfer-split"
   }), /*#__PURE__*/React.createElement("div", {
-    className: "cc-transfer-right"
+    className: "xhm-transfer-right"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       margin: "8px",
       color: "#919da3"
     }
   }, "\u5DF2\u9009\u5185\u5BB9"), /*#__PURE__*/React.createElement("div", {
-    className: "cc-transfer-options-container"
+    className: "xhm-transfer-options-container"
   }, managedOptions.map(opt => /*#__PURE__*/React.createElement(Fragment, {
     key: opt.id
   }, /*#__PURE__*/React.createElement("div", {

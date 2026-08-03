@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 
-import CCUI, { Nav, DropDown } from 'xhm-ui';
+import { Nav } from 'xhm-ui';
 
 import NavService from './../../models/navService';
 

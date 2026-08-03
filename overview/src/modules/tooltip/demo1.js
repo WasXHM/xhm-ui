@@ -1,24 +1,14 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React from 'react';
 
 import { Tooltip } from 'xhm-ui';
 
-export default class Lzf extends Component {
-    constructor(props) {
-        super(props);
-
-        this.state = {};
-    }
-
-    render() {
-        return (
-            <div style={{ padding: '10px' }}>
-                <span>这是缩略文本...</span>
-                <Tooltip overlayClassName="overlay-tooltip" overlayStyle={{ color: 'red' }}>
-                    <div style={{ whiteSpace: 'nowrap' }}>这是完整文本这是完整文本这是完整文本</div>
-                </Tooltip>
-            </div>
-        );
-    }
+export default function TooltipBasicDemo() {
+    return (
+        <div style={{ padding: '10px' }}>
+            <span className="span-btn">悬浮查看说明</span>
+            <Tooltip overlayStyle={{ maxWidth: '320px' }}>
+                <div>这是一段不会改变原有 DOM 层级的提示内容。</div>
+            </Tooltip>
+        </div>
+    );
 }

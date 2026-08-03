@@ -126,7 +126,7 @@ class RangeCalendar extends Calendar {
   generateDayPiece(date) {
     return /*#__PURE__*/React.createElement("span", {
       key: date,
-      className: 'cc-calendar-date-day-piece' + (this.checkDateIsSelected(date) ? ' selected' : '') + (IsToday(date) ? ' is-today' : '') + (NotCurrentMonth(date, this.state.viewDate) ? ' not-current' : ' current') + (this.checkDateRangeCovered(date) ? ' covered' : '') + (this.checkDateRangeHoverCovered(date) ? ' hover-covered' : '') + (date === this.state.selectedStartDate ? ' start' : '') + (date === this.state.selectedEndDate ? ' end' : '') + (date === this.state.hoverSelectedStartDate ? ' hover-start' : '') + (date === this.state.hoverSelectedEndDate ? ' hover-end' : ''),
+      className: 'xhm-calendar-date-day-piece' + (this.checkDateIsSelected(date) ? ' selected' : '') + (IsToday(date) ? ' is-today' : '') + (NotCurrentMonth(date, this.state.viewDate) ? ' not-current' : ' current') + (this.checkDateRangeCovered(date) ? ' covered' : '') + (this.checkDateRangeHoverCovered(date) ? ' hover-covered' : '') + (date === this.state.selectedStartDate ? ' start' : '') + (date === this.state.selectedEndDate ? ' end' : '') + (date === this.state.hoverSelectedStartDate ? ' hover-start' : '') + (date === this.state.hoverSelectedEndDate ? ' hover-end' : ''),
       onClick: () => this.selectDate(date),
       onMouseEnter: () => this.hoverEndDate(date),
       onMouseLeave: () => this.leaveHoverEndDate(date)
@@ -135,7 +135,7 @@ class RangeCalendar extends Calendar {
     }, /*#__PURE__*/React.createElement("span", {
       className: "date-number"
     }, moment(date).format('DD'))), /*#__PURE__*/React.createElement("span", {
-      className: "cc-calendar-date-day-piece-rect"
+      className: "xhm-calendar-date-day-piece-rect"
     }));
   }
   triggerOnChange() {

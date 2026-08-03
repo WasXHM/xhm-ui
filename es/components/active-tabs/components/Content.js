@@ -16,7 +16,7 @@ const Content = _ref => {
   } = _ref;
   return /*#__PURE__*/React.createElement("div", {
     className: classes({
-      'cc-active-tabs-content': true,
+      'xhm-active-tabs-content': true,
       className
     })
   }, children);

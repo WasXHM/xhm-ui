@@ -160,7 +160,7 @@ class Pagination extends Component {
         let pagesArrNum = this.refreshPages();
 
         return (
-            <div className="cc-pagination">
+            <div className="xhm-pagination">
                 <div className="total-current">
                     {/*共{this.props.total || '0'}条记录，当前为{*/}
                      {/*this.props.total ? (this.state.pageIndex - 1) * this.state.pageSize + 1 : 0*/}

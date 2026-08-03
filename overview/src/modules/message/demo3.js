@@ -1,37 +1,27 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React, { useState } from 'react';
 
 import { Button, Message } from 'xhm-ui';
 
-export default class Lzf extends Component {
-    constructor(props) {
-        super(props);
+export default function MessageTypesDemo() {
+    const [successOpen, setSuccessOpen] = useState(false);
+    const [warnOpen, setWarnOpen] = useState(false);
+    const [errorOpen, setErrorOpen] = useState(false);
 
-        this.state = {
-            toggleSuccess: false,
-            toggleWarn: false,
-            toggleError: false
-        };
-    }
+    return (
+        <div style={{ padding: '10px' }}>
+            <Button onClick={() => setSuccessOpen(true)}>成功</Button>
+            <Button onClick={() => setWarnOpen(true)}>警告</Button>
+            <Button onClick={() => setErrorOpen(true)}>错误</Button>
 
-    render() {
-        return (
-            <div style={{ padding: '10px' }}>
-                <Button onClick={() => this.setState({ toggleSuccess: true })}>SUCCESS</Button>
-                <Button onClick={() => this.setState({ toggleWarn: true })}>WARN</Button>
-                <Button onClick={() => this.setState({ toggleError: true })}>ERROR</Button>
-
-                <Message toggle={this.state.toggleSuccess} displayTime={10000} type="success" onClosed={() => this.setState({ toggleSuccess: false })}>
-                    <div style={{ height: "300px" }}>SUCCESS...</div>
-                </Message>
-                <Message toggle={this.state.toggleWarn} displayTime={10000} type="warn" onClosed={() => this.setState({ toggleWarn: false })}>
-                    <div>WARN...</div>
-                </Message>
-                <Message toggle={this.state.toggleError} displayTime={10000} type="error" onClosed={() => this.setState({ toggleError: false })}>
-                    <div>ERROR...</div>
-                </Message>
-            </div>
-        );
-    }
+            <Message toggle={successOpen} type="success" onClosed={() => setSuccessOpen(false)}>
+                保存成功
+            </Message>
+            <Message toggle={warnOpen} type="warn" onClosed={() => setWarnOpen(false)}>
+                请检查输入
+            </Message>
+            <Message toggle={errorOpen} type="error" onClosed={() => setErrorOpen(false)}>
+                保存失败
+            </Message>
+        </div>
+    );
 }

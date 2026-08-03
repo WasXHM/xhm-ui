@@ -2,78 +2,119 @@ import React, { Component } from 'react';
 
 import PropsTable from './PropsTable';
 import SampleBox from './SampleBox';
-import { TranslateWrapper as Tw } from 'xhm-ui';
+import { componentCatalog, getCategory } from '../data/componentCatalog';
 
-// const PropsInfoList = [
-//     {
-//         propsName: 'toggle',
-//         desc: '下拉开关',
-//         instancetType: 'Boolean',
-//         codeExamples: `默认: false`
-//     },
-//     {
-//         propsName: 'toggleMode',
-//         desc: `下拉展开模式，'show'-“显隐” / 'if'-“创建销毁”`,
-//         instancetType: 'String',
-//         codeExamples: `默认: 'show'`
-//     },
-//     {
-//         propsName: 'outsideClick',
-//         desc: '下拉框外点击事件, 只有该下拉框组件在打开的时候， 该事件才会激活',
-//         instancetType: 'Function',
-//         codeExamples: `function () { this.setState({ toggle: false }); }`
-//     },
-//     {
-//         propsName: 'style',
-//         desc: 'Style',
-//         instancetType: 'Object',
-//         codeExamples: `针对DropDown组件最外层DOM的InlineStyle定制`
-//     }
-// ]
+const normalizePath = pathname => {
+    const basePath = '/xhm-ui-overview';
+    if (!pathname) {
+        return '';
+    }
+
+    return pathname.indexOf(basePath) === 0 ? pathname.slice(basePath.length) || '/' : pathname;
+};
 
 export default class DemoPage extends Component {
-  constructor(props) {
-    super(props);
+    constructor(props) {
+        super(props);
 
-    this.PropsInfoList = [];
+        this.PropsInfoList = [];
+        this.DemoTitle = '';
+        this.SampleList = [];
+    }
 
-    this.DemoTitle = '';
+    renderPageComments() {
+        return null;
+    }
 
-    this.SampleList = [];
-  }
+    renderSamples(sampleList) {
+        return (sampleList || this.SampleList || []).map((sample, index) => (
+            <SampleBox key={sample.key || sample.title || index} {...sample} />
+        ));
+    }
 
-  renderPageComments() {
-    return <div>COMMENTS</div>;
-  }
+    getComponentMeta() {
+        if (this.ComponentMeta) {
+            return this.ComponentMeta;
+        }
 
-  renderSamples(sampleList) {
-    return (sampleList || this.SampleList).map((sample, idx) => <SampleBox key={idx} {...sample}></SampleBox>);
-  }
+        const routePath = normalizePath(
+            this.props.location && this.props.location.pathname
+                ? this.props.location.pathname
+                : typeof window !== 'undefined'
+                    ? window.location.pathname
+                    : ''
+        );
+        const routeMeta = componentCatalog.find(component => component.path === routePath);
+        if (routeMeta) {
+            return routeMeta;
+        }
 
-  render() {
-    return (
-      <div className="page">
-        <div className="page-title"> <Tw>{this.DemoTitle}</Tw> </div>
+        const title = String(this.DemoTitle || '').toLowerCase();
+        return componentCatalog
+            .slice()
+            .sort((left, right) => right.name.length - left.name.length)
+            .find(component => title.indexOf(component.name.toLowerCase()) === 0);
+    }
 
-        <div className="page-description">
-          <div className="page-content-title"><Tw>概述</Tw></div>
-          <div className="page-content-body">
-            <div className="content-pg">{this.renderPageComments()}</div>
-          </div>
+    render() {
+        const meta = this.getComponentMeta();
+        const category = meta && getCategory(meta.categoryId);
+        const title = meta ? `${meta.name} ${meta.title}` : this.DemoTitle;
+        const samples = this.SampleList || [];
+        const propsList = this.PropsInfoList || [];
 
-          <div className="page-content-title"><Tw>示例</Tw></div>
-          <div className="page-content-body">
-            <div className="content-pg">{this.renderSamples()}</div>
-          </div>
+        return (
+            <article className="page docs-component-page">
+                <header className="docs-component-header">
+                    <h1 className="page-title">{title}</h1>
+                    {meta && <p className="docs-page-lead">{meta.summary}</p>}
+                    {meta && (
+                        <div className="docs-page-meta" aria-label="组件信息">
+                            {category && <span>{category.title}</span>}
+                            <span>{meta.source}</span>
+                            {meta.exports.map(exportName => (
+                                <span className="docs-export-token" key={exportName}>{exportName}</span>
+                            ))}
+                        </div>
+                    )}
+                    <nav className="docs-anchor-nav" aria-label="页内导航">
+                        <a href="#overview">概述</a>
+                        <a href="#examples">功能 Demo</a>
+                        <a href="#api">Options / API</a>
+                    </nav>
+                </header>
 
-          <div className="page-content-title"><Tw>属性Api描述</Tw></div>
-          <div className="page-content-body">
-            <div className="props-desc-table">
-              <PropsTable data={this.PropsInfoList} />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+                <div className="page-description">
+                    <section id="overview" className="docs-content-section">
+                        <h2 className="page-content-title">概述</h2>
+                        <div className="page-content-body">
+                            <div className="content-pg">
+                                {this.renderPageComments() || (meta && meta.summary) || '暂无补充说明。'}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="examples" className="docs-content-section">
+                        <h2 className="page-content-title">功能 Demo</h2>
+                        <div className="page-content-body">
+                            {samples.length ? (
+                                <div className="content-pg">{this.renderSamples(samples)}</div>
+                            ) : (
+                                <div className="docs-empty-panel">当前组件暂无可运行示例。</div>
+                            )}
+                        </div>
+                    </section>
+
+                    <section id="api" className="docs-content-section">
+                        <h2 className="page-content-title">Options / API</h2>
+                        <div className="page-content-body">
+                            <div className="props-desc-table">
+                                <PropsTable data={propsList} />
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </article>
+        );
+    }
 }

@@ -1,17 +1,17 @@
-.cc-accordion {
-    .cc-accordion-item-wrap {
+.xhm-accordion {
+    .xhm-accordion-item-wrap {
         padding-bottom: 20px;
-        .cc-accordion-item-content {
+        .xhm-accordion-item-content {
             display: none;
         }
     }
-    .cc-accordion-item-wrap.active {
-        .cc-accordion-item-content {
+    .xhm-accordion-item-wrap.active {
+        .xhm-accordion-item-content {
             display: block;
         }
     }
 
-    .cc-accordion-item-title {
+    .xhm-accordion-item-title {
         background: #f7f9fa;
         border-radius: 2px;
         line-height: 22px;
@@ -19,7 +19,7 @@
         color: #67717a;
         font-weight: 500;
     }
-    .cc-accordion-item-content {
+    .xhm-accordion-item-content {
         padding: 0 10px;
     }
 }

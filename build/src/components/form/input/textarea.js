@@ -11,8 +11,8 @@ function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; 
 class Textarea extends _index.default {
   classesMap() {
     let classNameMap = {
-      'cc-form-input-wrap': true,
-      'cc-form-textarea-wrap': true,
+      'xhm-form-input-wrap': true,
+      'xhm-form-textarea-wrap': true,
       invalid: this.state.invalid,
       focus: this.state.focus
     };
@@ -23,7 +23,7 @@ class Textarea extends _index.default {
     if (this.props.maxLength > 0) {
       let currentNum = this.state.value ? this.state.value.length : 0;
       return /*#__PURE__*/_react.default.createElement("span", {
-        className: "cc-form-text-count"
+        className: "xhm-form-text-count"
       }, currentNum, "/", this.props.maxLength);
     }
     return null;

@@ -80,7 +80,7 @@ class Drawer extends Component {
         return (
             <div
                 id={this.drawerModalContainerId}
-                className="cc-drawer"
+                className="xhm-drawer"
                 style={{ display: this.state.toggle ? 'block' : 'none' }}
             >
                 <div

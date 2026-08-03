@@ -1,20 +1,20 @@
-import React, { Component, useState } from 'react';
+import React, { useState } from 'react';
 
 import { DropDown } from 'xhm-ui';
 
 import XHMImg from './xhm.img';
 
-export default function (props) {
-    let [visible, setVisible] = useState(false);
+export default function DropDownControlledDemo() {
+    const [visible, setVisible] = useState(false);
 
     return (
         <div style={{ position: 'relative' }}>
-            <span>{visible ? 'SHOW' : 'HIDE'}</span>
+            <span>当前状态：{visible ? '已展开' : '已收起'}</span>
 
             <br />
 
-            <DropDown open={visible} onOpenChange={setVisible} trigger={['click']}>
-                <span className="span-btn">HoverOpen</span>
+            <DropDown visible={visible} onVisibleChange={setVisible} trigger={['click']}>
+                <span className="span-btn">点击打开</span>
                 <div
                     style={{
                         width: '400px',

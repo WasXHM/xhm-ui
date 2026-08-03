@@ -113,7 +113,7 @@ class ColumnSort extends Component {
   render() {
     return /*#__PURE__*/React.createElement("span", {
       className: classes({
-        'cc-column-sort-container': true,
+        'xhm-column-sort-container': true,
         asc: this.state.direction === 'asc',
         desc: this.state.direction === 'desc'
       }),

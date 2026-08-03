@@ -1,4 +1,4 @@
-import React, { Component, useState } from 'react';
+import React, { useState } from 'react';
 
 import { SuperSelect as Select } from 'xhm-ui';
 
@@ -28,20 +28,19 @@ const MakeSegmentGroupList = function () {
 };
 
 export default function (props) {
-    let [segmentGroupId, setSegmentGroupId] = useState();
+    const [segmentGroupIds, setSegmentGroupIds] = useState(['boboChicken', 'rice']);
 
     return (
         <div>
             <Select
-                value={segmentGroupId}
+                value={segmentGroupIds}
                 options={MakeSegmentGroupList()}
-                onChange={setSegmentGroupId}
-                style={{ width: '220px' }}
+                onChange={setSegmentGroupIds}
                 multi
                 mode="tag"
-                style={{width: '300px'}}
+                style={{ width: '300px' }}
             ></Select>
-            <span>选中人群分组ID: {segmentGroupId}</span>
+            <div style={{ marginTop: '8px' }}>当前值：{segmentGroupIds.join(', ') || '暂无'}</div>
         </div>
     );
 }

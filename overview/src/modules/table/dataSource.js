@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 
-import { Table,Button } from 'xhm-ui';
+import { Button, Table } from 'xhm-ui';
 
 const dataList = [
     {
@@ -63,13 +63,15 @@ export default class TableDemo extends Component {
             {
                 title: 'ID',
                 dataIndex: 'key',
-                key: 'key'
+                key: 'key',
+                data: data => data.key
                 // percentWidth: '10'
             },
             {
                 title: '姓名',
                 dataIndex: 'name',
-                key: 'name'
+                key: 'name',
+                data: data => data.name
                 // percentWidth: '20'
             },
             {
@@ -84,13 +86,15 @@ export default class TableDemo extends Component {
             {
                 title: '年龄',
                 dataIndex: 'age',
-                key: 'age'
+                key: 'age',
+                data: data => data.age
                 // percentWidth: '10'
             },
             {
                 title: '体重',
                 dataIndex: 'weight',
-                key: 'weight'
+                key: 'weight',
+                data: data => data.weight
             },
             {
                 title: '爱吃',
@@ -154,8 +158,9 @@ export default class TableDemo extends Component {
                 loading: this.state.loading,
                 dataSource: this.state.dataSource,
                 pagination: {
-                    total: 14, // dataSource.total,
+                    total: dataSource.total,
                     pageIndex: dataSource.pageIndex,
+                    pageSize: dataSource.pageSize,
                     onChange: this.fetchDataList.bind(this)
                 },
                 rowSelection: {
@@ -166,28 +171,21 @@ export default class TableDemo extends Component {
         });
     }
 
-    handle () {
-       const info = {
-         total:50,
-         pageIndex:1,
-         pageSize:30
-
-       }
-       this.setState({pagination:info});
-    }
-
     handleSelection () {
+        const thirdRow = this.state.dataSource && this.state.dataSource[2];
         this.setState({rowSelection: {
             ...this.state.rowSelection,
-            value: ['3']
+            value: thirdRow ? [thirdRow.key] : []
         } })
     }
 
     render() {
         return (
             <div>
-                <Button  type="primary" onClick={()=>{ this.handle()}}>点击搜索更改pagination</Button>
-                <Button  type="primary" onClick={()=>{ this.handleSelection()}}>点击搜索更改selection</Button>
+                <div style={{ marginBottom: '10px' }}>
+                    <Button size="tiny" onClick={() => this.fetchDataList({ pageIndex: 1, pageSize: 10 })}>刷新第一页</Button>
+                    <Button size="tiny" onClick={() => this.handleSelection()}>预选第 3 行</Button>
+                </div>
                 <Table
                     loading={this.state.loading}
                     dataSource={this.state.dataSource}
@@ -195,6 +193,9 @@ export default class TableDemo extends Component {
                     rowSelection={this.state.rowSelection}
                     pagination={this.state.pagination}
                 ></Table>
+                <p style={{ marginTop: '10px', color: '#5f6b73' }}>
+                    当前已选：{(this.state.rowSelection.value || []).join(', ') || '暂无'}
+                </p>
             </div>
         );
     }

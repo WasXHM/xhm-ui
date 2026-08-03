@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 
 import DemoPage from './../../components/DemoPage';
 
@@ -8,144 +8,143 @@ import Demo3 from './demo3';
 import Demo4 from './demo4';
 import Demo5 from './demo5';
 import Demo6 from './demo6';
-
 import codePieces from './codePieces';
 
 const PropsInfoList = [
     {
-        propsName: 'title',
-        desc: '标题',
-        instancetType: 'string',
-        codeExamples: ''
+        propsName: 'toggle',
+        desc: '抽屉显示状态；内部关闭后请在 onClosed 中同步外部状态。',
+        instancetType: 'Boolean',
+        codeExamples: '默认: false'
     },
     {
-        propsName: 'toggle',
-        desc: '开关',
-        instancetType: 'Boolean',
-        codeExamples: `默认: false`
+        propsName: 'title',
+        desc: '抽屉标题。buttonPosition 为 top 时即使没有标题也会渲染顶部操作区。',
+        instancetType: 'String',
+        codeExamples: '—'
+    },
+    {
+        propsName: 'children',
+        desc: '抽屉主体内容。',
+        instancetType: 'ReactNode',
+        codeExamples: '—'
     },
     {
         propsName: 'buttonPosition',
-        desc: '定制 Confirm Button 和 Cancel Button 的位置， 可选 "top"/"bottom"; 默认 "bottom"',
-        instancetType: 'String',
-        codeExamples: ``
+        desc: '确认与取消按钮位于标题栏或底部操作区。',
+        instancetType: "'top' | 'bottom'",
+        codeExamples: "默认: 'bottom'"
     },
     {
         propsName: 'confirmEnable',
-        desc: '确认按钮是否可用',
-        instancetType: 'boolean',
-        codeExamples: `true:可点击 false:不可点击`
+        desc: '明确传入 false 时禁用确认按钮。',
+        instancetType: 'Boolean',
+        codeExamples: '默认: true'
     },
     {
         propsName: 'onCancel',
-        desc: '点击取消按钮或右上角关闭按钮后触发的回调， 回调函数返回false将阻止默认后续oncClosed调用',
-        instancetType: 'function()',
-        codeExamples: ``
+        desc: '点击取消按钮时调用。返回 false 或 Promise.resolve(false) 可阻止关闭。',
+        instancetType: 'Function() => Boolean | Promise',
+        codeExamples: '默认返回: true'
     },
     {
         propsName: 'onConfirm',
-        desc: '点击确认按钮后的回调，回调函数返回false将阻止默认后续oncClosed调用',
-        instancetType: 'function()',
-        codeExamples: ``
+        desc: '点击确认按钮时调用。Promise 处理期间按钮进入 loading；返回或 resolve(false) 可阻止关闭。',
+        instancetType: 'Function() => Boolean | Promise',
+        codeExamples: '默认返回: true'
     },
     {
         propsName: 'onClosed',
-        desc: 'onCancel、onConfirm触发且成功抽屉成功关闭的情况下触发onClosed',
-        instancetType: 'function()',
-        codeExamples: ``
+        desc: '确认或取消流程允许关闭后调用，用于把外部 toggle 同步为 false。',
+        instancetType: 'Function',
+        codeExamples: '() => setOpen(false)'
     },
     {
-        propsName: 'confirmText',
-        desc: '确认按钮文案',
-        instancetType: 'string',
-        codeExamples: `'确认'`
+        propsName: 'confirmText / cancelText',
+        desc: '确认与取消按钮文案。',
+        instancetType: 'String',
+        codeExamples: "默认: 'CONFIRM' / 'CANCEL'（经过 TranslateWrapper）"
     },
     {
-        propsName: 'cancelText',
-        desc: '取消按钮文案',
-        instancetType: 'string',
-        codeExamples: `‘取消’`
+        propsName: 'style',
+        desc: '抽屉主体的行内样式，通常用于设置宽度。',
+        instancetType: 'Object',
+        codeExamples: "{ width: 'min(520px, 92vw)' }"
     },
     {
         propsName: 'className',
-        desc: '抽屉外层容器的类名',
-        instancetType: 'string',
-        codeExamples: ``
+        desc: '追加到抽屉主体的类名。',
+        instancetType: 'String',
+        codeExamples: '—'
     },
+    {
+        propsName: 'align',
+        desc: '当前默认样式只完整实现右侧抽屉；非 right 值不会获得右侧定位规则。',
+        instancetType: "'right'",
+        codeExamples: "默认: 'right'"
+    },
+    {
+        propsName: 'withDimmer',
+        desc: '源码会在 false 时添加 dimmer-hide 类，但当前默认样式未定义该类，不能据此关闭遮罩。',
+        instancetType: 'Boolean',
+        codeExamples: '当前版本不建议依赖'
+    }
 ];
 
 const SampleList = [
     {
-        title: '默认',
+        title: '基础抽屉',
         component: <Demo1 />,
-        info: '常规使用方式',
+        info: '默认从右侧展示，操作按钮位于底部。',
         codeTxt: codePieces.demo1
     },
     {
-        title: 'Button 位置',
+        title: '顶部操作区',
         component: <Demo2 />,
-        info: '可定制 Confirm Button 和 Cancel Button 的位置',
+        info: 'buttonPosition="top" 把取消与确认按钮放到标题栏右侧。',
         codeTxt: codePieces.demo2
     },
     {
-        title: 'Confirm 按钮 状态设置',
+        title: '确认按钮状态',
         component: <Demo3 />,
-        info: '传入明确布尔值， 用以控制 Confirm 按钮是否可点击',
+        info: '通过 confirmEnable 明确控制确认按钮是否可用。',
         codeTxt: codePieces.demo3
     },
     {
-        title: '提交事件',
+        title: '提交表单数据',
         component: <Demo4 />,
-        info: '确认按钮点击事件',
+        info: 'onConfirm 返回非 false 值后关闭，onClosed 再同步外部开关。',
         codeTxt: codePieces.demo4
     },
     {
-        title: '阻止关闭行为',
+        title: '校验失败时保持打开',
         component: <Demo5 />,
-        info: '通过回调返回值，可以阻止抽屉关闭',
+        info: '同步返回 false 可以阻止关闭，并在当前抽屉中继续修改。',
         codeTxt: codePieces.demo5
     },
     {
-        title: '提交行为异步约定',
+        title: '异步校验',
         component: <Demo6 />,
-        info: '提交事件返回值为 Promise 类型时， 约定提交按钮为 Loading 状态， Promise Resolve 值为 false 可阻止抽屉关闭',
+        info: '返回 Promise 时确认按钮进入 loading；resolve(false) 后恢复并保持打开。',
         codeTxt: codePieces.demo6
     }
 ];
 
-export default class DropDownDemoPage extends DemoPage {
+export default class DrawerDemoPage extends DemoPage {
     constructor(props) {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Drawer -- CCUI 抽屉 组件';
-
+        this.DemoTitle = 'Drawer 抽屉';
         this.SampleList = SampleList;
     }
-    //
-    // render() {
-    //     return <Demo1 />;
-    // }
 
     renderPageComments() {
         return (
             <div>
-                <div>
-                    DropDown 组件 提供类似AntDesign Dropdown 的Api 设置方式， 作为容器类型组件使用{' '}
-                </div>
-                <div>
-                    DropDown 容器内第一个子元素将作为行为触发元素，
-                    第二个元素将作为下拉框内的内容元素
-                </div>
+                <p>Drawer 复用 Dialog 的确认、取消和异步提交约定，通过 Portal 在页面右侧展示一个固定高度的任务面板。</p>
+                <p>组件不会因点击遮罩自动关闭，也没有独立的右上角关闭图标；用户通过取消按钮或业务代码完成关闭。</p>
             </div>
         );
-    }
-
-    render () {
-        return (
-            <>
-            { DemoPage.prototype.render.call(this) }
-            </>
-        )
     }
 }

@@ -97,7 +97,7 @@ class TimePicker extends _datePicker.default {
   render() {
     return /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        "cc-date-picker cc-time-picker": true,
+        "xhm-date-picker xhm-time-picker": true,
         "disabled": this.props.disabled
       }),
       onClick: this.inputClick,
@@ -107,7 +107,7 @@ class TimePicker extends _datePicker.default {
       disabled: this.props.disabled,
       trigger: []
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: 'cc-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')
+      className: 'xhm-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')
     }, /*#__PURE__*/_react.default.createElement("input", {
       type: "text",
       value: this.state.value,
@@ -118,9 +118,9 @@ class TimePicker extends _datePicker.default {
     }), /*#__PURE__*/_react.default.createElement("span", {
       className: "iconfont cuicon-clock-line time-icon"
     })), /*#__PURE__*/_react.default.createElement("div", {
-      className: 'cc-time-picker cc-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
+      className: 'xhm-time-picker xhm-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-timer-wrap"
+      className: "xhm-timer-wrap"
     }, /*#__PURE__*/_react.default.createElement(_timer.default, {
       value: this.state.value,
       onChange: this.setTempValue,
@@ -128,13 +128,13 @@ class TimePicker extends _datePicker.default {
       max: this.state.max,
       min: this.state.min
     }), /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-time-picker-footer"
+      className: "xhm-time-picker-footer"
     }, /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-time-now-btn",
+      className: "xhm-time-now-btn",
       onClick: e => this.setCurrentTime(e)
     }, /*#__PURE__*/_react.default.createElement(_translate.default, null, "NOW")), /*#__PURE__*/_react.default.createElement("span", {
       className: (0, _utils.classes)({
-        'cc-time-submit-btn': true,
+        'xhm-time-submit-btn': true,
         disabled: !this.state.tempValue
       }),
       onClick: e => this.selectTime(e)

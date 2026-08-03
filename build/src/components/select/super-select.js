@@ -27,7 +27,7 @@ class Option extends _react.Component {
 
     return {
       [props.className]: !!props.className,
-      "cc-select-option-wrapper": true,
+      "xhm-select-option-wrapper": true,
       "multi-mode": props.multi,
       selected: props.selected,
       checked: props.checked,
@@ -46,7 +46,7 @@ class Option extends _react.Component {
         className: wrapperClasses,
         onClick: props.onClick
       }), /*#__PURE__*/_react.default.createElement("span", {
-        className: "cc-select-option"
+        className: "xhm-select-option"
       }, /*#__PURE__*/_react.default.createElement(_checkbox.default, {
         selected: props.checked,
         disabled: props.disabled,
@@ -59,7 +59,7 @@ class Option extends _react.Component {
       className: wrapperClasses,
       onClick: props.onClick
     }), /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-select-option"
+      className: "xhm-select-option"
     }, /*#__PURE__*/_react.default.createElement(_hilightTextWrapper.default, {
       keyword: props.searchKeyword
     }, props.children)));
@@ -72,7 +72,7 @@ class OptGroup extends _react.Component {
   render() {
     let props = this.props;
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-select-option-group"
+      className: "xhm-select-option-group"
     }, /*#__PURE__*/_react.default.createElement("div", {
       className: "group-option-label"
     }, props.label || props.name), /*#__PURE__*/_react.default.createElement("div", {
@@ -249,7 +249,7 @@ class SelectCore extends _react.Component {
     let values = Array.isArray(this.state.value) ? this.state.value : this.state.value ? [this.state.value] : [];
     let checkedDataItems = dataSourceList.filter(data => values && values.indexOf(data.value) > -1);
     return checkedDataItems.map(data => /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-selected-value-tag",
+      className: "xhm-selected-value-tag",
       key: data.value
     }, /*#__PURE__*/_react.default.createElement("span", null, data.label), /*#__PURE__*/_react.default.createElement("span", {
       className: "remove-icon iconfont cuicon-cancel",
@@ -313,8 +313,8 @@ class SelectCore extends _react.Component {
   }
   classesMap() {
     let classNameMap = {
-      'cc-form-input-wrap': true,
-      'cc-select-wrapper': true,
+      'xhm-form-input-wrap': true,
+      'xhm-select-wrapper': true,
       'actived': this.state.dropToggle,
       'tag-mode': this.props.mode === 'tag',
       'disabled': this.props.disabled,
@@ -349,19 +349,19 @@ class SelectCore extends _react.Component {
       className: (0, _utils.classes)(this.classesMap()),
       style: this.props.style
     }, this.props.loading && /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-select-value cc-select-value-empty"
+      className: "xhm-select-value xhm-select-value-empty"
     }, (0, _utils.translate)('LOADING'), "...", this.renderLoading()), !this.props.loading && /*#__PURE__*/_react.default.createElement("span", {
       className: (0, _utils.classes)({
-        'cc-select-value': true,
-        'cc-select-value-empty': !selectedValueLabel,
+        'xhm-select-value': true,
+        'xhm-select-value-empty': !selectedValueLabel,
         'multi-mode': this.props.multi
       })
     }, selectedValueLabel || this.state.placeholder), !this.props.loading && selectedValueLabel && /*#__PURE__*/_react.default.createElement(_tooltip.default, {
       mode: "auto"
     }, selectedValueLabel), this.renderSuffixIcon()), /*#__PURE__*/_react.default.createElement("div", {
-      // className="cc-select-dropdown popup-container"
+      // className="xhm-select-dropdown popup-container"
       className: (0, _utils.classes)({
-        'cc-select-dropdown': true,
+        'xhm-select-dropdown': true,
         'popup-container': true,
         [this.props.popupClassName]: true
       })
@@ -381,7 +381,7 @@ class SelectCore extends _react.Component {
     // let dataMode = this.props.options && this.props.options.length > 0;
     let dataMode = this.props.options !== undefined && this.props.options !== null;
     return /*#__PURE__*/_react.default.createElement(_react.default.Fragment, null, /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-select-options-container"
+      className: "xhm-select-options-container"
     }, dataMode ? this.renderDataListItems(dataSourceList) : this.renderComponentMode()), this.props.loading && this.renderLoading());
   }
   renderDataListItems(dataSourceList) {

@@ -70,7 +70,7 @@ class Drawer extends Component {
   render() {
     return /*#__PURE__*/React.createElement("div", {
       id: this.drawerModalContainerId,
-      className: "cc-drawer",
+      className: "xhm-drawer",
       style: {
         display: this.state.toggle ? 'block' : 'none'
       }

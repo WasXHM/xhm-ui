@@ -14,7 +14,7 @@ export default class Drawer extends Dialog {
   manageModelClasses() {
     let classMap = Dialog.prototype.manageModelClasses.call(this);
     return Object.assign({}, classMap, {
-      'cc-drawer-model': true,
+      'xhm-drawer-model': true,
       'dimmer-hide': this.props.withDimmer === false
     });
   }
@@ -22,13 +22,13 @@ export default class Drawer extends Dialog {
     let buttonPosition = this.props.buttonPosition || 'bottom';
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        'cc-drawer': true,
+        'xhm-drawer': true,
         'align-right': !this.props.align || this.props.align === 'right',
         [this.props.className]: true
       }),
       style: this.props.style
     }, (this.props.title || buttonPosition == 'top') && /*#__PURE__*/React.createElement("div", {
-      className: "cc-drawer-header"
+      className: "xhm-drawer-header"
     }, /*#__PURE__*/React.createElement("span", null, this.props.title), buttonPosition == 'top' && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Button, {
       onClick: this.dialogCancel
     }, /*#__PURE__*/React.createElement(Tw, null, this.props.cancelText || 'CANCEL')), /*#__PURE__*/React.createElement(Button, {
@@ -37,10 +37,10 @@ export default class Drawer extends Dialog {
       loading: this.state.startSubmitting,
       disabled: this.props.confirmEnable === false
     }, /*#__PURE__*/React.createElement(Tw, null, this.props.confirmText || 'CONFIRM')))), /*#__PURE__*/React.createElement("div", {
-      className: "cc-drawer-content"
+      className: "xhm-drawer-content"
     }, this.props.children), buttonPosition == 'bottom' && /*#__PURE__*/React.createElement("div", {
       className: classes({
-        'cc-drawer-footer': true,
+        'xhm-drawer-footer': true,
         'with-header': this.props.title
       })
     }, /*#__PURE__*/React.createElement(Button, {

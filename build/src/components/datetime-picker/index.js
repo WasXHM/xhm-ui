@@ -206,13 +206,13 @@ class DateTimePicker extends _datePicker.default {
     // console.log('max: ', maxTime);
 
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-date-picker cc-datetime-picker",
+      className: "xhm-date-picker xhm-datetime-picker",
       onClick: this.inputClick
     }, /*#__PURE__*/_react.default.createElement(_index_v.default, {
       visible: this.state.calendarVisible,
       trigger: []
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: 'cc-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid') + (this.state.focus || this.state.calendarVisible ? ' focus' : '')
+      className: 'xhm-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid') + (this.state.focus || this.state.calendarVisible ? ' focus' : '')
     }, /*#__PURE__*/_react.default.createElement("input", {
       type: "text",
       placeholder: this.state.placeholder,
@@ -223,11 +223,11 @@ class DateTimePicker extends _datePicker.default {
     }), /*#__PURE__*/_react.default.createElement("span", {
       className: "iconfont cuicon-calendar date-icon"
     }), this.props.require && this.state.valueEmpty && /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-invalid-msg"
+      className: "xhm-invalid-msg"
     }, "Should Not Be Empty !!")), /*#__PURE__*/_react.default.createElement("div", {
-      className: 'cc-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
+      className: 'xhm-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount
+      className: "xhm-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount
     }, /*#__PURE__*/_react.default.createElement(_calendar.default, {
       value: this.state.dateValue,
       onChange: this.selectDate,
@@ -240,13 +240,13 @@ class DateTimePicker extends _datePicker.default {
       max: maxTime,
       min: minTime
     })), /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-datetime-picker-drops-footer"
+      className: "xhm-datetime-picker-drops-footer"
     }, this.props.nowBtn !== false && /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-datetime-now-btn",
+      className: "xhm-datetime-now-btn",
       onClick: e => this.setCurrent(e)
     }, /*#__PURE__*/_react.default.createElement(_translate.default, null, "NOW")), /*#__PURE__*/_react.default.createElement("span", {
       className: (0, _utils.classes)({
-        'cc-datetime-submit-btn': true,
+        'xhm-datetime-submit-btn': true,
         disabled: !(this.state.dateValue && this.state.timeValue) || this.checkDateIsDisabled(this.state.dateValue + ' ' + this.state.timeValue)
       }),
       onClick: e => this.selectDateTime(e)

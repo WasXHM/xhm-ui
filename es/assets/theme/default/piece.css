@@ -1,4 +1,4 @@
-.cc-piece {
+.xhm-piece {
   padding: 2px 12px;
   border-radius: 2px;
   background: rgba(23, 144, 228, 0.06);
@@ -7,7 +7,7 @@
   margin: 1px;
   position: relative;
   color: #67717a; }
-  .cc-piece .cc-piece-delete {
+  .xhm-piece .xhm-piece-delete {
     position: absolute;
     display: inline-block;
     width: 12px;
@@ -15,20 +15,20 @@
     right: 0;
     top: 0;
     background: transparent; }
-    .cc-piece .cc-piece-delete .cuicon-cancel {
+    .xhm-piece .xhm-piece-delete .cuicon-cancel {
       display: none;
       font-size: 12px; }
-  .cc-piece .cc-piece-delete:hover {
+  .xhm-piece .xhm-piece-delete:hover {
     box-shadow: -3px 0px 3px -2px #a2aab0;
     width: 16px;
     background: #f2f9fa;
     display: flex;
     align-items: center;
     justify-content: center; }
-    .cc-piece .cc-piece-delete:hover .cuicon-cancel {
+    .xhm-piece .xhm-piece-delete:hover .cuicon-cancel {
       display: inline-block; }
 
-.cc-piece.with-delete-icon {
+.xhm-piece.with-delete-icon {
   padding-right: 18px; }
 
 .add-piece-icon {

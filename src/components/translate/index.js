@@ -27,7 +27,7 @@ export default class TransWrapper extends Component {
     }
 
     componentWillUnmount () {
-        translate.bindChanged(this.langChangedFunc);
+        translate.unBindChanged(this.langChangedFunc);
     }
 
     translateChildren () {

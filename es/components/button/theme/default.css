@@ -1,4 +1,4 @@
-.cc-btn {
+.xhm-btn {
   display: inline-block;
   min-width: 64px;
   padding: 0 8px;
@@ -15,73 +15,73 @@
   box-sizing: content-box;
   font-size: 0;
   vertical-align: middle; }
-  .cc-btn .cc-btn-left-icon {
+  .xhm-btn .xhm-btn-left-icon {
     display: inline-block;
     vertical-align: middle;
     line-height: 16px;
     height: 16px;
     margin-right: 4px; }
-  .cc-btn .cuicon-loading,
-  .cc-btn .cuicon-loadingOuter {
+  .xhm-btn .cuicon-loading,
+  .xhm-btn .cuicon-loadingOuter {
     display: inline-block;
     vertical-align: middle;
     animation: rotate 1.5s ease-in infinite;
     line-height: 16px;
     height: 16px;
     margin-right: 4px; }
-  .cc-btn .label {
+  .xhm-btn .label {
     display: inline-block;
     font-size: 12px;
     vertical-align: middle; }
 
-.cc-btn.size-tiny {
+.xhm-btn.size-tiny {
   min-width: 50px;
   height: 20px;
   line-height: 20px;
   margin: 0 4px; }
 
-.cc-btn.size-large {
+.xhm-btn.size-large {
   min-width: 100px;
   font-size: 15px;
   height: 36px;
   line-height: 36px;
   margin: 0 4px; }
 
-.cc-btn:not(.type-primary):not(.disabled):hover {
+.xhm-btn:not(.type-primary):not(.disabled):hover {
   color: #1790e4;
   opacity: 0.9; }
 
-.cc-btn:not(.type-text):not(.disabled):not(.loading):hover {
+.xhm-btn:not(.type-text):not(.disabled):not(.loading):hover {
   border-color: #1790e4;
   opacity: .9; }
 
-.cc-btn.type-primary {
+.xhm-btn.type-primary {
   color: #fff;
   background: #1790e4;
   border-color: transparent; }
 
-.cc-btn.type-cancel {
+.xhm-btn.type-cancel {
   border-color: transparent; }
 
-.cc-btn.type-text {
+.xhm-btn.type-text {
   border-color: transparent;
   color: #1790e4; }
 
-.cc-btn.type-text:hover {
+.xhm-btn.type-text:hover {
   color: #1790e4;
   opacity: .9; }
 
-.cc-btn.type-primary:not(.disabled):hover {
+.xhm-btn.type-primary:not(.disabled):hover {
   background: #1790e4;
   opacity: .9; }
 
-.cc-btn.disabled {
+.xhm-btn.disabled {
   cursor: not-allowed;
   opacity: 0.3; }
-  .cc-btn.disabled:hover {
+  .xhm-btn.disabled:hover {
     opacity: 0.3; }
 
-.cc-btn.loading {
+.xhm-btn.loading {
   cursor: not-allowed; }
 
 @keyframes rotate {
@@ -90,5 +90,5 @@
   100% {
     transform: rotateZ(360deg); } }
 
-.ant-layout .cc-btn {
+.ant-layout .xhm-btn {
   box-sizing: content-box; }

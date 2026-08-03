@@ -1,88 +1,52 @@
-import React, { Component } from 'react';
+import React from 'react';
 
-import { Table, TranslateWrapper as Tw, Utils } from 'xhm-ui';
-let translate = Utils.translate;
-let bindTranslateLangChange = Utils.bindTranslateLangChange;
-let unBindTranslateLangChange = Utils.unBindTranslateLangChange;
-
-export default class PropsTable extends Component {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            columns: this.makeColumns()
-        };
-
-        this.setColumns = (function () {
-            this.setState({ columns: this.makeColumns() });
-        }).bind(this);
+const renderValue = value => {
+    if (value === undefined || value === null || value === '') {
+        return <span aria-label="未注明">—</span>;
     }
 
-    makeColumns () {
-        return [
-            {
-                name: translate('参数'),
-                dataIndex: 'propsName'
-            },
-            {
-                name: translate('说明'),
-                dataIndex: 'desc',
-                percentWidth: 20,
-                render: function (data) {
-                    return <span style={{ textAlign: 'left', display: 'block' }}><Tw>{data.desc}</Tw></span>;
-                },
-                cellStyle: { textAlign: 'left' }
-            },
-            {
-                name: translate('类型'),
-                dataIndex: 'instancetType',
-                render: function (data) {
-                    return (
-                        <span style={{ textAlign: 'left', display: 'block' }}>
-                            {data.instancetType}
-                        </span>
-                    );
-                },
-                cellStyle: { textAlign: 'left' }
-            },
-            {
-                name: translate('(可选)值(示例)'),
-                dataIndex: 'codeExamples',
-                percentWidth: 50,
-                render: function (data) {
-                    return data.todo ? (
-                        <span style={{ color: 'red' }}>{data['codeExamples']}(TODO)</span>
-                    ) : (
-                        <span
-                            style={{
-                                textAlign: 'left',
-                                display: 'block',
-                                paddingLeft: '20px',
-                                whiteSpace: 'pre-line'
-                            }}
-                        >
-                            <Tw>{data['codeExamples']}</Tw>
-                        </span>
-                    );
-                }
-            }
-        ];
+    if (typeof value === 'boolean') {
+        return <code>{String(value)}</code>;
     }
 
-    componentDidMount () {
-        bindTranslateLangChange(this.setColumns);
-    }
-    componentWillUnmount () {
-        unBindTranslateLangChange(this.setColumns);
+    return value;
+};
+
+export default function PropsTable({ data = [] }) {
+    if (!data.length) {
+        return <div className="props-table-empty">当前组件没有需要配置的公开属性。</div>;
     }
 
-    render() {
-        var propsData = this.props.data;
-
-        return (
-            <div style={{ border: '1px solid #e0e0e0' }}>
-                <Table dataSource={propsData} columns={this.state.columns}></Table>
-            </div>
-        );
-    }
+    return (
+        <div className="props-table-shell">
+            <table className="props-table">
+                <thead>
+                    <tr>
+                        <th scope="col">参数</th>
+                        <th scope="col">说明</th>
+                        <th scope="col">类型</th>
+                        <th scope="col">默认值 / 示例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {data.map((item, index) => (
+                        <tr key={`${item.propsName || item.name || 'option'}-${index}`}>
+                            <td>
+                                <code className="props-name">{item.propsName || item.name || '—'}</code>
+                                {item.required && <span className="props-required">必填</span>}
+                            </td>
+                            <td>{renderValue(item.desc || item.description)}</td>
+                            <td><span className="props-type">{renderValue(item.instancetType || item.type)}</span></td>
+                            <td className="props-example">
+                                {renderValue(
+                                    item.codeExamples !== undefined ? item.codeExamples : item.defaultValue
+                                )}
+                                {item.todo && <span className="props-todo">待验证</span>}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
 }

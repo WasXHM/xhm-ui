@@ -14,7 +14,7 @@ class Empty extends Component {
   render() {
     const icon = this.props.icon;
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-empty-wrapper",
+      className: "xhm-empty-wrapper",
       style: this.props.style
     }, !!icon && /*#__PURE__*/React.createElement("i", {
       className: classes({

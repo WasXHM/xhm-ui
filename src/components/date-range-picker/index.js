@@ -196,12 +196,12 @@ class DateRangePicker extends DatePicker {
 
     render() {
         return (
-            <div className={classes({ "cc-date-picker": true, "cc-daterange-picker": true, "disabled": this.state.disabled })} onClick={this.inputClick} style={this.state.style}>
+            <div className={classes({ "xhm-date-picker": true, "xhm-daterange-picker": true, "disabled": this.state.disabled })} onClick={this.inputClick} style={this.state.style}>
                 <DropDown visible={this.state.calendarVisible} trigger={[]} disabled={this.state.disabled}>
                     <div>
                         <div
                             className={
-                                'cc-form-input-wrap' +
+                                'xhm-form-input-wrap' +
                                 (this.state.valueVailded ? '' : ' invalid') +
                                 (this.state.focus || this.state.calendarVisible ? ' focus' : '')
                             }
@@ -235,7 +235,7 @@ class DateRangePicker extends DatePicker {
 
                     <div
                         className={
-                            'cc-date-range-picker-drop-panel cc-date-picker-drop-panel popup-container' +
+                            'xhm-date-range-picker-drop-panel xhm-date-picker-drop-panel popup-container' +
                             (this.state.calendarVisible ? ' visible' : '')
                         }
                     >
@@ -243,7 +243,7 @@ class DateRangePicker extends DatePicker {
                             value={[this.state.startDate || '', this.state.endDate || '']}
                             onChange={this.selectDate}
                         />
-                        <div className="cc-daterange-picker-footer">
+                        <div className="xhm-daterange-picker-footer">
                             <Button type="text" size="tiny" onClick={this.select7Days}>
                                 {translate('LAST_X_DAYS', { x: 7 })}
                             </Button>
@@ -284,11 +284,11 @@ export class DateRangePickerWithHoldPanel extends DateRangePicker {
 
     render () {
         return (
-            <div className="cc-date-picker cc-daterange-picker cc-daterange-picker-holdpanel" onClick={this.inputClick} style={this.state.style}>
+            <div className="xhm-date-picker xhm-daterange-picker xhm-daterange-picker-holdpanel" onClick={this.inputClick} style={this.state.style}>
                 <div>
                     <div
                         className={
-                            'cc-form-input-wrap focus' +
+                            'xhm-form-input-wrap focus' +
                             (this.state.valueVailded ? '' : ' invalid')
                         }
                     >
@@ -318,14 +318,14 @@ export class DateRangePickerWithHoldPanel extends DateRangePicker {
                 </div>
                 <div
                     className={
-                        'cc-date-range-picker-drop-panel cc-date-picker-drop-panel popup-container visible'
+                        'xhm-date-range-picker-drop-panel xhm-date-picker-drop-panel popup-container visible'
                     }
                 >
                     <CalendarGroup
                         value={[this.state.startDate || '', this.state.endDate || '']}
                         onChange={this.selectDate}
                     />
-                    <div className="cc-daterange-picker-footer">
+                    <div className="xhm-daterange-picker-footer">
                         <Button type="text" size="tiny" onClick={this.select7Days}>
                             {translate('LAST_X_DAYS', { x: 7 })}
                         </Button>

@@ -1,14 +1,14 @@
-.cc-timer.column_count_1 {
+.xhm-timer.column_count_1 {
   width: 108px;
   min-width: 100%; }
 
-.cc-timer.column_count_2 {
+.xhm-timer.column_count_2 {
   width: 216px; }
 
-.cc-timer.column_count_3 {
+.xhm-timer.column_count_3 {
   width: 324px; }
 
-.cc-timer {
+.xhm-timer {
   width: 100%;
   background: #fefefe;
   box-shadow: 0px 0px 5px 0px #c5cfd8;
@@ -19,40 +19,40 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between; }
-  .cc-timer .cc-timer-column,
-  .cc-timer .cc-timer-column-hour,
-  .cc-timer .cc-timer-column-minite,
-  .cc-timer .cc-timer-column-second {
+  .xhm-timer .xhm-timer-column,
+  .xhm-timer .xhm-timer-column-hour,
+  .xhm-timer .xhm-timer-column-minite,
+  .xhm-timer .xhm-timer-column-second {
     font-size: 12px;
     flex: 1;
     height: 100%;
     display: inline-block;
     vertical-align: middle;
     overflow: auto; }
-  .cc-timer .cc-timer-column-minite {
+  .xhm-timer .xhm-timer-column-minite {
     width: 33%;
     border-right: 1px solid #e0e0e0;
     border-left: 1px solid #e0e0e0; }
-  .cc-timer .cc-time-row {
+  .xhm-timer .xhm-time-row {
     width: 100%;
     line-height: 24px;
     text-align: center;
     cursor: default; }
-  .cc-timer .cc-timer-column::-webkit-scrollbar {
+  .xhm-timer .xhm-timer-column::-webkit-scrollbar {
     width: 2px;
     height: 2px; }
-  .cc-timer .cc-timer-column::-webkit-scrollbar-thumb {
+  .xhm-timer .xhm-timer-column::-webkit-scrollbar-thumb {
     background: #ccc; }
-  .cc-timer .cc-timer-column::-webkit-scrollbar-corner {
+  .xhm-timer .xhm-timer-column::-webkit-scrollbar-corner {
     background: transparent; }
-  .cc-timer .cc-timer-column::-webkit-scrollbar-track {
+  .xhm-timer .xhm-timer-column::-webkit-scrollbar-track {
     background: transparent;
     border-radius: 2px; }
-  .cc-timer .cc-time-row:hover {
+  .xhm-timer .xhm-time-row:hover {
     background: rgba(23, 144, 228, 0.06);
     color: #1790e4; }
-  .cc-timer .cc-time-row.selected {
+  .xhm-timer .xhm-time-row.selected {
     background: #1790e4;
     color: #fff; }
-  .cc-timer .cc-time-row.disabled {
+  .xhm-timer .xhm-time-row.disabled {
     opacity: 0.6; }

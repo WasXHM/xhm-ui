@@ -1,4 +1,4 @@
-import react, {Component} from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import {classes, translate} from '../../utils';
 const propTypes = {
@@ -17,7 +17,7 @@ class Empty extends Component{
   render() {
     const icon = this.props.icon;
     return (
-      <div className="cc-empty-wrapper" style={this.props.style}>
+      <div className="xhm-empty-wrapper" style={this.props.style}>
           {!!icon && (<i className={classes({'iconfont': true, icon: typeof icon === 'string', 'cuicon-a-enptystate': typeof icon === 'boolean'})} />)}
           <span>{this.props.message || translate('NO_DATA')}</span>
       </div>

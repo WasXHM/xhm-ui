@@ -1,159 +1,28 @@
-import React, { Component, useState } from 'react';
+import React from 'react';
 
-import { DropDown, Button, $ccDropDown } from 'xhm-ui';
+import { Button, DropDown, $ccDropDown } from 'xhm-ui';
 
-import XHMImg from './xhm.img';
+const panelStyle = {
+    width: 'min(320px, 80vw)',
+    padding: '16px',
+    background: '#fff',
+    border: '1px solid #e2e6e9'
+};
 
-export default function (props) {
+export default function DropDownManagerDemo() {
     return (
-        <>
-        <div style={{ position: 'relative', marginBottom: '20px' }}>
-            <DropDown id={'Open_1'} trigger={[ 'click' ]}>
-                <span
-                    className="span-btn"
-                >
-                    Open_1
-                </span>
-                <div className="popup-container" style={{ width: '400px', padding: '0 20px', position: 'relative' }}>
-                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                        --- AnyThing That Inner Drop Panel ---
-                    </div>
-                    <i
-                        className="iconfont cuicon-cancel"
-                        style={{
-                            position: 'absolute',
-                            right: '20px',
-                            top: '0',
-                            cursor: 'pointer',
-                            fontSize: '14px'
-                        }}
-                        onClick={function () {
-                            $ccDropDown.hide();
-                        }}
-                    ></i>
-                    <div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            面向对象面相君, 不负代码不负卿
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <DropDown id={'Open_3'} trigger={[ 'click' ]}>
-                                <span
-                                    className="span-btn"
-                                >
-                                    DropDown 内部 DropDown
-                                </span>
-                                <div className="popup-container" style={{ width: '400px', padding: '0 20px', position: 'relative' }}>
-                                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                                        --- AnyThing That Inner Drop Panel ---
-                                    </div>
-                                    <i
-                                        className="iconfont cuicon-cancel"
-                                        style={{
-                                            position: 'absolute',
-                                            right: '20px',
-                                            top: '0',
-                                            cursor: 'pointer',
-                                            fontSize: '14px'
-                                        }}
-                                        onClick={function () {
-                                            $ccDropDown.hide();
-                                        }}
-                                    ></i>
-                                    <div>
-                                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                                            面向对象面相君, 不负代码不负卿
-                                        </div>
-                                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                                            <XHMImg />
-                                        </div>
-                                    </div>
-                                    <div style={{ textAlign: 'right', fontSize: '13px', padding: '10px 0' }}>
-                                        <Button
-                                            onClick={function () {
-                                                $ccDropDown.hide();
-                                            }}
-                                        >
-                                            确定
-                                        </Button>
-                                    </div>
-                                </div>
-                            </DropDown>
-
-
-                        </div>
-                    </div>
-                    <div style={{ textAlign: 'right', fontSize: '13px', padding: '10px 0' }}>
-                        <Button
-                            onClick={function () {
-                                $ccDropDown.hide();
-                            }}
-                        >
-                            确定
-                        </Button>
-                    </div>
-                </div>
-            </DropDown>
-
-            <span style={{margin: '0 20px'}}> | </span>
-
-            <DropDown id={'Open_2'} trigger={[ 'click' ]}>
-                <span
-                    className="span-btn"
-                >
-                    Open_2
-                </span>
-                <div className="popup-container" style={{ width: '400px', padding: '0 20px', position: 'relative' }}>
-                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                        --- AnyThing That Inner Drop Panel ---
-                    </div>
-                    <i
-                        className="iconfont cuicon-cancel"
-                        style={{
-                            position: 'absolute',
-                            right: '20px',
-                            top: '0',
-                            cursor: 'pointer',
-                            fontSize: '14px'
-                        }}
-                        onClick={function () {
-                            $ccDropDown.hide();
-                        }}
-                    ></i>
-                    <div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            面向对象面相君, 不负代码不负卿
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <XHMImg />
-                        </div>
-                    </div>
-                    <div style={{ textAlign: 'right', fontSize: '13px', padding: '10px 0' }}>
-                        <Button
-                            onClick={function () {
-                                $ccDropDown.hide();
-                            }}
-                        >
-                            确定
-                        </Button>
-                    </div>
-                </div>
-            </DropDown>
-        </div>
         <div>
-            <div>
-            可在控制台输入 $ccDropDown.open() 测试依次打开页面上 dropdown 实例
+            <div style={{ marginBottom: '12px' }}>
+                <Button onClick={() => $ccDropDown.open('profile-menu')}>按 id 打开</Button>
+                <Button onClick={() => $ccDropDown.hide('profile-menu')}>按 id 关闭</Button>
             </div>
-            <div>
-            可在控制台输入 $ccDropDown.open('Open_1') 测试打开页面上 指定id 的 dropdown 实例
-            </div>
-
-            <div>
-            可在控制台输入 $ccDropDown.hide() 测试依次关闭页面上 dropdown 实例
-            </div>
-            <div>
-            可在控制台输入 $ccDropDown.hide('Open_1') 测试关闭页面上 指定id 的 dropdown 实例
-            </div>
+            <DropDown id="profile-menu" trigger={['click']}>
+                <span className="span-btn">用户菜单</span>
+                <div className="popup-container" style={panelStyle}>
+                    <div style={{ marginBottom: '12px' }}>该实例注册为 profile-menu。</div>
+                    <Button onClick={() => $ccDropDown.hide()}>关闭最近打开的实例</Button>
+                </div>
+            </DropDown>
         </div>
-        </>
     );
 }

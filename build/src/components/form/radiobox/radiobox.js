@@ -57,7 +57,7 @@ class Radiobox extends _react.Component {
 
     return /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        'cc-radiobox': true,
+        'xhm-radiobox': true,
         selected: selected,
         disabled: disabled
       }),
@@ -65,7 +65,7 @@ class Radiobox extends _react.Component {
     }, /*#__PURE__*/_react.default.createElement("span", {
       className: 'iconfont radio-icon ' + iconClass
     }), /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-radio-label-content"
+      className: "xhm-radio-label-content"
     }, this.props.children));
   }
 }
@@ -116,7 +116,7 @@ class RadioboxGroup extends _react.Component {
   render() {
     let children = this.injectRadioboxChildren();
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-radiobox-group",
+      className: "xhm-radiobox-group",
       style: this.props.style
     }, children);
   }

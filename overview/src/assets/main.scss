@@ -104,8 +104,8 @@ html, body {
 
 .custom-selector-drop-panel {
     position: relative;
-    .cc-select-option-wrapper { padding: 2px 0; }
-    .cc-select-option { display: block; position: relative; padding-left: 16px; padding-right: 16px; }
+    .xhm-select-option-wrapper { padding: 2px 0; }
+    .xhm-select-option { display: block; position: relative; padding-left: 16px; padding-right: 16px; }
 
     .object-name-wrapper {
         padding: 0px 8px;
@@ -117,8 +117,8 @@ html, body {
         top: 50%; margin-top: -11px;
     }
 
-    .cc-select-option-wrapper:hover .object-name-wrapper,
-    .cc-select-option-wrapper.selected .object-name-wrapper {
+    .xhm-select-option-wrapper:hover .object-name-wrapper,
+    .xhm-select-option-wrapper.selected .object-name-wrapper {
         background: #FFF;
         color: #707E9B;
     }
@@ -135,8 +135,8 @@ html, body {
     }
 
     .subject-filter-header, .action-filter-header {
-        .cc-form-input-wrap { border: none; padding: 1px 8px; }
-        .cc-form-input-wrap input {
+        .xhm-form-input-wrap { border: none; padding: 1px 8px; }
+        .xhm-form-input-wrap input {
             line-height: 16px;
         }
     }
@@ -154,7 +154,7 @@ html, body {
     }
 }
 .object-filter-checkboxgroup-wrapper {
-    .cc-checkbox { display: block; }
+    .xhm-checkbox { display: block; }
 }
 
 
@@ -172,8 +172,8 @@ html, body {
     }
 
     .id-filter-header {
-        .cc-form-input-wrap { padding: 2px 8px; padding-left: 22px; }
-        .cc-form-input-wrap input {
+        .xhm-form-input-wrap { padding: 2px 8px; padding-left: 22px; }
+        .xhm-form-input-wrap input {
             line-height: 22px;
         }
     }

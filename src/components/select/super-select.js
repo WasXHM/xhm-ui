@@ -31,7 +31,7 @@ class Option extends Component {
 
         return {
             [props.className] : !!props.className,
-            "cc-select-option-wrapper": true,
+            "xhm-select-option-wrapper": true,
             "multi-mode": props.multi,
             selected: props.selected,
             checked: props.checked,
@@ -49,10 +49,10 @@ class Option extends Component {
         // console.log(wrapperClasses)
 
         if (props.multi) {
-            return <div { ...attrs } className={wrapperClasses} onClick={props.onClick}><span className="cc-select-option"><Checkbox selected={props.checked} disabled={props.disabled} readonly={true}><HilightTextWrapper keyword={props.searchKeyword}>{props.children}</HilightTextWrapper></Checkbox></span></div>;
+            return <div { ...attrs } className={wrapperClasses} onClick={props.onClick}><span className="xhm-select-option"><Checkbox selected={props.checked} disabled={props.disabled} readonly={true}><HilightTextWrapper keyword={props.searchKeyword}>{props.children}</HilightTextWrapper></Checkbox></span></div>;
         }
 
-        return <div { ...attrs } className={wrapperClasses} onClick={props.onClick} ><span className="cc-select-option"><HilightTextWrapper keyword={props.searchKeyword}>{props.children}</HilightTextWrapper></span></div>;
+        return <div { ...attrs } className={wrapperClasses} onClick={props.onClick} ><span className="xhm-select-option"><HilightTextWrapper keyword={props.searchKeyword}>{props.children}</HilightTextWrapper></span></div>;
     }
 }
 
@@ -64,7 +64,7 @@ class OptGroup extends Component {
     render() {
         let props = this.props;
         return (
-            <div className="cc-select-option-group">
+            <div className="xhm-select-option-group">
                 <div className="group-option-label">{ props.label || props.name }</div>
                 <div className="select-group-option-container">{props.children}</div>
             </div>
@@ -255,7 +255,7 @@ class SelectCore extends Component {
         let checkedDataItems = dataSourceList.filter(data => values && values.indexOf(data.value) > -1);
 
         return checkedDataItems.map(data => (
-            <span className="cc-selected-value-tag" key={data.value}>
+            <span className="xhm-selected-value-tag" key={data.value}>
                 <span>{data.label}</span>
                 <span className="remove-icon iconfont cuicon-cancel" onClick={(e) => this.removeSelectedValue(data, e)}></span>
             </span>
@@ -312,8 +312,8 @@ class SelectCore extends Component {
 
     classesMap() {
         let classNameMap = {
-            'cc-form-input-wrap': true,
-            'cc-select-wrapper': true,
+            'xhm-form-input-wrap': true,
+            'xhm-select-wrapper': true,
             'actived': this.state.dropToggle,
             'tag-mode': this.props.mode === 'tag',
             'disabled': this.props.disabled,
@@ -350,14 +350,14 @@ class SelectCore extends Component {
                     className={classes(this.classesMap())}
                     style={this.props.style}
                 >
-                    {this.props.loading && <span className='cc-select-value cc-select-value-empty'>
+                    {this.props.loading && <span className='xhm-select-value xhm-select-value-empty'>
                         {translate('LOADING')}...
                         {this.renderLoading()}
                     </span>}
                     {!this.props.loading && <span
                         className={classes({
-                            'cc-select-value': true,
-                            'cc-select-value-empty': !selectedValueLabel,
+                            'xhm-select-value': true,
+                            'xhm-select-value-empty': !selectedValueLabel,
                             'multi-mode': this.props.multi
                         })}
                     >
@@ -375,9 +375,9 @@ class SelectCore extends Component {
                     }
                 </div>
                 <div
-                    // className="cc-select-dropdown popup-container"
+                    // className="xhm-select-dropdown popup-container"
                     className={classes({
-                        'cc-select-dropdown': true,
+                        'xhm-select-dropdown': true,
                         'popup-container': true,
                         [this.props.popupClassName]: true
                     })}
@@ -405,7 +405,7 @@ class SelectCore extends Component {
         let dataMode = this.props.options !== undefined && this.props.options !== null;
         return (
             <>
-                <div className="cc-select-options-container">
+                <div className="xhm-select-options-container">
                     {dataMode
                         ? this.renderDataListItems(dataSourceList)
                         : this.renderComponentMode()}

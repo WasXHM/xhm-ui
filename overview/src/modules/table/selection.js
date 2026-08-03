@@ -55,7 +55,8 @@ export default class TableDemo extends Component {
             {
                 title: '姓名',
                 dataIndex: 'name',
-                key: 'name'
+                key: 'name',
+                data: data => data.name
                 // percentWidth: '20'
             },
             {
@@ -70,7 +71,8 @@ export default class TableDemo extends Component {
             {
                 title: '年龄',
                 dataIndex: 'age',
-                key: 'age'
+                key: 'age',
+                data: data => data.age
                 // percentWidth: '10'
             },
             {
@@ -114,6 +116,9 @@ export default class TableDemo extends Component {
                         }
                     }}
                 ></Table>
+                <p style={{ marginTop: '10px', color: '#5f6b73' }}>
+                    已选行：{this.state.selectedRows.join(', ') || '暂无'}
+                </p>
             </div>
         );
     }

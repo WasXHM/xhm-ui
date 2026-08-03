@@ -71,7 +71,7 @@ export class CheckboxGroup_DT extends Component {
   }
   render() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-checkbox-group"
+      className: "xhm-checkbox-group"
     }, this.optionStatusList.map((option, idx) => {
       let LabelCp = option.LabelCp,
         WrapperCp = option.WrapperCp;
@@ -133,7 +133,7 @@ export class CheckboxGroup_CP extends Component {
 
     let children = this.injectCheckboxChildren(this.props.children);
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-checkbox-group"
+      className: "xhm-checkbox-group"
     }, children);
   }
 }

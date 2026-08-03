@@ -60,11 +60,11 @@ function Accordion(props) {
     };
 
     return (
-        <div className="cc-accordion">
+        <div className="xhm-accordion">
             {filterChildren().map((childEle, idx) => (
                 <div
                     key={idx}
-                    className={classNames('cc-accordion-item-wrap', {
+                    className={classNames('xhm-accordion-item-wrap', {
                         active: checkIsActive(idx)
                     })}
                     onClick={e => clickAccordion(e, idx)}

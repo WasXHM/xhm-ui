@@ -1,88 +1,120 @@
-import React, { memo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { TranslateWrapper as Tw } from 'xhm-ui';
-import routes, { rootRouters, categories } from './routes';
 
-const renderMenu = (routeList, parentPath) => {
-  parentPath = ''; //parentPath || ''
-  console.log(parentPath);
-  return (
-    routeList &&
-    routeList.length > 0 &&
-    routeList.map((item, index) => {
-      if (item.routes && item.routes.length > 0) {
-        //如果有子节点，继续递归调用，直到没有子节点
-        return (
-          <NavLink to={parentPath + item.path} key={index} activeClassName="selected">
-            <Tw>{item.title}</Tw>
-            <object>{renderMenu(item.routes, parentPath + item.path)}</object>
-          </NavLink>
+import { componentCatalog, componentCategories } from '../data/componentCatalog';
+
+const normalize = value => (value || '').trim().toLocaleLowerCase();
+
+export default function RouterSwitcher({ onNavigate }) {
+    const [query, setQuery] = useState('');
+    const searchInput = useRef(null);
+    const normalizedQuery = normalize(query);
+
+    useEffect(() => {
+        const focusSearch = event => {
+            const targetName = event.target && event.target.tagName;
+            const isTyping = targetName === 'INPUT' || targetName === 'TEXTAREA';
+            if (event.key === '/' && !isTyping) {
+                event.preventDefault();
+                searchInput.current && searchInput.current.focus();
+            }
+        };
+
+        window.addEventListener('keydown', focusSearch);
+        return () => window.removeEventListener('keydown', focusSearch);
+    }, []);
+
+    const filteredComponents = useMemo(() => {
+        if (!normalizedQuery) {
+            return componentCatalog;
+        }
+
+        return componentCatalog.filter(component =>
+            normalize(
+                [
+                    component.name,
+                    component.title,
+                    component.summary,
+                    component.tags.join(' '),
+                    component.exports.join(' ')
+                ].join(' ')
+            ).includes(normalizedQuery)
         );
-      }
-      //没有子节点就返回当前的父节点
-      if (item.abstruct) {
-        return null;
-      }
-      return item.sort ? (
-        <div className="sort-group-title" key={index}>
-          <Tw>{item.title}</Tw>
-        </div>
-      ) : (
-        <NavLink activeClassName="selected" to={parentPath + item.path} key={index}>
-          <Tw>{item.title}</Tw>
-        </NavLink>
-      );
-    })
-  );
-};
-
-const renderNavMenu = function (routes) {
-  return (
-    routes &&
-    routes.length > 0 &&
-    routes.map((route, idx) => {
-      return (
-        <div className="slider-nav-container" key={idx}>
-          {!route.abstruct && (
-            <NavLink key={idx} to={route.path} activeClassName="selected">
-              <Tw>{route.title}</Tw>
-            </NavLink>
-          )}
-          {route.routes && route.routes.length > 0 && <div>{renderNavMenu(route.routes)}</div>}
-        </div>
-      );
-    })
-  );
-};
-
-// export default (function Sider() {
-//   return <div className="slider">{renderNavMenu(routes)}</div>;
-// });
-
-export default function () {
-
-
+    }, [normalizedQuery]);
 
     return (
-        <div className="slider">
-        {
-            renderNavMenu(rootRouters)
-        }
-        {
-            categories.map(category => {
-                let innerRoutes = routes.filter(route => route.categoryId == category.id);
-                return innerRoutes && innerRoutes.length > 0 ? (
-                    <div key={category.id}>
-                        <div className="category-title"> <Tw>{category.title}</Tw> </div>
-                        <div className="category-routes-container slider-nav-container">
-                        {
-                            renderNavMenu(innerRoutes)
-                        }
-                        </div>
+        <div className="docs-navigation">
+            <div className="docs-sidebar-intro">
+                <span>组件目录</span>
+                <strong>{componentCatalog.length}</strong>
+            </div>
+
+            <label className="docs-search">
+                <span className="sr-only">搜索组件</span>
+                <input
+                    ref={searchInput}
+                    type="search"
+                    value={query}
+                    placeholder="搜索组件或能力"
+                    onChange={event => setQuery(event.target.value)}
+                />
+                <kbd>/</kbd>
+            </label>
+
+            <nav className="docs-nav" aria-label="文档章节">
+                {!normalizedQuery && (
+                    <div className="docs-nav-group docs-nav-group-primary">
+                        <span className="docs-nav-label">文档</span>
+                        <NavLink exact to="/" activeClassName="is-active" onClick={onNavigate}>
+                            <span>开始使用</span>
+                        </NavLink>
+                        <NavLink to="/overview" activeClassName="is-active" onClick={onNavigate}>
+                            <span>组件总览</span>
+                            <small>{componentCatalog.length}</small>
+                        </NavLink>
                     </div>
-                ) : null;
-            })
-        }
+                )}
+
+                {componentCategories.map(category => {
+                    const components = filteredComponents.filter(
+                        component => component.categoryId === category.id
+                    );
+
+                    if (!components.length) {
+                        return null;
+                    }
+
+                    return (
+                        <div className="docs-nav-group" key={category.id}>
+                            <span className="docs-nav-label">
+                                {category.title}
+                                <small>{components.length}</small>
+                            </span>
+                            {components.map(component => (
+                                <NavLink
+                                    key={component.id}
+                                    to={component.path}
+                                    activeClassName="is-active"
+                                    onClick={onNavigate}
+                                >
+                                    <span>{component.name}</span>
+                                    <small>{component.title}</small>
+                                </NavLink>
+                            ))}
+                        </div>
+                    );
+                })}
+
+                {!filteredComponents.length && (
+                    <div className="docs-nav-empty">
+                        <strong>没有匹配项</strong>
+                        <span>尝试组件名称、中文用途或能力关键词。</span>
+                        <button type="button" onClick={() => setQuery('')}>
+                            清除搜索
+                        </button>
+                    </div>
+                )}
+            </nav>
         </div>
     );
 }

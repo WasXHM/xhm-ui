@@ -23,7 +23,7 @@ export default function (props) {
             <Option key={2}  value="gold">GOLD</Option>
             <Option key={3}  value="dodgerblue">BLUE</Option>
             <Option key={4} value="rgb(0, 0, 0)">BLACK</Option>
-            <Option key={5} value="rgb(43, 149, 179)">驰骛蓝</Option>
+            <Option key={5} value="rgb(43, 149, 179)">rgb(43, 149, 179)</Option>
             <Option key={6} value="rgb(227, 174, 0)">百威黄</Option>
         </Select>
     );

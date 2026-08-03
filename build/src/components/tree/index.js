@@ -274,7 +274,7 @@ function TreeComponentMaker(Service, NodeComponent) {
           display: this.props.search ? 'block' : 'none'
         }
       }, /*#__PURE__*/_react.default.createElement("div", {
-        className: "cc-form-input-wrap"
+        className: "xhm-form-input-wrap"
       }, /*#__PURE__*/_react.default.createElement("span", {
         className: "iconfont cuicon-search"
       }), /*#__PURE__*/_react.default.createElement("input", {

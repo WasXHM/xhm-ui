@@ -360,16 +360,16 @@ export default class Playground extends Component {
                                         boxShadow: '0px 0px 5px 0px #c5cfd8'
                                     }}
                                 >
-                                    <div className="cc-form-row">
-                                        <span className="cc-form-label">标题(XHM-Input):</span>
-                                        <div className="cc-form-input-container">
+                                    <div className="xhm-form-row">
+                                        <span className="xhm-form-label">标题(XHM-Input):</span>
+                                        <div className="xhm-form-input-container">
                                             <Input require name="xhmName" value={'初始化标题'} />
                                         </div>
                                     </div>
-                                    <div className="cc-form-row">
-                                        <span className="cc-form-label">标题(原生input):</span>
-                                        <div className="cc-form-input-container">
-                                            <div className="cc-form-input-wrap">
+                                    <div className="xhm-form-row">
+                                        <span className="xhm-form-label">标题(原生input):</span>
+                                        <div className="xhm-form-input-container">
+                                            <div className="xhm-form-input-wrap">
                                                 <input
                                                     type="text"
                                                     required
@@ -383,9 +383,9 @@ export default class Playground extends Component {
                                         </div>
                                     </div>
 
-                                    <div className="cc-form-row">
-                                        <span className="cc-form-label">想吃什么:</span>
-                                        <div className="cc-form-input-container">
+                                    <div className="xhm-form-row">
+                                        <span className="xhm-form-label">想吃什么:</span>
+                                        <div className="xhm-form-input-container">
                                             <CheckboxGroup
                                                 value={this.state.checkedFoods}
                                                 onChange={console.log}
@@ -405,9 +405,9 @@ export default class Playground extends Component {
                                             </CheckboxGroup>
                                         </div>
                                     </div>
-                                    <div className="cc-form-row">
-                                        <span className="cc-form-label">什么时候吃:</span>
-                                        <div className="cc-form-input-container">
+                                    <div className="xhm-form-row">
+                                        <span className="xhm-form-label">什么时候吃:</span>
+                                        <div className="xhm-form-input-container">
                                             <RadioboxGroup
                                                 value="evening"
                                                 onChange={console.log}
@@ -420,10 +420,10 @@ export default class Playground extends Component {
                                         </div>
                                     </div>
 
-                                    <div className="cc-form-row">
-                                        <span className="cc-form-label">填个备注吧:</span>
-                                        <div className="cc-form-input-container">
-                                            <div className="cc-form-input-wrap">
+                                    <div className="xhm-form-row">
+                                        <span className="xhm-form-label">填个备注吧:</span>
+                                        <div className="xhm-form-input-container">
+                                            <div className="xhm-form-input-wrap">
                                                 <input
                                                     type="text"
                                                     defaultValue={''}
@@ -433,9 +433,9 @@ export default class Playground extends Component {
                                         </div>
                                     </div>
 
-                                    <div className="cc-form-row">
-                                        <span className="cc-form-label">想吃什么:</span>
-                                        <div className="cc-form-input-container">
+                                    <div className="xhm-form-row">
+                                        <span className="xhm-form-label">想吃什么:</span>
+                                        <div className="xhm-form-input-container">
                                             <Select onChange={console.log} value={''}>
                                                 <Select.Option value={'钵钵鸡'}>
                                                     <div>
@@ -450,7 +450,7 @@ export default class Playground extends Component {
                                         </div>
                                     </div>
 
-                                    <div className="cc-form-row">
+                                    <div className="xhm-form-row">
                                         <div style={{ width: '300px', textAlign: 'right' }}>
                                             <CCButton>Cancel</CCButton>
                                             <CCButton type="primary">Submit</CCButton>

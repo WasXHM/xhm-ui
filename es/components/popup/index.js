@@ -70,7 +70,7 @@ class PopupPortal extends Component {
       onMouseEnter: this.props.onMouseEnter,
       onMouseLeave: this.props.onMouseLeave,
       className: classes({
-        'cc-popup-portal': true,
+        'xhm-popup-portal': true,
         [this.props.overlayClassName]: !!this.props.overlayClassName
       }),
       style: Object.assign({}, {

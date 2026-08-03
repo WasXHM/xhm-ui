@@ -1,24 +1,24 @@
-.cc-pagination {
+.xhm-pagination {
   display: flex;
   justify-content: space-between;
   align-items: center; }
-  .cc-pagination * {
+  .xhm-pagination * {
     box-sizing: content-box; }
-  .cc-pagination .total-current {
+  .xhm-pagination .total-current {
     font-size: 12px;
     font-family: PingFangSC, PingFangSC-Light;
     text-align: left;
     color: #67717a; }
-  .cc-pagination .pagination-wrap {
+  .xhm-pagination .pagination-wrap {
     display: flex;
     justify-content: center;
     align-items: center; }
-    .cc-pagination .pagination-wrap * {
+    .xhm-pagination .pagination-wrap * {
       box-sizing: content-box; }
-    .cc-pagination .pagination-wrap .custom-select-icon {
+    .xhm-pagination .pagination-wrap .custom-select-icon {
       position: relative;
       height: 24px; }
-      .cc-pagination .pagination-wrap .custom-select-icon select {
+      .xhm-pagination .pagination-wrap .custom-select-icon select {
         min-width: 46px;
         height: 24px;
         color: #67717a;
@@ -29,20 +29,20 @@
         -webkit-appearance: none;
         -moz-appearance: none;
         appearance: none; }
-      .cc-pagination .pagination-wrap .custom-select-icon select::-ms-expand {
+      .xhm-pagination .pagination-wrap .custom-select-icon select::-ms-expand {
         display: none; }
-      .cc-pagination .pagination-wrap .custom-select-icon .cuicon-expand {
+      .xhm-pagination .pagination-wrap .custom-select-icon .cuicon-expand {
         position: absolute;
         right: 3px;
         top: 50%;
         transform: translateY(-50%);
         color: #8a949c;
         font-size: 16px; }
-      .cc-pagination .pagination-wrap .custom-select-icon .cc-form-input-wrap {
+      .xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap {
         width: 46px;
         height: 22px;
         padding: 0; }
-        .cc-pagination .pagination-wrap .custom-select-icon .cc-form-input-wrap .cc-select-value {
+        .xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap .xhm-select-value {
           display: block;
           min-width: 0;
           height: 22px;
@@ -50,18 +50,18 @@
           text-align: center;
           padding-right: 16px !important;
           padding-left: 2px !important; }
-        .cc-pagination .pagination-wrap .custom-select-icon .cc-form-input-wrap .icon-drop {
+        .xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap .icon-drop {
           margin-top: 0; }
-    .cc-pagination .pagination-wrap .custom-select-icon.page-size {
+    .xhm-pagination .pagination-wrap .custom-select-icon.page-size {
       margin: 0px 4px 0 4px; }
-    .cc-pagination .pagination-wrap .terms-of-page {
+    .xhm-pagination .pagination-wrap .terms-of-page {
       font-size: 12px;
       font-family: Roboto, PingFangSC-Regular;
       font-weight: 400;
       color: #67717a;
       margin-right: 6px;
       margin-left: 4px; }
-    .cc-pagination .pagination-wrap .md-icon-button {
+    .xhm-pagination .pagination-wrap .md-icon-button {
       width: 24px;
       height: 22px;
       border: 1px solid #e2e6e9;

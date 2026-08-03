@@ -183,8 +183,8 @@ const Message = function (props) {
         <Dialog
             id={messageId}
             {...props}
-            modelClassName="cc-message-model"
-            className={classes({ "cc-message": true, [type]: !!type })}
+            modelClassName="xhm-message-model"
+            className={classes({ "xhm-message": true, [type]: !!type })}
             toggle={toggle}
             hideFooter={hideFooter}
             hideBarLine={hideBarLine}

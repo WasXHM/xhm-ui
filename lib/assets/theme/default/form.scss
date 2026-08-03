@@ -1,7 +1,7 @@
 @import './variables.scss';
 
-.cc-form-input-wrap,
-.cc-form-textarea-wrap {
+.xhm-form-input-wrap,
+.xhm-form-textarea-wrap {
     font-size: 0;
     * {
         font-size: 12px;
@@ -47,20 +47,20 @@
     border-radius: 2px;
 }
 
-.cc-form-input-wrap.tiny {
+.xhm-form-input-wrap.tiny {
     input {
         line-height: 16px;
     }
 }
 
-.cc-form-input-wrap.cc-form-textarea-wrap {
+.xhm-form-input-wrap.xhm-form-textarea-wrap {
     padding: 6px 8px;
     display: flex;
     flex-direction: column;
     min-height: 100px;
     position: relative;
 
-    .cc-form-text-count {
+    .xhm-form-text-count {
         // position: absolute;
         // right: 10px;
         // bottom: 10px;
@@ -69,7 +69,7 @@
     }
 }
 
-.cc-form-input-wrap {
+.xhm-form-input-wrap {
     input::-webkit-input-placeholder { /* WebKit browsers */
       color: #D0D4D7;
     }
@@ -84,7 +84,7 @@
     }
 }
 
-.cc-form-textarea-wrap {
+.xhm-form-textarea-wrap {
     textarea::-webkit-input-placeholder { /* WebKit browsers */
       color: #D0D4D7;
     }
@@ -100,14 +100,14 @@
 }
 
 
-.cc-form-input-wrap:not(.invalid).focus {
+.xhm-form-input-wrap:not(.invalid).focus {
     border-color: $primary-color;
 }
-.cc-form-input-wrap.invalid {
+.xhm-form-input-wrap.invalid {
     border-color: red;
     position: relative;
 
-    .cc-invalid-msg {
+    .xhm-invalid-msg {
         position: absolute;
         top: 100%;
         // right: 0;
@@ -117,16 +117,16 @@
         transform: scale(0.9);
     }
 }
-.cc-form-input-wrap.disabled {
+.xhm-form-input-wrap.disabled {
     input { background: transparent; opacity: 0.5; }
     textarea { background: transparent; opacity: 0.5; }
 }
 
-.cc-popup-invalid-msg {
+.xhm-popup-invalid-msg {
     color: red; font-size: 12px; transform: scale(0.9);
 }
 
-.cc-form-search-input-wrap {
+.xhm-form-search-input-wrap {
     position: relative;
     padding-left: 22px;
     .cuicon-search {
@@ -142,7 +142,7 @@
     }
 }
 
-.cc-radiobox {
+.xhm-radiobox {
     font-size: 0;
     display: inline-block;
     vertical-align: middle;
@@ -162,7 +162,7 @@
         vertical-align: middle;
     }
 
-    .cc-radio-label-content {
+    .xhm-radio-label-content {
         font-size: 12px;
         line-height: 18px;
         display: inline-block;
@@ -173,19 +173,19 @@
     }
 }
 
-.cc-radiobox.selected {
+.xhm-radiobox.selected {
     .radio-icon {
         color: $primary-color;
     }
 }
-.cc-radiobox.disabled {
+.xhm-radiobox.disabled {
     .radio-icon {
         color: #e2e6e9;
         background: #edf0f4;
     }
 }
 
-.cc-checkbox {
+.xhm-checkbox {
     font-size: 0;
     display: inline-block;
     vertical-align: middle;
@@ -205,7 +205,7 @@
         vertical-align: middle;
     }
 
-    .cc-check-label-content {
+    .xhm-check-label-content {
         font-size: 12px;
         line-height: 18px;
         display: inline-block;
@@ -216,32 +216,32 @@
     }
 }
 
-.cc-checkbox.selectedsome,
-.cc-checkbox.selected {
+.xhm-checkbox.selectedsome,
+.xhm-checkbox.selected {
     .check-icon {
         color: $primary-color; // #0C4999;
     }
 }
-.cc-checkbox.disabled {
+.xhm-checkbox.disabled {
     .check-icon {
         color: #e2e6e9;
     }
     .check-icon.cuicon-selected:before {
         background: #edf0f4;
     }
-    .cc-check-label-content {
+    .xhm-check-label-content {
         opacity: 0.5;
     }
 }
 
-.cc-form-row {
+.xhm-form-row {
     font-size: 12px;
     position: relative;
     padding-left: 200px;
     min-height: 20px;
     line-height: 20px;
 
-    .cc-form-label {
+    .xhm-form-label {
         position: absolute;
         width: 180px;
         text-align: right;
@@ -251,12 +251,12 @@
         height: 20px;
         margin-top: -10px;
     }
-    .cc-form-input-container {
+    .xhm-form-input-container {
     }
-    .cc-form-input-wrap {
+    .xhm-form-input-wrap {
         width: 300px;
     }
-    .cc-form-label.require::after {
+    .xhm-form-label.require::after {
         content: '*';
         position: absolute;
         display: inline-block;
@@ -265,6 +265,6 @@
         color: red;
     }
 }
-.cc-form-row:not(:last-child) {
+.xhm-form-row:not(:last-child) {
     margin-bottom: 20px;
 }

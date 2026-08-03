@@ -12,11 +12,11 @@ const propTypes = {
 function AccordionItem(props) {
     const { title, children } = props;
     return (
-        <div className="cc-accordion-item">
-            <div className={classNames('cc-accordion-item-title', ItemTriggerClickHandlerClass)}>
+        <div className="xhm-accordion-item">
+            <div className={classNames('xhm-accordion-item-title', ItemTriggerClickHandlerClass)}>
                 {title}
             </div>
-            <div className="cc-accordion-item-content">{children}</div>
+            <div className="xhm-accordion-item-content">{children}</div>
         </div>
     );
 }

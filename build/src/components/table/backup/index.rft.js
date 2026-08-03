@@ -132,24 +132,24 @@ class Table extends _react.Component {
     let SelectionAllComponent = this.selectionComponents && this.selectionComponents.All;
     let SelectionComponent = this.selectionComponents && this.selectionComponents.Selection;
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-table"
+      className: "xhm-table"
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-table-header-container"
+      className: "xhm-table-header-container"
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-table-row cc-table-header-row"
+      className: "xhm-table-row xhm-table-header-row"
     }, columns.map((column, idx) => /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-table-cell cc-table-header",
+      className: "xhm-table-cell xhm-table-header",
       key: this.renderCellKey(null, column, idx),
       style: Object.assign({}, column.cellStyle, {
         width: column.percentWidth ? column.percentWidth + '%' : 'unset'
       })
     }, idx === 0 && SelectionAllComponent && /*#__PURE__*/_react.default.createElement(SelectionAllComponent, null), column.name || column.title)))), /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-table-body"
+      className: "xhm-table-body"
     }, dataSource.map((data, rowIdx) => /*#__PURE__*/_react.default.createElement("div", {
       key: rowIdx,
-      className: "cc-table-row"
+      className: "xhm-table-row"
     }, columns.map((column, idx) => /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-table-cell",
+      className: "xhm-table-cell",
       key: this.renderCellKey(data, column, idx),
       style: Object.assign({}, column.cellStyle, {
         width: column.percentWidth ? column.percentWidth + '%' : 'unset'

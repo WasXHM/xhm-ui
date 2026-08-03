@@ -1,4 +1,5 @@
 const path = require('path');
+const webpack = require('webpack');
 const { merge } = require('webpack-merge');
 const commonConfig = require('../webpack.common');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
@@ -16,7 +17,7 @@ const config = {
     output: {
         path: path.resolve(__dirname, '../dist/overview-dist'),
         filename: '[name].js',
-        publicPath: ''
+        publicPath: '/xhm-ui-overview/'
     },
     resolve: {
         modules: [path.resolve(__dirname, 'src'), 'node_modules'],
@@ -26,26 +27,6 @@ const config = {
             // 'xhm-ui': path.join(__dirname, './../build/src')
             'xhm-ui': path.join(__dirname, './../src')
         }
-    },
-    module: {
-        rules: [
-            // all files with a `.ts` or `.tsx` extension will be handled by `ts-loader`
-            {
-                // test: /\.(js|jsx)$/,
-                test: /\.(ts|js)x?$/,
-                exclude: /node_modules/,
-                use: [{
-                    loader: 'babel-loader',
-                    options: {
-                        presets: [
-                          "@babel/preset-env",
-                          "@babel/preset-react",
-                          "@babel/preset-typescript",
-                        ],
-                      },
-                }]
-            },
-        ]
     },
     plugins: [
         // new webpack.DefinePlugin({
@@ -62,6 +43,10 @@ const config = {
         // new webpack.LoaderOptionsPlugin({
         //   minimize: true
         // }),
+        new webpack.IgnorePlugin({
+            resourceRegExp: /^\.\/locale$/,
+            contextRegExp: /moment$/
+        }),
         new HtmlWebpackPlugin({ template: `${__dirname}/src/index.html` })
         // new CopyWebpackPlugin([{
         //     from : path.join(__dirname, './src/static'),

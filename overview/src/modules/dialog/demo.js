@@ -1,442 +1,247 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 
 import { Button, Dialog, useDialog, useConfirmDialog } from 'xhm-ui';
 
-const Demo1 = () => {
-    const [toggle, setToggle] = useState(false);
-    const [confirmEnable, setConfirmEnable] = useState(false);
+const dialogStyle = { width: 'min(520px, 90vw)' };
 
-    const showDialog = useCallback(() => {
-        setToggle(true);
-    }, []);
-
-    const handleConfirm = useCallback(() => {
-        setToggle(false);
-    }, []);
-
-    const handleCancel = useCallback(() => {
-        setToggle(false);
-    }, []);
-
-    const handleClosed = useCallback(() => {
-        setToggle(false);
-    }, []);
+function BasicDemo() {
+    const [open, setOpen] = useState(false);
 
     return (
         <div>
-            <Button onClick={showDialog}>Open Dialog</Button>
+            <Button onClick={() => setOpen(true)}>打开对话框</Button>
             <Dialog
                 title="基本对话框"
-                toggle={toggle}
-                confirmEnable={confirmEnable}
-                onCancel={handleCancel}
-                onClosed={handleClosed}
-                onConfirm={handleConfirm}
-                hideFooter
+                toggle={open}
+                style={dialogStyle}
+                confirmText="保存"
+                cancelText="取消"
+                onConfirm={() => true}
+                onClosed={() => setOpen(false)}
             >
-                <p style={{ width: 500 }}>Some contents...</p>
-            </Dialog>
-        </div>
-    );
-};
-
-const Code1 = `
-import React, { useState, useCallback } from 'react';
-import { Modal, Button } from 'xhm-ui';
-
-const App = () => {
-    const [toggle, setToggle] = useState(false);
-    const [confirmEnable, setConfirmEnable] = useState(false);
-
-    const showDialog = useCallback(() => {
-        setToggle(true);
-    }, []);
-
-    const handleConfirm = useCallback(() => {
-        setToggle(false);
-    },[]);
-
-    const handleCancel = useCallback( () => {
-        setToggle(false);
-    }, []);
-
-    const handleClosed = useCallback(() => {
-        setToggle(false);
-    }, [])
-
-    return (
-        <div>
-            <Button onClick={showDialog}>Open Dialog</Button>
-            <Dialog
-                title="基本对话框"
-                toggle={toggle}
-                confirmEnable={confirmEnable}
-                onCancel={handleCancel}
-                onClosed={handleClosed}
-                onConfirm={handleConfirm}
-            >
-                <p style={{ width: 500 }}>Some contents...</p>
-            </Dialog>
-        </div>
-    );
-};
-
-ReactDOM.render(<App />, mountNode);
-`;
-
-const Demo2 = () => {
-    const [toggle, setToggle] = useState(false);
-    const showDialog = () => {
-        setToggle(true);
-    };
-
-    const handleConfirm = () => {
-        return new Promise(resolve => {
-            setTimeout(() => {
-                resolve();
-            }, 2000);
-        });
-    };
-
-    const handleCancel = () => {
-        setToggle(false);
-    };
-
-    const handleClosed = () => {
-        setToggle(false);
-    };
-
-    return (
-        <div>
-            <Button onClick={showDialog}>confirm异步关闭对话框with Promise</Button>
-            <Dialog
-                title="confirm异步关闭对话框with Promise"
-                toggle={toggle}
-                onCancel={handleCancel}
-                onClosed={handleClosed}
-                onConfirm={handleConfirm}
-            >
-                <p>Some contents...</p>
-            </Dialog>
-        </div>
-    );
-};
-
-//   confirmEnable: PropTypes.bool,
-
-const Code2 = `
-import React, { useState } from 'react';
-import { Modal, Button } from 'xhm-ui';
-
-const App = () => {
-    const [toggle, setToggle] = useState(false);
-    const showDialog = () => {
-        setToggle(true);
-      };
-
-      const handleConfirm = () => {
-          return new Promise((resolve) => {
-            setTimeout(() => {
-                resolve();
-              }, 2000);
-          })
-      };
-
-      const handleCancel = () => {
-           setToggle(false);
-      };
-
-      const handleClosed = () => {
-            setToggle(false);
-      };
-
-    return (
-        <div>
-            <Button onClick={showDialog}>confirm异步关闭对话框with Promise</Button>
-            <Dialog
-                title='confirm异步关闭对话框with Promise'
-                toggle={toggle}
-                onCancel={handleCancel}
-                onClosed={handleClosed}
-                onConfirm={handleConfirm}
-            >
-                   <p>Some contents...</p>
+                <p>确认或取消后，onClosed 会同步页面中的 open 状态。</p>
             </Dialog>
         </div>
     );
 }
 
-ReactDOM.render(<App />, mountNode);
-`;
-
-const Demo3 = () => {
-    const [toggle, setToggle] = useState(false);
-    const showDialog = () => {
-        setToggle(true);
-    };
-
-    const handleConfirm = () => {
-        return new Promise(resolve => {
-            setTimeout(() => {
-                console.log('false', false);
-                resolve(false); //false 阻止关闭对话框
-            }, 2000);
-        });
-    };
-
-    const handleCancel = () => {
-        setToggle(false);
-    };
-
-    const handleClosed = () => {
-        setToggle(false);
-    };
-
-    return (
-        <div>
-            <Button onClick={showDialog}>confirm异步阻止关闭对话框with Promise</Button>
-            <Dialog
-                title="confirm异步阻止关闭对话框with Promise"
-                toggle={toggle}
-                onCancel={handleCancel}
-                onClosed={handleClosed}
-                onConfirm={handleConfirm}
-            >
-                <p>Some contents...</p>
-            </Dialog>
-        </div>
-    );
-};
-
-const Code3 = `
+const basicCode = `
 import React, { useState } from 'react';
-import { Modal, Button } from 'xhm-ui';
+import { Button, Dialog } from 'xhm-ui';
 
-const App = () => {
-    const [toggle, setToggle] = useState(false);
-    const showDialog = () => {
-        setToggle(true);
-      };
-
-      const handleConfirm = () => {
-          return new Promise((resolve) => {
-            setTimeout(() => {
-                console.log('false',false)
-                resolve(false); //false 阻止关闭对话框
-              }, 2000);
-          })
-      };
-
-      const handleCancel = () => {
-           setToggle(false);
-      };
-
-      const handleClosed = () => {
-            setToggle(false);
-      };
+export default function Demo() {
+    const [open, setOpen] = useState(false);
 
     return (
-        <div>
-            <Button onClick={showDialog}>confirm异步阻止关闭对话框with Promise</Button>
+        <>
+            <Button onClick={() => setOpen(true)}>打开对话框</Button>
             <Dialog
-                title='confirm异步阻止关闭对话框with Promise'
-                toggle={toggle}
-                onCancel={handleCancel}
-                onClosed={handleClosed}
-                onConfirm={handleConfirm}
+                title="基本对话框"
+                toggle={open}
+                confirmText="保存"
+                cancelText="取消"
+                onConfirm={() => true}
+                onClosed={() => setOpen(false)}
             >
-                <p>Some contents...</p>
+                <p>对话框内容</p>
             </Dialog>
-        </div>
+        </>
     );
 }
-
-ReactDOM.render(<App />, mountNode);
 `;
 
-const Demo4 = () => {
-    const [open, close, Dialog] = useDialog({
-        title: 'Basic',
-        toggle: false,
-        onConfirm: function () {
-            return new Promise(function (resolve) {
-                setTimeout(function () {
-                    return resolve({});
-                }, 3000);
-            });
-        },
-        render: function () {
-            return (
-                <div>
-                    <div>Content</div>
-                </div>
-            );
-        }
+function AsyncConfirmDemo() {
+    const [open, setOpen] = useState(false);
+
+    const save = () => new Promise(resolve => {
+        window.setTimeout(() => resolve(true), 1200);
     });
 
-    const [openConfirm, closeConfirm, ConfirmDialog] = useConfirmDialog();
+    return (
+        <div>
+            <Button onClick={() => setOpen(true)}>打开异步确认</Button>
+            <Dialog
+                title="异步保存"
+                toggle={open}
+                style={dialogStyle}
+                onConfirm={save}
+                onClosed={() => setOpen(false)}
+            >
+                <p>确认后按钮会进入 loading，Promise resolve 后关闭。</p>
+            </Dialog>
+        </div>
+    );
+}
 
-    const triggerOpenConfirm1 = function () {
-        openConfirm({
-            title: '是否确认激活这个应用 UPM ?',
-            message: '应用 UPM 激活后可调用已授权的数据资源，是否继续？',
-            confirmText: '删除ABC',
-            cancelText: '取消ABC',
-            icon: <span className="info-icon iconfont cuicon-calendar"></span>,
-            onConfirm: function () {
-                console.log('--- CONFIRMED UPM --- ');
-            },
-            onCancel: function () {
-                console.log('--- CANCEL UPM --- ');
-            }
-        });
-    };
+const asyncCode = `
+const save = () => new Promise(resolve => {
+    window.setTimeout(() => resolve(true), 1200);
+});
 
-    const triggerOpenConfirm2 = function () {
+<Dialog
+    title="异步保存"
+    toggle={open}
+    onConfirm={save}
+    onClosed={() => setOpen(false)}
+>
+    <p>保存内容</p>
+</Dialog>
+`;
+
+function PreventCloseDemo() {
+    const [open, setOpen] = useState(false);
+
+    const validate = () => new Promise(resolve => {
+        window.setTimeout(() => resolve(false), 1000);
+    });
+
+    return (
+        <div>
+            <Button onClick={() => setOpen(true)}>演示校验失败</Button>
+            <Dialog
+                title="提交校验"
+                toggle={open}
+                style={dialogStyle}
+                onConfirm={validate}
+                onClosed={() => setOpen(false)}
+            >
+                <p>确认回调 resolve(false)，因此对话框会保持打开；可点击取消关闭。</p>
+            </Dialog>
+        </div>
+    );
+}
+
+const preventCode = `
+const validate = () => new Promise(resolve => {
+    window.setTimeout(() => resolve(false), 1000);
+});
+
+<Dialog
+    toggle={open}
+    onConfirm={validate}
+    onClosed={() => setOpen(false)}
+>
+    <p>校验失败时保持打开</p>
+</Dialog>
+`;
+
+function HooksDemo() {
+    const dialogControls = useDialog({
+        title: 'Hook 对话框',
+        style: dialogStyle,
+        render: <p>useDialog 返回可直接放入 JSX 的 dialogNode。</p>
+    });
+    const confirmControls = useConfirmDialog();
+    const openDialog = dialogControls[0];
+    const dialogNode = dialogControls[2];
+    const openConfirm = confirmControls[0];
+    const confirmNode = confirmControls[2];
+
+    const askBeforeDelete = () => {
         openConfirm({
-            title: '是否确认激活这个应用 DataPlatform ?',
-            message: '应用 DataPlatform 激活后可调用已授权的数据资源，是否继续？',
-            onConfirm: function () {
-                console.log('--- CONFIRMED DataPlatform --- ');
-            }
+            title: '删除这条记录？',
+            message: '删除后无法恢复。',
+            confirmText: '删除',
+            cancelText: '保留',
+            onConfirm: () => true
         });
     };
 
     return (
         <div>
-            <Button onClick={open}>Open Dialog</Button>
-            <Button onClick={triggerOpenConfirm1}>Open ConfirmDialog</Button>
-            <Button onClick={triggerOpenConfirm2}>
-                Open Other ConfirmDialog With the sameInstance{' '}
+            <Button onClick={openDialog}>useDialog</Button>
+            <Button onClick={askBeforeDelete}>useConfirmDialog</Button>
+            {dialogNode}
+            {confirmNode}
+        </div>
+    );
+}
+
+const hooksCode = `
+const [openDialog, closeDialog, dialogNode] = useDialog({
+    title: 'Hook 对话框',
+    render: <p>对话框内容</p>
+});
+
+const [openConfirm, closeConfirm, confirmNode] = useConfirmDialog();
+
+openConfirm({
+    title: '删除这条记录？',
+    message: '删除后无法恢复。',
+    confirmText: '删除',
+    onConfirm: () => true
+});
+
+return <>{dialogNode}{confirmNode}</>;
+`;
+
+function StaticMethodsDemo() {
+    const [result, setResult] = useState('尚未操作');
+
+    const confirm = () => {
+        Dialog.confirm({
+            title: '发布当前版本？',
+            message: '确认后将进入发布流程。',
+            confirmText: '发布',
+            cancelText: '暂不'
+        })
+            .then(() => setResult('已确认发布'))
+            .catch(() => setResult('已取消'));
+    };
+
+    return (
+        <div>
+            <Button onClick={confirm}>Dialog.confirm</Button>
+            <Button onClick={() => Dialog.alert({ title: '提示', message: '内容已保存。' })}>
+                Dialog.alert
             </Button>
-            {Dialog}
-            {ConfirmDialog}
-        </div>
-    );
-};
-
-const Code4 = `
-import React, { useState } from 'react';
-import { useDialog, useConfirmDialog } from 'xhm-ui';
-
-const App = () => {
-    const [open, close, Dialog] = useDialog({
-        title: 'Basic',
-        toggle:false,
-        onConfirm: function () {
-            return new Promise(function (resolve) {
-                setTimeout(function () {
-                    return resolve({});
-                }, 3000);
-            });
-        },
-        render: function () {
-            return (
-                <div>
-                    <div>Content</div>
-                </div>
-            );
-        }
-    });
-
-    const [openConfirm, closeConfirm, ConfirmDialog] = useConfirmDialog();
-
-    const triggerOpenConfirm1 = function () {
-        openConfirm({
-            title: '是否确认激活这个应用 UPM ?',
-            message: '应用 UPM 激活后可调用已授权的数据资源，是否继续？',
-            confirmText:'删除',
-            cancelText:'取消',
-            icon: <span className="info-icon iconfont cuicon-calendar"></span>,
-            onConfirm: function () {
-                console.log('--- CONFIRMED UPM --- ');
-            }
-        });
-    };
-
-    const triggerOpenConfirm2 = function () {
-        openConfirm({
-            title: '是否确认激活这个应用 DataPlatform ?',
-            message: '应用 DataPlatform 激活后可调用已授权的数据资源，是否继续？',
-            onConfirm: function () {
-                console.log('--- CONFIRMED DataPlatform --- ');
-            }
-        });
-    };
-
-    return (
-        <div>
-            <Button onClick={open}>Open Dialog</Button>
-            <Button onClick={triggerOpenConfirm1}>Open ConfirmDialog</Button>
-            <Button onClick={triggerOpenConfirm2}>Open Other ConfirmDialog With the sameInstance </Button>
-            {Dialog}
-            {ConfirmDialog}
+            <span style={{ marginLeft: '12px' }}>{result}</span>
         </div>
     );
 }
 
-ReactDOM.render(<App />, mountNode);
+const staticCode = `
+Dialog.confirm({
+    title: '发布当前版本？',
+    message: '确认后将进入发布流程。',
+    confirmText: '发布',
+    cancelText: '暂不'
+})
+    .then(() => console.log('confirmed'))
+    .catch(() => console.log('cancelled'));
+
+Dialog.alert({ title: '提示', message: '内容已保存。' });
 `;
 
 export default [
     {
-        title: '基本',
-        component: <Demo1 />,
-        info: '第一个对话框, 如果回调不变，用useCallback提高性能',
-        codeTxt: Code1
+        title: '基本受控用法',
+        component: <BasicDemo />,
+        info: '外部状态负责打开，组件完成关闭后通过 onClosed 通知外部同步。',
+        codeTxt: basicCode
     },
     {
-        title: '异步关闭对话框',
-        component: <Demo2 />,
-        info: '回调函数需要返回Promsie实例',
-        codeTxt: Code2
+        title: '异步确认',
+        component: <AsyncConfirmDemo />,
+        info: 'onConfirm 返回 Promise 时，确认按钮会保持 loading，直到 Promise resolve。',
+        codeTxt: asyncCode
     },
     {
-        title: '异步阻止关闭对话框',
-        component: <Demo3 />,
-        info: '回调函数返回Promsie 且 resolve(false)时， 阻止关闭对话框。',
-        codeTxt: Code3
+        title: '阻止关闭',
+        component: <PreventCloseDemo />,
+        info: '回调返回 false 或 Promise.resolve(false) 时，组件恢复按钮状态并保持打开。',
+        codeTxt: preventCode
     },
     {
-        title: '使用hooks的方式',
-        component: <Demo4 />,
-        info: (
-            <pre>
-                {`参数详情见api, 传入的参数若需在特别的时机手动控制修改， 请定义相应的state并传入config
-[open, close, Dialog] = useDialog(config: {
-    title: string,
-    toggle: bool,
-    onCancel: func,
-    onClosed: func,
-    onConfirm: func,
-    confirmEnable: bool,
-    render: (node: ReactNode) => ReactNode,
-    className: string
-})
-
-[openConfirm, closeConfirm, DialogConfirm] = useConfirmDialog(config:{
-    title: string,
-    message: string,
-    toggle: bool,
-    onCancel: func,
-    onClosed: func,
-    onConfirm: func,
-    confirmEnable: bool,
-    className: string
-});
-考虑到Confirm Dialog使用场景多，需变动的内容少， 故提供 openConfirm(config:{
-    title: string,
-    message: string,
-    toggle: bool,
-    onCancel: func,
-    onClosed: func,
-    onConfirm: func,
-    confirmEnable: bool,
-    className: string
-})的方式， 在每次打开对话框时，通过传入新的配置动态改变对话框的内容，以复用同一个对话框实例
-            `}
-            </pre>
-        ),
-        codeTxt: Code4
+        title: 'Hooks 控制',
+        component: <HooksDemo />,
+        info: 'useDialog 适合局部复用；useConfirmDialog 支持在每次打开时覆盖确认内容。',
+        codeTxt: hooksCode
+    },
+    {
+        title: '命令式方法',
+        component: <StaticMethodsDemo />,
+        info: 'Dialog.confirm 返回 Promise；Dialog.alert 创建一个无 footer 的提醒框。',
+        codeTxt: staticCode
     }
 ];

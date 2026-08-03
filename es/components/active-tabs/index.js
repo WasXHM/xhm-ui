@@ -166,7 +166,7 @@ function ActiveTabs(_ref) {
   }, [children]); // eslint-disable-line
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-active-tabs"
+    className: "xhm-active-tabs"
   }, /*#__PURE__*/React.createElement("div", {
     className: "active-tabs-nav"
   }, /*#__PURE__*/React.createElement("div", {

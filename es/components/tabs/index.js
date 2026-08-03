@@ -63,7 +63,7 @@ class TabsRoot extends Component {
     let childrensCp = this.manageTabContentComponents();
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        "cc-tabs": true,
+        "xhm-tabs": true,
         [className]: className
       }),
       style: style

@@ -266,7 +266,7 @@ export function TreeComponentMaker(Service, NodeComponent) {
           display: this.props.search ? 'block' : 'none'
         }
       }, /*#__PURE__*/React.createElement("div", {
-        className: "cc-form-input-wrap"
+        className: "xhm-form-input-wrap"
       }, /*#__PURE__*/React.createElement("span", {
         className: "iconfont cuicon-search"
       }), /*#__PURE__*/React.createElement("input", {

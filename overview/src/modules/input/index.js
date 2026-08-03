@@ -9,20 +9,20 @@ import { Input, SearchInput, NumberInput, Textarea } from 'xhm-ui';
 const PropsInfoList = [
     {
         propsName: 'value',
-        desc: '输入值',
+        desc: '输入值。传入新值时会同步组件内部状态，推荐配合 onChange 受控使用。',
         instancetType: 'String',
-        codeExamples: ``
+        codeExamples: `''`
     },
     {
         propsName: 'placeholder',
-        desc: 'PlaceHolder',
+        desc: '输入为空时的提示文案。SearchInput 未传时使用内置搜索文案。',
         instancetType: 'String',
-        codeExamples: ``
+        codeExamples: `''`
     },
     {
         propsName: 'require',
-        desc: `标识是否必填`,
-        instancetType: 'Boolen',
+        desc: `是否启用非空校验。`,
+        instancetType: 'Boolean',
         codeExamples: `默认 false`
     },
     {
@@ -39,28 +39,57 @@ const PropsInfoList = [
     },
     {
         propsName: 'pattern',
-        desc: `正则匹配约定`,
-        instancetType: 'String 或 RegExp 对象',
-        codeExamples: ``
+        desc: `输入格式校验规则。字符串会被转换为 RegExp。`,
+        instancetType: 'String | RegExp',
+        codeExamples: `/^[a-z]+$/i`
     },
     {
         propsName: 'invalid',
-        desc: `主动控制invaild状态`,
+        desc: `从外部主动控制校验失败状态。`,
         instancetType: 'Boolean',
         codeExamples: ``
     },
     {
         propsName: 'invalidMsg',
-        desc: `主动控制invaild状态描述信息`,
+        desc: `必填校验或外部 invalid 状态的提示文案。`,
         instancetType: 'String',
         codeExamples: ``
     },
     {
+        propsName: 'patternInvalidMsg',
+        desc: 'pattern 或 NumberInput 数字格式校验失败时的提示文案。',
+        instancetType: 'String',
+        codeExamples: `'格式不符合'`
+    },
+    {
         propsName: 'disabled',
-        desc: 'Disable 状态',
-        instancetType: 'Boolen',
-        codeExamples: ``,
-        todo: true
+        desc: '禁用输入与变更事件。',
+        instancetType: 'Boolean',
+        codeExamples: `默认 false`
+    },
+    {
+        propsName: 'readonly',
+        desc: '将底层 input 设置为只读。',
+        instancetType: 'Boolean',
+        codeExamples: `默认 false`
+    },
+    {
+        propsName: 'type',
+        desc: '传给原生 input 的输入类型。需要数字格式校验时优先使用 NumberInput。',
+        instancetType: 'String',
+        codeExamples: `'text'`
+    },
+    {
+        propsName: 'size',
+        desc: '输入框尺寸类名。',
+        instancetType: 'String',
+        codeExamples: `'tiny' | undefined`
+    },
+    {
+        propsName: 'autoFocus',
+        desc: '组件挂载后聚焦底层输入框。',
+        instancetType: 'Boolean',
+        codeExamples: `默认 false`
     },
     {
         propsName: 'onEnter',
@@ -70,16 +99,34 @@ const PropsInfoList = [
     },
     {
         propsName: 'onChange',
-        desc: 'Change事件',
+        desc: '输入变化时触发，依次返回当前值和校验结果对象。',
         instancetType: 'Function',
         codeExamples: `function (value, invalidInfo) {}`
     },
     {
-        propsName: 'style',
-        desc: 'Style',
-        instancetType: 'Object',
-        codeExamples: `针对Input最外层DOM的InlineStyle定制`
+        propsName: 'onFocus / onBlur / onKeyPress',
+        desc: '透传底层输入框的焦点与键盘事件。',
+        instancetType: 'Function',
+        codeExamples: `event => {}`
     },
+    {
+        propsName: 'SearchInput.debounce',
+        desc: '开启后将 onChange 延迟约 400ms 触发。',
+        instancetType: 'Boolean',
+        codeExamples: `默认 false`
+    },
+    {
+        propsName: 'Textarea.maxLength',
+        desc: '除校验外还会在右下角展示当前字数与上限；Textarea 当前不完整继承 disabled、readonly。',
+        instancetType: 'Number',
+        codeExamples: `250`
+    },
+    {
+        propsName: 'style',
+        desc: '输入框最外层容器的行内样式。',
+        instancetType: 'Object',
+        codeExamples: `{ width: 240 }`
+    }
 ];
 
 const Demo1 = function (props) {
@@ -99,19 +146,19 @@ const RequireDemo = function (props) {
 };
 
 const ChangeDemo = function (props) {
+    const [value, setValue] = useState('');
+
     return (
         <div style={{ textAlign: 'center' }}>
             <div style={{ paddingBottom: '20px' }}>
                 <Input
                     placeholder="Input Something"
                     require
-                    onChange={value =>
-                        (document.getElementById('J_valueReceiver').innerHTML = value)
-                    }
+                    onChange={setValue}
                 ></Input>
             </div>
             <div>
-                Value: <span id="J_valueReceiver"></span>
+                Value: <span>{value || '—'}</span>
             </div>
         </div>
     );
@@ -189,34 +236,33 @@ const InvalidDemo = function (props) {
 };
 
 const EnterEventDemo = function (props) {
+    const [value, setValue] = useState('');
+
     return (
         <div style={{ textAlign: 'center' }}>
             <Input
-                debounce={true}
-                onEnter={value =>
-                    (document.getElementById('J_enterValueReceiver').innerHTML = value)
-                }
+                onEnter={setValue}
             ></Input>
             <div style={{ paddingBottom: '20px' }}></div>
             <div>
-                Value: <span id="J_enterValueReceiver"></span>
+                最近提交： <span>{value || '输入内容后按 Enter'}</span>
             </div>
         </div>
     );
 };
 
 const SearchInputDemo = function (props) {
+    const [value, setValue] = useState('');
+
     return (
         <div style={{ textAlign: 'center' }}>
             <SearchInput
                 debounce={true}
-                onChange={value =>
-                    (document.getElementById('J_searchValueReceiver').innerHTML = value)
-                }
+                onChange={setValue}
             ></SearchInput>
             <div style={{ paddingBottom: '20px' }}></div>
             <div>
-                Value: <span id="J_searchValueReceiver"></span>
+                Value: <span>{value || '—'}</span>
             </div>
         </div>
     );
@@ -261,15 +307,17 @@ const SampleList = [
         component: <ChangeDemo />,
         info: 'onChange 事件',
         codeTxt: `function (props) {
+        const [value, setValue] = useState('');
+
         return (<div style={{ textAlign: 'center' }}>
             <div style={{ paddingBottom: '20px' }}>
                 <Input
                     placeholder="Input Something"
                     require
-                    onChange={value => (document.getElementById('J_valueReceiver').innerHTML = value)}
+                    onChange={setValue}
                 ></Input>
             </div>
-            <div>Value: <span id="J_valueReceiver"></span></div>
+            <div>Value: <span>{value || '—'}</span></div>
         </div>)
     }`
     },
@@ -355,15 +403,17 @@ const SampleList = [
     {
         title: '搜索型输入框',
         component: <SearchInputDemo />,
-        info: '提供搜索输入框样式， 以及节流控制',
+        info: '提供搜索输入框样式；debounce 开启后，停止输入约 400ms 再触发 onChange。',
         codeTxt: `function (props) {
+        const [value, setValue] = useState('');
+
         return <div style={{ textAlign: 'center' }}>
             <SearchInput
                 debounce={true}
-                onChange={value => (document.getElementById('J_searchValueReceiver').innerHTML = value)}
+                onChange={setValue}
             ></SearchInput>
             <div style={{paddingBottom: '20px'}}></div>
-            <div>Value: <span id="J_searchValueReceiver"></span></div>
+            <div>Value: <span>{value || '—'}</span></div>
         </div>;
     }`
     },
@@ -373,17 +423,16 @@ const SampleList = [
         info: '触发Enter回车按键事件的快捷方法',
         codeTxt: `
         const EnterEventDemo = function (props) {
+            const [value, setValue] = useState('');
+
             return (
                 <div style={{ textAlign: 'center' }}>
                     <Input
-                        debounce={true}
-                        onEnter={value =>
-                            (document.getElementById('J_enterValueReceiver').innerHTML = value)
-                        }
+                        onEnter={setValue}
                     ></Input>
                     <div style={{ paddingBottom: '20px' }}></div>
                     <div>
-                        Value: <span id="J_enterValueReceiver"></span>
+                        最近提交： <span>{value || '输入内容后按 Enter'}</span>
                     </div>
                 </div>
             );
@@ -392,7 +441,7 @@ const SampleList = [
     {
         title: 'Textarea',
         component: <Textarea maxLength={250} style={{ width: "400px", height: "120px" }} placeholder={'最多250个字符，支持中英文、数字及符号'} />,
-        info: 'Textarea 组件继承自Input， 所以Input的属性功能都可用',
+        info: 'Textarea 复用 Input 的校验逻辑并展示字数；当前底层 textarea 尚未完整接入 disabled 与 readonly。',
         codeTxt: `<Textarea maxLength={250} style={{ width: "400px", height: "120px" }} placeholder={'最多250个字符，支持中英文、数字及符号'} />`
     }
 ];
@@ -402,7 +451,7 @@ export default class InputDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Input -- CCUI 输入框 组件';
+        this.DemoTitle = 'Input 输入框';
 
         this.SampleList = SampleList;
     }
@@ -415,7 +464,8 @@ export default class InputDemoPage extends DemoPage {
     renderPageComments() {
         return (
             <div>
-                <div>Input 组件 输入框</div>
+                <p>Input 组件族覆盖普通文本、搜索、数字和多行输入，并统一提供长度、必填与正则校验。</p>
+                <p>onChange 会同时返回值与校验信息；表单场景可直接交给 Form 聚合。</p>
             </div>
         );
     }

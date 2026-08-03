@@ -39,13 +39,13 @@ export default function TransferBox (props) {
     }, [ options ]);
 
     return (
-        <div className="cc-transfer-box" style={props.style}>
-            <div className="cc-transfer-left">
+        <div className="xhm-transfer-box" style={props.style}>
+            <div className="xhm-transfer-left">
                 { (props.searchAble !== false) &&
                     <div style={{ margin: "8px" }}>
                         <SearchInput style={{ width: "100%" }} value={keyword} onChange={setKeyword} placeholder="搜索"/>
                     </div> }
-                <div className="cc-transfer-options-container">
+                <div className="xhm-transfer-options-container">
                 {
                     managedOptions.map(opt => (
                         <Fragment key={opt.id}>
@@ -62,10 +62,10 @@ export default function TransferBox (props) {
                 }
                 </div>
             </div>
-            <div className="cc-transfer-split"></div>
-            <div className="cc-transfer-right">
+            <div className="xhm-transfer-split"></div>
+            <div className="xhm-transfer-right">
                 <div style={{ margin: "8px", color: "#919da3" }}>已选内容</div>
-                <div className="cc-transfer-options-container">
+                <div className="xhm-transfer-options-container">
                 {
                     managedOptions.map(opt => (
                         <Fragment key={opt.id}>

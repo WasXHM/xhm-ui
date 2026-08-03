@@ -7,68 +7,89 @@ import { Form, Button, Radiobox, RadioboxGroup } from 'xhm-ui';
 const PropsInfoList = [
     {
         propsName: 'selected',
-        desc: '是否选中',
+        desc: '单个 Radiobox 的选中状态；传入新值时会同步内部状态。',
         instancetType: 'Boolean',
-        codeExamples: ``
+        codeExamples: `默认 false`
     },
     {
         propsName: 'disabled',
-        desc: '禁用状态',
+        desc: '禁用点击选择。',
         instancetType: 'Boolean',
-        codeExamples: ``
+        codeExamples: `默认 false`
     },
     {
         propsName: 'value',
-        desc: `选择值内容, 可配合RadioboxGroup使用`,
+        desc: `选项值，由 RadioboxGroup 或 Form 收集。`,
         instancetType: 'Any',
-        codeExamples: ``
+        codeExamples: `'design'`
     },
     {
-        propsName: 'onChange',
-        desc: 'Change事件, 传入参数为当前是否选中',
+        propsName: 'onSelect',
+        desc: '单项从未选中变为选中后触发，不传参数；已选中时再次点击不会触发。',
         instancetType: 'Function',
-        codeExamples: `function (selectedDateTime) {}`
+        codeExamples: `() => {}`
+    },
+    {
+        propsName: 'children',
+        desc: '单选项标签内容。',
+        instancetType: 'ReactNode',
+        codeExamples: `'交互设计'`
+    },
+    {
+        propsName: 'RadioboxGroup.value',
+        desc: '当前选中的子项 value。',
+        instancetType: 'Any',
+        codeExamples: `'design'`
+    },
+    {
+        propsName: 'RadioboxGroup.onChange',
+        desc: '选择新的子项时触发，参数为该子项 value。',
+        instancetType: 'Function',
+        codeExamples: `value => {}`
+    },
+    {
+        propsName: 'RadioboxGroup.children',
+        desc: 'Radiobox 子项，可穿插布局节点；每项应提供唯一 value。',
+        instancetType: 'ReactNode',
+        codeExamples: `<Radiobox value="design">设计</Radiobox>`
+    },
+    {
+        propsName: 'RadioboxGroup.style',
+        desc: '分组最外层容器的行内样式。',
+        instancetType: 'Object',
+        codeExamples: `{ display: 'flex', gap: 12 }`
     }
 ];
 
 const Demo = function (props) {
-    let [selected, setSelected] = useState(true);
+    let [selected, setSelected] = useState(false);
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Radiobox
                 selected={selected}
-                onSelect={function () {
-                    setSelected(true);
-                }}
+                onSelect={() => setSelected(true)}
             >
-                SomeThingInner
+                启用自动保存
             </Radiobox>
-            <Button
-                onClick={function () {
-                    setSelected(!selected);
-                }}
-            >
-                ChangeFromOutSide
-            </Button>
+            <div className="docs-demo-row">
+                <Button disabled={!selected} onClick={() => setSelected(false)}>外部重置</Button>
+                <span className="docs-demo-output">selected: {String(selected)}</span>
+            </div>
         </div>
     );
 };
 
 const WithForm = function (props) {
-    let [selected, setSelected] = useState();
     let [formData, setFormData] = useState();
 
     return (
         <div>
             <div>
                 <Form
-                    onChange={function (data) {
-                        console.log(data);
-                        setFormData(data);
-                    }}
+                    onChange={setFormData}
                 >
                     <Radiobox name="dYLM" value={'doYouLoveMe'}>
-                        Do You Love Me
+                        接收版本更新通知
                     </Radiobox>
                 </Form>
             </div>
@@ -78,48 +99,38 @@ const WithForm = function (props) {
 };
 
 const RadioboxGroupDemo = function (props) {
-    let [value, setValue] = useState();
-    let [flag, setFlag] = useState();
+    let [value, setValue] = useState('design');
 
     return (
-        <div>
-            <Form
-                onChange={function (data) {
-                    console.log(data);
-                    // setFormData(data);
-                }}
+        <div className="docs-demo-stack">
+            <RadioboxGroup
+                value={value}
+                onChange={setValue}
+                style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}
             >
-                <RadioboxGroup
-                    value={value}
-                    onChange={function (newValue) {
-                        setValue(newValue);
-                    }}
-                >
-                    <Radiobox value="ID Mapping规则">ID Mapping规则</Radiobox>
-                    <Radiobox value="强账号规则">强账号规则</Radiobox>
-                </RadioboxGroup>
-            </Form>
-
-            <div>{value}</div>
-            <div>
-                <span onClick={setFlag}>FORCE UPDATE</span>
-            </div>
+                <Radiobox value="design">交互设计</Radiobox>
+                <Radiobox value="develop">组件开发</Radiobox>
+                <Radiobox value="archived" disabled>已归档</Radiobox>
+            </RadioboxGroup>
+            <div className="docs-demo-output">当前值：{value}</div>
         </div>
     );
 };
 
 const SampleList = [
     {
-        title: '默认 一个Radiobox',
+        title: '独立单选项',
         component: <Demo />,
-        info: '单独存在的一个 Radiobox 选中行为无法通过自身点击功能逆转。 但selected 属性本身支持双向绑定， 可外部传入新值控制。 如果希望通过自身点击逆转， 推荐使用 Checkbox ',
+        info: '独立 Radiobox 点击后只会进入选中状态，不会自行取消；示例通过外部按钮回写 selected=false。可逆的布尔选择应使用 Checkbox。',
         codeTxt: `
 function (props) {
-    let [selected, setSelected] = useState(true);
+    const [selected, setSelected] = useState(false);
     return (
         <div>
-            <Radiobox selected={selected} onSelect={function () { setSelected(true); }}>SomeThingInner</Radiobox>
-            <Button onClick={function () { setSelected(!selected) }}>ChangeFromOutSide</Button>
+            <Radiobox selected={selected} onSelect={() => setSelected(true)}>
+                启用自动保存
+            </Radiobox>
+            <Button onClick={() => setSelected(false)}>外部重置</Button>
         </div>
     );
 }
@@ -128,13 +139,20 @@ function (props) {
     {
         title: '配合 Form 使用',
         component: <WithForm />,
-        info: ''
+        info: '设置 name 与 value 后，Form 会收集单项被选中的值。',
+        codeTxt: `<Form onChange={setFormData}>
+    <Radiobox name="notice" value="enabled">接收版本更新通知</Radiobox>
+</Form>`
     },
     {
         title: 'RadioboxGroup',
         component: <RadioboxGroupDemo />,
-        info: '',
-        codeTxt: ``
+        info: '分组内选项互斥；value 与 onChange 组成受控状态，disabled 子项不会响应点击。',
+        codeTxt: `<RadioboxGroup value={value} onChange={setValue}>
+    <Radiobox value="design">交互设计</Radiobox>
+    <Radiobox value="develop">组件开发</Radiobox>
+    <Radiobox value="archived" disabled>已归档</Radiobox>
+</RadioboxGroup>`
     }
 ];
 
@@ -143,7 +161,7 @@ export default class RadioboxDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Radiobox -- CCUI 单选圆圈';
+        this.DemoTitle = 'Radiobox 单选框';
 
         this.SampleList = SampleList;
     }
@@ -151,12 +169,8 @@ export default class RadioboxDemoPage extends DemoPage {
     renderPageComments() {
         return (
             <div>
-                <div>Radiobox 单选小圆圈</div>
-                <div>
-                    绝大部分场景下 Radiobox 需要按分组提供， 分组中的 Radiobox 选中状态互斥。
-                    单独存在 或 分组中只存在一个 的 Radiobox 比较少见， 因为不存在其他选项，
-                    无法触发互斥交互， 故而选中行为不可逆。
-                </div>
+                <p>Radiobox 用于互斥选择；大多数场景应由 RadioboxGroup 统一管理当前值。</p>
+                <p>独立使用时只能从未选中变为选中，若需要开关式交互，请改用 Checkbox。</p>
             </div>
         );
     }

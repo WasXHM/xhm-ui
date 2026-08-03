@@ -39,7 +39,7 @@ class DTNav extends Component {
     render() {
         this.children = this.generateChildrenEles();
 
-        return <div className="cc-nav">{this.children}</div>;
+        return <div className="xhm-nav">{this.children}</div>;
     }
 }
 
@@ -94,7 +94,7 @@ const CPNav = function (props) {
         activeId: props.activeId
     });
 
-    return <div className="cc-nav">{children}</div>;
+    return <div className="xhm-nav">{children}</div>;
 };
 
 CPNav.propTypes = {
@@ -137,9 +137,9 @@ export class DTItem extends Component {
         });
 
         return (
-            <div className="cc-nav-item">
-                <div className={'cc-nav-item-content' + (this.state.isActive ? ' active' : '')}>
-                    <div className="cc-nav-item-title">{this.state.name}</div>
+            <div className="xhm-nav-item">
+                <div className={'xhm-nav-item-content' + (this.state.isActive ? ' active' : '')}>
+                    <div className="xhm-nav-item-title">{this.state.name}</div>
                 </div>
                 <SubNav>{this.children}</SubNav>
             </div>
@@ -183,16 +183,16 @@ const CPItem = function (props) {
     let isActive = props.isActive || (props.activeId && props.activeId === props.id);
 
     return (
-        <div className="cc-nav-item">
+        <div className="xhm-nav-item">
             <div
                 className={
-                    'cc-nav-item-content' +
+                    'xhm-nav-item-content' +
                     (isActive ? ' active' : '') +
                     (props.disabled ? ' disabled' : '')
                 }
                 onClick={clickFunc}
             >
-                <div className="cc-nav-item-title">{props.name}</div>
+                <div className="xhm-nav-item-title">{props.name}</div>
             </div>
             {children}
         </div>
@@ -221,7 +221,7 @@ const SubNav = function (props) {
         activeId: props.activeId
     });
 
-    return <div className="cc-sub-nav-container">{children}</div>;
+    return <div className="xhm-sub-nav-container">{children}</div>;
 };
 
 SubNav.propTypes = {

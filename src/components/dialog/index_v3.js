@@ -121,30 +121,30 @@ const Dialog = props => {
     const modelContainer = (
         <div
             id={dialogModalContainerId}
-            className={classes({ 'cc-dialog-model': true, [props.modelClassName]: !!props.modelClassName, active: toggle })}
+            className={classes({ 'xhm-dialog-model': true, [props.modelClassName]: !!props.modelClassName, active: toggle })}
             style={{ zIndex: zIndex }}
         >
             {toggle && (
-                <div id={dialogId} className={classes({ 'cc-dialog': true, [className]: !!className })} style={Object.assign({}, props.style, { })}>
+                <div id={dialogId} className={classes({ 'xhm-dialog': true, [className]: !!className })} style={Object.assign({}, props.style, { })}>
                     {!hideTitleBar && props.title && (
                         <div
                             className={classes({
-                                'cc-dialog-header': true,
+                                'xhm-dialog-header': true,
                                 'hide-bar-line': hideBarLine
                             })}
                         >
                             <span>{title}</span>
                             <span
-                                className="cc-dialog-header-close-icon iconfont cuicon-cancel"
+                                className="xhm-dialog-header-close-icon iconfont cuicon-cancel"
                                 onClick={dialogCancel}
                             ></span>
                         </div>
                     )}
-                    <div className="cc-dialog-content">{children}</div>
+                    <div className="xhm-dialog-content">{children}</div>
                     {!hideFooter && (
                         <div
                             className={classes({
-                                'cc-dialog-footer': true,
+                                'xhm-dialog-footer': true,
                                 'with-header': title,
                                 'hide-bar-line': hideBarLine
                             })}
@@ -206,9 +206,9 @@ export const useConfirmDialog = function (props = {}) {
     let renderContent = confirmData.render || function () {
         let iconName = iconClassName || 'cuicon-Warning32';
         return (
-            <div className="cc-confirm-dialog-content">
+            <div className="xhm-confirm-dialog-content">
                 {title && (
-                    <div className="cc-confirm-dialog-title">
+                    <div className="xhm-confirm-dialog-title">
                         {icon ? (
                             icon
                         ) : (
@@ -217,7 +217,7 @@ export const useConfirmDialog = function (props = {}) {
                         {title}
                     </div>
                 )}
-                {message && <div className="cc-confirm-dialog-message">{message}</div>}
+                {message && <div className="xhm-confirm-dialog-message">{message}</div>}
             </div>
         );
     };
@@ -227,7 +227,7 @@ export const useConfirmDialog = function (props = {}) {
         confirmText,
         hideTitleBar: true,
         hideBarLine: true,
-        className: 'cc-confirm-dialog',
+        className: 'xhm-confirm-dialog',
         ...confirmData,
         render: renderContent
     });
@@ -269,9 +269,9 @@ Dialog.confirm = function (props = {}) {
     let renderContent = RenderContent ? (
         typeof RenderContent === 'function' ? <RenderContent /> : RenderContent
     ) : (
-        <div className="cc-confirm-dialog-content">
+        <div className="xhm-confirm-dialog-content">
             {title && (
-                <div className="cc-confirm-dialog-title">
+                <div className="xhm-confirm-dialog-title">
                     {icon ? (
                         icon
                     ) : (
@@ -280,13 +280,13 @@ Dialog.confirm = function (props = {}) {
                     {title}
                 </div>
             )}
-            {message && <div className="cc-confirm-dialog-message">{message}</div>}
+            {message && <div className="xhm-confirm-dialog-message">{message}</div>}
         </div>
     );
 
     let dialog = (
         <Dialog
-            className='cc-confirm-dialog'
+            className='xhm-confirm-dialog'
             hideTitleBar
             hideBarLine
             {...confirmProps}
@@ -320,14 +320,14 @@ Dialog.alert = function (props) {
     let renderContent = RenderContent ? (
         typeof RenderContent === 'function' ? <RenderContent /> : RenderContent
     ) : (
-        <div className="cc-confirm-dialog-content">
-            {alertProps.message && <div className="cc-confirm-dialog-message">{alertProps.message}</div>}
+        <div className="xhm-confirm-dialog-content">
+            {alertProps.message && <div className="xhm-confirm-dialog-message">{alertProps.message}</div>}
         </div>
     );
 
     let dialog = (
         <Dialog
-            className='cc-confirm-dialog'
+            className='xhm-confirm-dialog'
             hideFooter
             {...alertProps}
         >

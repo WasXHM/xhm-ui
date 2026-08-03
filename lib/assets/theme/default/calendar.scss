@@ -1,13 +1,13 @@
 @import './variables.scss';
 
-.cc-calendar {
+.xhm-calendar {
     min-width: 248px;
     width: 100%;
     max-width: 330px;
     background: #fefefe;
     box-shadow: 0px 0px 5px 0px #c5cfd8;
 
-    .cc-calendar-header {
+    .xhm-calendar-header {
         width: 100%;
         font-size: 12px;
         font-family: HelveticaNeue, HelveticaNeue-Medium;
@@ -20,16 +20,16 @@
         border-bottom: 1px solid #e0e0e0;
         position: relative;
 
-        .cc-calendar-header-year-label {
+        .xhm-calendar-header-year-label {
             margin-right: 4px;
         }
-        .cc-calendar-header-year-label,
-        .cc-calendar-header-month-label {
+        .xhm-calendar-header-year-label,
+        .xhm-calendar-header-month-label {
             display: inline-block;
             cursor: default;
         }
-        .cc-calendar-header-year-label:hover,
-        .cc-calendar-header-month-label:hover {
+        .xhm-calendar-header-year-label:hover,
+        .xhm-calendar-header-month-label:hover {
             color: $primary-color;
         }
 
@@ -56,17 +56,17 @@
             right: 40px;
         }
     }
-    .cc-calendar-day-container {
+    .xhm-calendar-day-container {
         // width: 100%;
         padding: 8px 10px;
         overflow: hidden;
     }
 
-    .cc-calendar-date-week-row {
+    .xhm-calendar-date-week-row {
         // width: 100%;
         margin: 0 -0.9;
         font-size: 0;
-        .cc-calendar-date-day-piece {
+        .xhm-calendar-date-day-piece {
             font-size: 12px;
             display: inline-block;
             vertical-align: middle;
@@ -77,28 +77,28 @@
             cursor: default;
             position: relative;
         }
-        .cc-calendar-date-day-piece.week-label {
+        .xhm-calendar-date-day-piece.week-label {
             font-weight: 600;
         }
-        .cc-calendar-date-day-piece:not(.week-label):not(.selected):not(.disabled):hover .date-number-wrap {
+        .xhm-calendar-date-day-piece:not(.week-label):not(.selected):not(.disabled):hover .date-number-wrap {
             background: $primary-color-60;
             color: $primary-color;
         }
-        .cc-calendar-date-day-piece.is-today .date-number-wrap {
+        .xhm-calendar-date-day-piece.is-today .date-number-wrap {
             border: 1px solid $primary-color;
             border-radius: 2px;
             color: $primary-color;
         }
-        .cc-calendar-date-day-piece.current.selected .date-number-wrap {
+        .xhm-calendar-date-day-piece.current.selected .date-number-wrap {
             background: $primary-color;
             color: #fff;
             border: 1px solid $primary-color;
         }
-        .cc-calendar-date-day-piece.not-current .date-number-wrap {
+        .xhm-calendar-date-day-piece.not-current .date-number-wrap {
             color: #d0d4d7;
         }
 
-        .cc-calendar-date-day-piece.disabled .date-number-wrap {
+        .xhm-calendar-date-day-piece.disabled .date-number-wrap {
             // color: #d0d4d7;
             // background: $primary-color;
             opacity: 0.6;
@@ -114,8 +114,8 @@
             width: 20px;
         }
 
-        .cc-calendar-date-day-piece.current.covered {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current.covered {
+            .xhm-calendar-date-day-piece-rect {
                 display: block;
                 position: absolute;
                 top: 2px;
@@ -126,19 +126,19 @@
                 background: rgba(43, 149, 179, 0.06);
             }
         }
-        .cc-calendar-date-day-piece.current:first-child.covered {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current:first-child.covered {
+            .xhm-calendar-date-day-piece-rect {
                 left: 15%;
             }
         }
-        .cc-calendar-date-day-piece.current:last-child.covered {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current:last-child.covered {
+            .xhm-calendar-date-day-piece-rect {
                 right: 15%;
             }
         }
 
-        .cc-calendar-date-day-piece.current.hover-covered {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current.hover-covered {
+            .xhm-calendar-date-day-piece-rect {
                 display: block;
                 position: absolute;
                 top: 2px;
@@ -153,50 +153,50 @@
                 border-bottom-width: 1px;
             }
         }
-        .cc-calendar-date-day-piece.current.covered.start {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current.covered.start {
+            .xhm-calendar-date-day-piece-rect {
                 left: 15%;
             }
         }
-        .cc-calendar-date-day-piece.current.covered.end {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current.covered.end {
+            .xhm-calendar-date-day-piece-rect {
                 right: 15%;
             }
         }
-        .cc-calendar-date-day-piece.current:first-child.hover-covered {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current:first-child.hover-covered {
+            .xhm-calendar-date-day-piece-rect {
                 left: 15%;
                 border-left-width: 1px;
             }
         }
-        .cc-calendar-date-day-piece.current:last-child.hover-covered {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current:last-child.hover-covered {
+            .xhm-calendar-date-day-piece-rect {
                 right: 15%;
                 border-right-width: 1px;
             }
         }
-        .cc-calendar-date-day-piece.current.hover-covered.hover-end {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current.hover-covered.hover-end {
+            .xhm-calendar-date-day-piece-rect {
                 right: 15%;
                 border-right-width: 1px;
             }
         }
-        .cc-calendar-date-day-piece.current.hover-covered.hover-start {
-            .cc-calendar-date-day-piece-rect {
+        .xhm-calendar-date-day-piece.current.hover-covered.hover-start {
+            .xhm-calendar-date-day-piece-rect {
                 left: 15%;
                 border-left-width: 1px;
             }
         }
     }
 
-    .cc-calendar-month-container {
+    .xhm-calendar-month-container {
         // width: 100%;
         padding: 8px 10px;
         overflow: hidden;
     }
-    .cc-calendar-date-month-row {
+    .xhm-calendar-date-month-row {
         font-size: 0;
-        .cc-calendar-date-month-piece {
+        .xhm-calendar-date-month-piece {
             font-size: 12px;
             width: 25%;
             display: inline-block;
@@ -217,22 +217,22 @@
             width: 44px;
         }
 
-        .cc-calendar-date-month-piece:not(.selected):hover .month-label-wrap {
+        .xhm-calendar-date-month-piece:not(.selected):hover .month-label-wrap {
             background: rgba(43, 149, 179, 0.06);
             color: $primary-color;
         }
-        .cc-calendar-date-month-piece.selected .month-label-wrap {
+        .xhm-calendar-date-month-piece.selected .month-label-wrap {
             background: $primary-color;
             color: #fff;
         }
     }
 
-    .cc-calendar-footer {
+    .xhm-calendar-footer {
         padding: 7px;
         text-align: center;
         border-top: 1px solid #e0e0e0;
     }
-    .cc-calendar-today-btn {
+    .xhm-calendar-today-btn {
         color: $primary-color;
         cursor: default;
         font-size: 12px;

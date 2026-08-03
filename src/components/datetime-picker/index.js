@@ -223,11 +223,11 @@ export default class DateTimePicker extends DatePicker {
         // console.log('max: ', maxTime);
 
         return (
-            <div className="cc-date-picker cc-datetime-picker" onClick={this.inputClick}>
+            <div className="xhm-date-picker xhm-datetime-picker" onClick={this.inputClick}>
                 <DropDown visible={this.state.calendarVisible} trigger={[]}>
                     <div
                         className={
-                            'cc-form-input-wrap' +
+                            'xhm-form-input-wrap' +
                             (this.state.valueVailded ? '' : ' invalid') +
                             (this.state.focus || this.state.calendarVisible ? ' focus' : '')
                         }
@@ -242,26 +242,26 @@ export default class DateTimePicker extends DatePicker {
                         ></input>
                         <span className="iconfont cuicon-calendar date-icon"></span>
                         {this.props.require && this.state.valueEmpty && (
-                            <div className="cc-invalid-msg">Should Not Be Empty !!</div>
+                            <div className="xhm-invalid-msg">Should Not Be Empty !!</div>
                         )}
                     </div>
                     <div
                         className={
-                            'cc-date-picker-drop-panel' +
+                            'xhm-date-picker-drop-panel' +
                             (this.state.calendarVisible ? ' visible' : '')
                         }
                     >
-                        <div className={"cc-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount}>
+                        <div className={"xhm-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount}>
                             <Calendar value={this.state.dateValue} onChange={this.selectDate} max={this.state.maxDate} min={this.state.minDate} />
                             <Timer value={this.state.timeValue} mode={this.state.timeMode} onChange={this.selectTime} max={maxTime} min={minTime} />
                         </div>
-                        <div className="cc-datetime-picker-drops-footer">
-                            { this.props.nowBtn !== false && <span className="cc-datetime-now-btn" onClick={e => this.setCurrent(e)}>
+                        <div className="xhm-datetime-picker-drops-footer">
+                            { this.props.nowBtn !== false && <span className="xhm-datetime-now-btn" onClick={e => this.setCurrent(e)}>
                                 <Tw>NOW</Tw>
                             </span> }
                             <span
                                 className={classes({
-                                    'cc-datetime-submit-btn': true,
+                                    'xhm-datetime-submit-btn': true,
                                     disabled: !(this.state.dateValue && this.state.timeValue) || (this.checkDateIsDisabled(this.state.dateValue + ' ' + this.state.timeValue))
                                 })}
                                 onClick={e => this.selectDateTime(e)}

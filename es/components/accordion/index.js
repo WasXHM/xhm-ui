@@ -42,10 +42,10 @@ function Accordion(props) {
     return React.Children.toArray(children).filter(childEle => (childEle === null || childEle === void 0 ? void 0 : childEle.type) === AccordionItem);
   };
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-accordion"
+    className: "xhm-accordion"
   }, filterChildren().map((childEle, idx) => /*#__PURE__*/React.createElement("div", {
     key: idx,
-    className: classNames('cc-accordion-item-wrap', {
+    className: classNames('xhm-accordion-item-wrap', {
       active: checkIsActive(idx)
     }),
     onClick: e => clickAccordion(e, idx)

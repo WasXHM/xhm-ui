@@ -46,7 +46,7 @@ const Button = props => {
     }
     return result;
   }, [disabled, loading, onClick]);
-  const classes = classNames('cc-btn', ['tiny', 'large'].includes(size) ? `size-${size}` : null, ['primary', 'cancel', 'text'].includes(type) ? `type-${type}` : null, {
+  const classes = classNames('xhm-btn', ['tiny', 'large'].includes(size) ? `size-${size}` : null, ['primary', 'cancel', 'text'].includes(type) ? `type-${type}` : null, {
     disabled,
     loading: stateLoading
   }, className);
@@ -56,7 +56,7 @@ const Button = props => {
   }), loading ? /*#__PURE__*/React.createElement("div", {
     className: "iconfont cuicon-loadingOuter"
   }) : null, icon ? /*#__PURE__*/React.createElement("span", {
-    className: `cc-btn-left-icon iconfont cuicon-${icon}`
+    className: `xhm-btn-left-icon iconfont cuicon-${icon}`
   }) : null, /*#__PURE__*/React.createElement("span", {
     className: "label"
   }, children));

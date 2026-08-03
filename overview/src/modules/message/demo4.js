@@ -1,48 +1,14 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React from 'react';
 
 import { Button, Message } from 'xhm-ui';
 
-export default function () {
+export default function MessageStaticDemo() {
     return (
         <div style={{ padding: '10px' }}>
-            <Button onClick={() => Message.alert('COMMON ALERT...')}>ALERT</Button>
-            <Button onClick={() => Message.success('SUCCESS ALERT...')}>SUCCESS</Button>
-            <Button onClick={() => Message.warn('WARN ALERT...')}>WARN</Button>
-            <Button onClick={() => Message.error('ERROR ALERT...')}>ERROR</Button>
+            <Button onClick={() => Message.alert('普通提示')}>普通</Button>
+            <Button onClick={() => Message.success('保存成功')}>成功</Button>
+            <Button onClick={() => Message.warn('请检查输入')}>警告</Button>
+            <Button onClick={() => Message.error('保存失败')}>错误</Button>
         </div>
     );
 }
-//
-// export default class Lzf extends Component {
-//     constructor(props) {
-//         super(props);
-//
-//         this.state = {
-//             toggleSuccess: false,
-//             toggleWarn: false,
-//             toggleError: false
-//         };
-//     }
-//
-//     render() {
-//         return (
-//             <div style={{ padding: '10px' }}>
-//                 <Button onClick={() => this.setState({ toggleSuccess: true })}>SUCCESS</Button>
-//                 <Button onClick={() => this.setState({ toggleWarn: true })}>WARN</Button>
-//                 <Button onClick={() => this.setState({ toggleError: true })}>ERROR</Button>
-//
-//                 <Message toggle={this.state.toggleSuccess} displayTime={10000} type="success" onClosed={() => this.setState({ toggleSuccess: false })}>
-//                     <div style={{ height: "300px" }}>SUCCESS...</div>
-//                 </Message>
-//                 <Message toggle={this.state.toggleWarn} displayTime={10000} type="warn" onClosed={() => this.setState({ toggleWarn: false })}>
-//                     <div>WARN...</div>
-//                 </Message>
-//                 <Message toggle={this.state.toggleError} displayTime={10000} type="error" onClosed={() => this.setState({ toggleError: false })}>
-//                     <div>ERROR...</div>
-//                 </Message>
-//             </div>
-//         );
-//     }
-// }

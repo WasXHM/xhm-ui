@@ -175,17 +175,17 @@ class DatePicker extends Component {
 
     render() {
         return (
-            <div className={classes({ "cc-date-picker": true, "disabled": this.props.disabled })} style={this.state.style}>
+            <div className={classes({ "xhm-date-picker": true, "disabled": this.props.disabled })} style={this.state.style}>
                 <DropDown visible={this.state.calendarVisible} disabled={this.props.disabled} trigger={['click']} onVisibleChange={visible => this.setState({ calendarVisible: !!visible })}>
                     <div
                         className={
-                            'cc-form-input-wrap' +
+                            'xhm-form-input-wrap' +
                             (this.state.valueVailded ? '' : ' invalid') +
                             (this.state.focus || this.state.calendarVisible ? ' focus' : '')
                         }
                     >
                         <input
-                            type="text" className="cc-date-picker-input"
+                            type="text" className="xhm-date-picker-input"
                             placeholder={this.state.placeholder}
                             value={this.state.value || ''}
                             onChange={this.valueChange}
@@ -196,14 +196,14 @@ class DatePicker extends Component {
                         <Tooltip mode="auto"><div>{this.state.value}</div></Tooltip>
                         <span className="iconfont cuicon-calendar date-icon"></span>
                         {this.props.require && this.state.valueEmpty && (
-                            <div className="cc-invalid-msg">Should Not Be Empty !!</div>
+                            <div className="xhm-invalid-msg">Should Not Be Empty !!</div>
                         )}
 
                     </div>
 
                     <div
                         className={
-                            'cc-date-picker-drop-panel' +
+                            'xhm-date-picker-drop-panel' +
                             (this.state.calendarVisible ? ' visible' : '')
                         }
                     >

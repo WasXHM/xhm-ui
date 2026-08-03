@@ -25,24 +25,24 @@ class Steps extends Component {
   }
   render() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-steps"
+      className: "xhm-steps"
     }, this.props.stepDataList.map((item, index) => {
       return /*#__PURE__*/React.createElement("div", {
         key: index,
-        className: (index !== this.state.arrowFlag ? 'cc-step-wrap' : '') + (index === this.state.arrowFlag ? 'cc-step-arrow' : ''),
+        className: (index !== this.state.arrowFlag ? 'xhm-step-wrap' : '') + (index === this.state.arrowFlag ? 'xhm-step-arrow' : ''),
         style: {
           width: index !== this.state.arrowFlag ? this.widthCalculter() + '%' : this.state.arrowLengthPer + '%'
         }
       }, /*#__PURE__*/React.createElement("div", {
-        className: `cc-step ${index + 1 === this.state.currentStepId ? 'current' : ''} ${index + 1 < this.state.currentStepId ? 'finished' : ''} ${index + 1 > this.state.currentStepId ? 'behind' : ''}`
+        className: `xhm-step ${index + 1 === this.state.currentStepId ? 'current' : ''} ${index + 1 < this.state.currentStepId ? 'finished' : ''} ${index + 1 > this.state.currentStepId ? 'behind' : ''}`
       }, index + 1 < this.state.currentStepId ? /*#__PURE__*/React.createElement("span", {
-        className: "cc-step-num"
+        className: "xhm-step-num"
       }, ' ', /*#__PURE__*/React.createElement("i", {
         className: "iconfont cuicon-Submission"
       })) : /*#__PURE__*/React.createElement("span", {
-        className: "cc-step-num"
+        className: "xhm-step-num"
       }, index + 1), /*#__PURE__*/React.createElement("span", {
-        className: "cc-step-name"
+        className: "xhm-step-name"
       }, item.name)));
     }));
   }

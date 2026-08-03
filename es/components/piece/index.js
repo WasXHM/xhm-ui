@@ -15,11 +15,11 @@ const Piece = function (props) {
   return /*#__PURE__*/React.createElement("span", _extends({
     className: classes({
       [className]: true,
-      'cc-piece': true,
+      'xhm-piece': true,
       "with-delete-icon": !!onDelete
     })
   }, reset), children, onDelete && /*#__PURE__*/React.createElement("span", {
-    className: "cc-piece-delete",
+    className: "xhm-piece-delete",
     onClick: onDelete
   }, /*#__PURE__*/React.createElement("span", {
     className: "iconfont cuicon-cancel"
@@ -76,7 +76,7 @@ export const PieceList = function (props) {
     setAddMode(false);
   };
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-piece-list"
+    className: "xhm-piece-list"
   }, pieceOptions && pieceOptions.length > 0 && pieceOptions.map(opt => /*#__PURE__*/React.createElement(Piece, {
     key: opt.id,
     onDelete: deleteAble ? function () {

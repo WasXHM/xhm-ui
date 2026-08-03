@@ -138,7 +138,7 @@ class Pagination extends Component {
   render() {
     let pagesArrNum = this.refreshPages();
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-pagination"
+      className: "xhm-pagination"
     }, /*#__PURE__*/React.createElement("div", {
       className: "total-current"
     }, /*#__PURE__*/React.createElement(Tw, null, "TOTAL_OF"), " ", this.props.total || '0', " ", /*#__PURE__*/React.createElement(Tw, null, "UNIT_RECORDS"), "\uFF0C", /*#__PURE__*/React.createElement(Tw, null, "CURRENT_RECORDS"), " ", this.props.total ? this.state.pageIndex * this.state.pageSize - this.state.pageSize + 1 : 0, "-", Math.min(this.state.pageIndex * this.state.pageSize, this.props.total)), this.props.total && /*#__PURE__*/React.createElement("div", {

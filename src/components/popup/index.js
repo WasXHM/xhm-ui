@@ -89,7 +89,7 @@ class PopupPortal extends Component {
                 id={this.props.id}
                 onMouseEnter={this.props.onMouseEnter}
                 onMouseLeave={this.props.onMouseLeave}
-                className={classes({ 'cc-popup-portal': true, [this.props.overlayClassName]: !!this.props.overlayClassName })}
+                className={classes({ 'xhm-popup-portal': true, [this.props.overlayClassName]: !!this.props.overlayClassName })}
                 style={Object.assign({}, {
                     // position: 'absolute',
                     top: top,

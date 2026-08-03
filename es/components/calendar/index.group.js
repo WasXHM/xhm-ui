@@ -99,9 +99,9 @@ class CalendarGroup extends Component {
   }
   render() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-date-range"
+      className: "xhm-date-range"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendars-container"
+      className: "xhm-calendars-container"
     }, this.state.calendarDataArr.map(data => /*#__PURE__*/React.createElement("div", {
       key: data.key,
       className: classes({

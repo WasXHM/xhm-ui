@@ -1,293 +1,158 @@
 import React from 'react';
+import { Link, Redirect } from 'react-router-dom';
 
+import { componentCatalog, componentCategories } from '../data/componentCatalog';
 import Home from './home';
 import Overview from './overview';
-import Playground from './playground';
-import Button from './button';
-import DropDown from './dropDown';
-import Calendar from './calendar';
-import CalendarGroup from './calendar_group';
-import Input from './input';
-import Select from './select';
-import TimePicker from './timePicker';
 
-import DatePicker from './datePicker';
-import DateTimePicker from './dateTimePicker';
-import DateRangePicker from './dateRangePicker';
-import Todo from './todo';
-import Child from './childs';
-import First from './childs/first';
-import Second from './childs/second';
-import Form from './form';
-import Table from './table';
-import Pagination from './pagination';
-import ActiveTab from './activeTab';
-import Checkbox from './checkbox';
-import CheckboxGroup from './checkbox_group';
-import Radiobox from './radiobox';
-import Popup from './popup';
-import Tooltip from './tooltip';
-import Message from './message';
+const Button = React.lazy(() => import('./button'));
+const DropDown = React.lazy(() => import('./dropDown'));
+const Calendar = React.lazy(() => import('./calendar'));
+const CalendarGroup = React.lazy(() => import('./calendar_group'));
+const Input = React.lazy(() => import('./input'));
+const Select = React.lazy(() => import('./select'));
+const TimePicker = React.lazy(() => import('./timePicker'));
+const DatePicker = React.lazy(() => import('./datePicker'));
+const DateTimePicker = React.lazy(() => import('./dateTimePicker'));
+const DateRangePicker = React.lazy(() => import('./dateRangePicker'));
+const Form = React.lazy(() => import('./form'));
+const Table = React.lazy(() => import('./table'));
+const Pagination = React.lazy(() => import('./pagination'));
+const ActiveTabs = React.lazy(() => import('./activeTab'));
+const Checkbox = React.lazy(() => import('./checkbox'));
+const CheckboxGroup = React.lazy(() => import('./checkbox_group'));
+const Radiobox = React.lazy(() => import('./radiobox'));
+const Popup = React.lazy(() => import('./popup'));
+const Tooltip = React.lazy(() => import('./tooltip'));
+const Message = React.lazy(() => import('./message'));
+const Tree = React.lazy(() => import('./tree'));
+const Tabs = React.lazy(() => import('./tabs'));
+const Dialog = React.lazy(() => import('./dialog'));
+const Drawer = React.lazy(() => import('./drawer'));
+const TransferBox = React.lazy(() => import('./transferBox'));
 
-import Tree from './tree';
-import Tabs from './tabs';
+const loadAdditionalPage = exportName => React.lazy(() =>
+    import('./additional').then(module => ({ default: module[exportName] }))
+);
 
-import Dialog from './dialog';
-import Drawer from './drawer';
-import TransferBox from './transferBox';
+const AccordionPage = loadAdditionalPage('AccordionPage');
+const EmptyPage = loadAdditionalPage('EmptyPage');
+const HighlightTextPage = loadAdditionalPage('HighlightTextPage');
+const LoadingDimmerPage = loadAdditionalPage('LoadingDimmerPage');
+const ModalPage = loadAdditionalPage('ModalPage');
+const NavPage = loadAdditionalPage('NavPage');
+const PiecePage = loadAdditionalPage('PiecePage');
+const StepsPage = loadAdditionalPage('StepsPage');
+const ThemePage = loadAdditionalPage('ThemePage');
+const TimerPage = loadAdditionalPage('TimerPage');
+const TranslatePage = loadAdditionalPage('TranslatePage');
+const UploadPage = loadAdditionalPage('UploadPage');
+const WaterMarkPage = loadAdditionalPage('WaterMarkPage');
+
+const componentPageMap = {
+    button: Button,
+    accordion: AccordionPage,
+    input: Input,
+    checkbox: Checkbox,
+    'checkbox-group': CheckboxGroup,
+    radiobox: Radiobox,
+    select: Select,
+    form: Form,
+    upload: UploadPage,
+    'date-picker': DatePicker,
+    'date-range-picker': DateRangePicker,
+    'datetime-picker': DateTimePicker,
+    'time-picker': TimePicker,
+    'transfer-box': TransferBox,
+    calendar: Calendar,
+    'calendar-group': CalendarGroup,
+    timer: TimerPage,
+    table: Table,
+    tree: Tree,
+    empty: EmptyPage,
+    piece: PiecePage,
+    nav: NavPage,
+    tabs: Tabs,
+    'active-tabs': ActiveTabs,
+    steps: StepsPage,
+    pagination: Pagination,
+    dropdown: DropDown,
+    popup: Popup,
+    tooltip: Tooltip,
+    dialog: Dialog,
+    drawer: Drawer,
+    message: Message,
+    modal: ModalPage,
+    'loading-dimmer': LoadingDimmerPage,
+    'water-mark': WaterMarkPage,
+    'highlight-text': HighlightTextPage,
+    'translate-wrapper': TranslatePage,
+    theme: ThemePage
+};
+
+const legacyAliases = {
+    '/home': '/',
+    '/dropDown': '/dropdown',
+    '/dropdown_v2': '/dropdown',
+    '/calendar_group': '/calendar-group',
+    '/Checkbox': '/checkbox',
+    '/checkbox_group': '/checkbox-group',
+    '/timePicker': '/time-picker',
+    '/transferBox': '/transfer-box',
+    '/active-tab': '/active-tabs'
+};
+
+const createRedirect = target => function LegacyRouteRedirect() {
+    return <Redirect to={target} />;
+};
+
+function NotFound() {
+    return (
+        <div className="docs-page docs-not-found">
+            <p className="docs-kicker">404 / NOT FOUND</p>
+            <h1 className="docs-page-title">没有找到这个页面</h1>
+            <p className="docs-page-lead">链接可能已经更新。你可以返回组件总览继续浏览全部文档。</p>
+            <Link className="docs-primary-link" to="/overview">查看组件总览</Link>
+        </div>
+    );
+}
+
+export const categories = componentCategories;
 
 export const rootRouters = [
-    // {
-    //     path: '/playground',
-    //     component: Playground,
-    //     title: 'Playground'
-    //     // routes: [],
-    // },
     {
         path: '/overview',
+        exact: true,
         component: Overview,
         title: '组件总览'
-        // routes: [],
-    },
+    }
 ];
 
-export const categories = [
-    {
-        id: 'form',
-        title: "表单"
-    },
-    {
-        id: 'interactive',
-        title: '交互'
-    },
-    {
-        id: 'dataMatrix',
-        title: '多维数据描述'
-    }
-]
+export const componentRoutes = componentCatalog.map(component => ({
+    ...component,
+    exact: true,
+    component: componentPageMap[component.id]
+}));
 
-export const componentRoutes = [
-    {
-        path: '/button',
-        component: Button,
-        title: '按钮',
-        categoryId: 'form'
-    },
-    {
-        path: '/dropDown',
-        component: DropDown,
-        title: '下拉弹框',
-        routes: [],
-        categoryId: 'interactive'
-    },
-    {
-        path: '/calendar',
-        component: Calendar,
-        title: '日历',
-        categoryId: 'dataMatrix'
-    },
-    {
-        path: '/calendar_group',
-        component: CalendarGroup,
-        title: '日历组合',
-        categoryId: 'dataMatrix'
-    },
-    {
-        path: '/input',
-        component: Input,
-        title: '输入框',
-        categoryId: 'form'
-    },
-    {
-        path: '/Checkbox',
-        component: Checkbox,
-        title: 'Checkbox',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/checkbox_group',
-        component: CheckboxGroup,
-        title: 'Checkbox集合',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/radiobox',
-        component: Radiobox,
-        title: 'Radiobox',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/date-picker',
-        component: DatePicker,
-        title: '日期选择',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/date-range-picker',
-        component: DateRangePicker,
-        title: '日期范围选择',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/datetime-picker',
-        component: DateTimePicker,
-        title: '日期时间选择',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/timePicker',
-        component: TimePicker,
-        title:'时刻选择',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/select',
-        component: Select,
-        title: '下拉选择',
-        routes: [],
-        categoryId: 'form'
-    },
-    {
-        path: '/transferBox',
-        component: TransferBox,
-        title: '穿梭框',
-        categoryId: 'form'
-    },
-    {
-        path: '/form',
-        component: Form,
-        title: '表单',
-        categoryId: 'form'
-    },
-    {
-        path: '/table',
-        component: Table,
-        title: '表格',
-        categoryId: 'dataMatrix'
-    },
-    {
-        path: '/pagination',
-        component: Pagination,
-        title: '分页',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/active-tab',
-        component: ActiveTab,
-        title: '动态选项卡',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/tabs',
-        component: Tabs,
-        title: '选项卡',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/tree',
-        component: Tree,
-        title: '树',
-        categoryId: 'dataMatrix'
-    },
-    {
-        path: '/popup',
-        component: Popup,
-        title: '气泡',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/tooltip',
-        component: Tooltip,
-        title: '悬浮提示',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/dialog',
-        component: Dialog,
-        title: '对话框',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/drawer',
-        component: Drawer,
-        title: '抽屉',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/message',
-        component: Message,
-        title: '消息通知',
-        categoryId: 'interactive'
-    },
-    {
-        path: '/todo',
-        component: Todo,
-        title: 'TODO'
-    },
-    // {
-    //     path: '/checkbox',
-    //     component: Checkbox,
-    //     title:'Checkbox',
-    // },
-    // {
-    //   path: '/Home',
-    //   component: Home,
-    //   title:'数据录入',
-    //   sort:true,
-    // },
+const aliasRoutes = Object.keys(legacyAliases).map(path => ({
+    path,
+    exact: true,
+    component: createRedirect(legacyAliases[path])
+}));
 
-    // {
-    //     path: '/Select',
-    //     component: Select,
-    //     title:'Select',
-    //     routes: [],
-    // },
-    // {
-    //   path: '/',
-    //   component:Home,
-    //   title:'布局',
-    //   sort:true,
-    //   routes: [],
-    // },
-    // {
-    //     path: '/Child',
-    //     component: Child,
-    //     title:'Child',
-    //     routes: [ {
-    //             path: '/Child/first',
-    //             component: First,
-    //             title:'ChildFirst',
-    //             routes: []
-    //         },
-    //         {
-    //             path: '/Child/second',
-    //             component: Second,
-    //             title:'childsecond',
-    //             routes: []
-    //         }
-    //     ],
-    // },
+const routes = [
     {
         path: '/',
+        exact: true,
         component: Home,
-        title: 'HOME',
-        abstruct: true
-        // routes: [],
+        title: '开始使用'
+    },
+    ...rootRouters,
+    ...componentRoutes,
+    ...aliasRoutes,
+    {
+        component: NotFound
     }
 ];
-
-const routes = [{
-    path: '/playground',
-    component: Playground,
-    title: 'Playground'
-    // routes: [],
-}].concat(rootRouters).concat(componentRoutes);
 
 export default routes;

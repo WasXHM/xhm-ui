@@ -1,20 +1,20 @@
-.cc-active-tabs .iconfont {
+.xhm-active-tabs .iconfont {
   font-size: inherit;
   color: inherit; }
 
-.cc-active-tabs .ellipsis {
+.xhm-active-tabs .ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap; }
 
-.cc-active-tabs .badge-icon {
+.xhm-active-tabs .badge-icon {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   display: block; }
-  .cc-active-tabs .badge-icon.success {
+  .xhm-active-tabs .badge-icon.success {
     background: #66b54e; }
-  .cc-active-tabs .badge-icon.error {
+  .xhm-active-tabs .badge-icon.error {
     background: #f25b8e; }
 
 .active-tabs-nav {

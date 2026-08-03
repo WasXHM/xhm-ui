@@ -1,490 +1,102 @@
 const demo1 = `
-import React, { Component, useState } from 'react';
+import React, { useState } from 'react';
+import { Button, Drawer } from 'xhm-ui';
 
-import { Drawer, Button } from 'xhm-ui';
-
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
+export default function Demo() {
+    const [open, setOpen] = useState(false);
 
     return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-            </div>
-
+        <>
+            <Button onClick={() => setOpen(true)}>打开抽屉</Button>
             <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
-                style={{ width: '400px' }}
+                toggle={open}
+                title="编辑资料"
+                style={{ width: 'min(480px, 92vw)' }}
+                onClosed={() => setOpen(false)}
             >
-                <div>
-                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                        --- AnyThing That Inner Drop Panel ---
-                    </div>
-                    <div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            面向对象面相君, 不负代码不负卿
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <XHMImg />
-                        </div>
-                    </div>
-                </div>
+                <div>抽屉内容</div>
             </Drawer>
-        </div>
+        </>
     );
 }
-
 `;
 
 const demo2 = `
-import React, { Component, useState } from 'react';
-
-import { Drawer, Button } from 'xhm-ui';
-
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
-
-    return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-            </div>
-
-            <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
-                buttonPosition="top"
-                style={{ width: '400px' }}
-            >
-                <div>
-                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                        --- AnyThing That Inner Drop Panel ---
-                    </div>
-                    <div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            面向对象面相君, 不负代码不负卿
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <XHMImg />
-                        </div>
-                    </div>
-                </div>
-            </Drawer>
-        </div>
-    );
-}
-
+<Drawer
+    toggle={open}
+    title="编辑资料"
+    buttonPosition="top"
+    confirmText="保存"
+    cancelText="取消"
+    onClosed={() => setOpen(false)}
+>
+    <div>操作按钮位于标题栏右侧</div>
+</Drawer>
 `;
 
 const demo3 = `
-import React, { Component, useState } from 'react';
+const [name, setName] = useState('');
 
-import { Drawer, Button, Input, Select } from 'xhm-ui';
-
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
-
-    let [ iptValue, setIptValue ] = useState('')
-
-    return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-            </div>
-
-            <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
-                buttonPosition="top"
-                style={{ width: '400px' }}
-                confirmEnable={!!iptValue}
-            >
-                <div>
-                    <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                        --- AnyThing That Inner Drop Panel ---
-                    </div>
-                    <div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            面向对象面相君, 不负代码不负卿
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <XHMImg />
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: '13px', margin: '20px' }}>
-                            <span>请输入值， 用以激活抽屉提交按钮: </span>
-                            <Input value={iptValue} onChange={setIptValue} />
-                        </div>
-                    </div>
-                </div>
-            </Drawer>
-        </div>
-    );
-}
-
+<Drawer
+    toggle={open}
+    title="新建项目"
+    buttonPosition="top"
+    confirmEnable={Boolean(name.trim())}
+    onClosed={() => setOpen(false)}
+>
+    <Input value={name} onChange={setName} />
+</Drawer>
 `;
 
 const demo4 = `
-import React, { Component, useState, useEffect } from 'react';
+const save = () => {
+    setSavedName(name);
+    return true;
+};
 
-import { Drawer, Button, Input, SuperSelect as Select, RadioboxGroup, Radiobox, Textarea } from 'xhm-ui';
-
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
-
-    let [ tagName, setTagName ] = useState('')
-    let [ type, setType ] = useState(0);
-    let [ groupId, setGroupId ] = useState(null);
-    let [ remark, setRemark ] = useState(null);
-
-    let [ confirmData, setConfirmData ] = useState(null);
-
-    let onConfirm = function () {
-        setConfirmData({
-            tagName, type, groupId, remark
-        });
-    };
-
-    let confirmEnable = !!(tagName && groupId && remark);
-
-    return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-
-                <div>
-                {confirmData &&
-                <>
-                    <div>提交的数据：</div>
-                    <pre
-                        style={{
-                            color: '#1890ff',
-                            fontSize: '11px',
-                            fontFamily: 'Monaco, Menlo, Consolas, DejaVu Sans Mono, monospace'
-                        }}
-                    >
-                        {JSON.stringify(confirmData, null, 4)}
-                    </pre>
-                </>
-                }
-                </div>
-            </div>
-
-            <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
-                buttonPosition="top"
-                style={{ width: '660px' }}
-                confirmEnable={!!confirmEnable}
-                onConfirm={onConfirm}
-            >
-                <div style={{ padding: '20px 0' }}>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">标签名称</span>
-                        <div className="cc-form-input-container">
-                            <Input
-                                require
-                                name="tagName"
-                                value={tagName}
-                                maxLength={8}
-                                onChange={setTagName}
-                            />
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">类型</span>
-                        <div className="cc-form-input-container">
-                            <RadioboxGroup value={type} onChange={setType}>
-                                <Radiobox value={0}>单值</Radiobox>
-                                <Radiobox value={1}>多值</Radiobox>
-                            </RadioboxGroup>
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">所属分组</span>
-                        <div className="cc-form-input-container">
-                            <Select value={groupId} onChange={setGroupId}
-                                options={[
-                                    { id: 'GROUP_1', name: '分组1' },
-                                    { id: 'GROUP_2', name: '分组2' },
-                                    { id: 'GROUP_3', name: '分组3' },
-                                    { id: 'GROUP_4', name: '分组4' },
-                                ]}
-                                style={{ width: "300px" }}
-                            >
-                            </Select>
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require" style={{ top: "4px", marginTop: 0 }}>备注</span>
-                        <div className="cc-form-input-container">
-                            <Textarea value={remark} onChange={setRemark} maxLength="100"
-                                style={{ width: "300px" }}
-                            >
-                            </Textarea>
-                        </div>
-                    </div>
-                </div>
-            </Drawer>
-        </div>
-    );
-}
+<Drawer
+    toggle={open}
+    title="编辑项目"
+    onConfirm={save}
+    onClosed={() => setOpen(false)}
+>
+    <Input value={name} onChange={setName} />
+</Drawer>
 `;
 
 const demo5 = `
-import React, { Component, useState, useEffect } from 'react';
+const validate = () => {
+    if (!name.trim()) {
+        Message.error('请输入项目名称');
+        return false;
+    }
+    return true;
+};
 
-import { Drawer, Button, Input, SuperSelect as Select, RadioboxGroup, Radiobox, Textarea } from 'xhm-ui';
-
-import { message } from 'antd';
-
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
-
-    let [ tagName, setTagName ] = useState('')
-    let [ type, setType ] = useState(0);
-    let [ groupId, setGroupId ] = useState(null);
-    let [ remark, setRemark ] = useState(null);
-
-    let [ confirmData, setConfirmData ] = useState(null);
-
-    let onConfirm = function () {
-        let confirmEnable = !!(tagName && groupId && remark);
-
-        if (confirmEnable) {
-            setConfirmData({
-                tagName, type, groupId, remark
-            });
-        } else {
-            message.error('缺少必填项!!')
-            return false;
-        }
-    };
-
-    return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-
-                <div>
-                {confirmData &&
-                <>
-                    <div>提交的数据：</div>
-                    <pre
-                        style={{
-                            color: '#1890ff',
-                            fontSize: '11px',
-                            fontFamily: 'Monaco, Menlo, Consolas, DejaVu Sans Mono, monospace'
-                        }}
-                    >
-                        {JSON.stringify(confirmData, null, 4)}
-                    </pre>
-                </>
-                }
-                </div>
-            </div>
-
-            <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
-                buttonPosition="top"
-                style={{ width: '660px' }}
-                onConfirm={onConfirm}
-            >
-                <div style={{ padding: '20px 0' }}>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">标签名称</span>
-                        <div className="cc-form-input-container">
-                            <Input
-                                require
-                                name="tagName"
-                                value={tagName}
-                                maxLength={8}
-                                onChange={setTagName}
-                            />
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">类型</span>
-                        <div className="cc-form-input-container">
-                            <RadioboxGroup value={type} onChange={setType}>
-                                <Radiobox value={0}>单值</Radiobox>
-                                <Radiobox value={1}>多值</Radiobox>
-                            </RadioboxGroup>
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">所属分组</span>
-                        <div className="cc-form-input-container">
-                            <Select value={groupId} onChange={setGroupId}
-                                options={[
-                                    { id: 'GROUP_1', name: '分组1' },
-                                    { id: 'GROUP_2', name: '分组2' },
-                                    { id: 'GROUP_3', name: '分组3' },
-                                    { id: 'GROUP_4', name: '分组4' },
-                                ]}
-                                style={{ width: "300px" }}
-                            >
-                            </Select>
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require" style={{ top: "4px", marginTop: 0 }}>备注</span>
-                        <div className="cc-form-input-container">
-                            <Textarea value={remark} onChange={setRemark} maxLength="100"
-                                style={{ width: "300px" }}
-                            >
-                            </Textarea>
-                        </div>
-                    </div>
-                </div>
-            </Drawer>
-        </div>
-    );
-}
-
+<Drawer
+    toggle={open}
+    onConfirm={validate}
+    onClosed={() => setOpen(false)}
+>
+    <Input value={name} onChange={setName} />
+</Drawer>
 `;
 
 const demo6 = `
-import React, { Component, useState, useEffect } from 'react';
+const checkName = () => new Promise(resolve => {
+    window.setTimeout(() => {
+        Message.warn('服务端校验：名称已存在');
+        resolve(false);
+    }, 1200);
+});
 
-import { Drawer, Button, Input, SuperSelect as Select, RadioboxGroup, Radiobox, Textarea } from 'xhm-ui';
-
-import { message } from 'antd';
-
-import XHMImg from './xhm.img';
-
-export default function (props) {
-    let [visible, setVisible] = useState(false);
-
-    let [ tagName, setTagName ] = useState('')
-    let [ type, setType ] = useState(0);
-    let [ groupId, setGroupId ] = useState(null);
-    let [ remark, setRemark ] = useState(null);
-
-    let [ confirmData, setConfirmData ] = useState(null);
-
-    let onConfirm = function () {
-        let confirmEnable = !!(tagName && groupId && remark);
-
-        if (confirmEnable) {
-            return new Promise(function (resolve, reject) {
-                setTimeout(function () {
-                    message.error('名称重复!')
-                    return resolve(false);
-                }, 5000);
-            });
-        } else {
-            message.error('缺少必填项!!')
-            return false;
-        }
-    };
-
-    return (
-        <div style={{ position: 'relative' }}>
-            <div>
-                <Button onClick={function () { setVisible(true); }}>打开抽屉</Button>
-
-                <div>
-                {confirmData &&
-                <>
-                    <div>提交的数据：</div>
-                    <pre
-                        style={{
-                            color: '#1890ff',
-                            fontSize: '11px',
-                            fontFamily: 'Monaco, Menlo, Consolas, DejaVu Sans Mono, monospace'
-                        }}
-                    >
-                        {JSON.stringify(confirmData, null, 4)}
-                    </pre>
-                </>
-                }
-                </div>
-            </div>
-
-            <Drawer
-                toggle={visible}
-                title={'I MISS YOU'}
-                onClosed={function () {setVisible(false);}}
-                buttonPosition="top"
-                style={{ width: '660px' }}
-                onConfirm={onConfirm}
-            >
-                <div style={{ padding: '20px 0' }}>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">标签名称</span>
-                        <div className="cc-form-input-container">
-                            <Input
-                                require
-                                name="tagName"
-                                value={tagName}
-                                maxLength={8}
-                                onChange={setTagName}
-                            />
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">类型</span>
-                        <div className="cc-form-input-container">
-                            <RadioboxGroup value={type} onChange={setType}>
-                                <Radiobox value={0}>单值</Radiobox>
-                                <Radiobox value={1}>多值</Radiobox>
-                            </RadioboxGroup>
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require">所属分组</span>
-                        <div className="cc-form-input-container">
-                            <Select value={groupId} onChange={setGroupId}
-                                options={[
-                                    { id: 'GROUP_1', name: '分组1' },
-                                    { id: 'GROUP_2', name: '分组2' },
-                                    { id: 'GROUP_3', name: '分组3' },
-                                    { id: 'GROUP_4', name: '分组4' },
-                                ]}
-                                style={{ width: "300px" }}
-                            >
-                            </Select>
-                        </div>
-                    </div>
-                    <div className="cc-form-row">
-                        <span className="cc-form-label require" style={{ top: "4px", marginTop: 0 }}>备注</span>
-                        <div className="cc-form-input-container">
-                            <Textarea value={remark} onChange={setRemark} maxLength="100"
-                                style={{ width: "300px" }}
-                            >
-                            </Textarea>
-                        </div>
-                    </div>
-                </div>
-            </Drawer>
-        </div>
-    );
-}
-
+<Drawer
+    toggle={open}
+    onConfirm={checkName}
+    onClosed={() => setOpen(false)}
+>
+    异步校验内容
+</Drawer>
 `;
 
-export default {
-    demo1: demo1,
-    demo2: demo2,
-    demo3: demo3,
-    demo4: demo4,
-    demo5: demo5,
-    demo6: demo6
-};
+export default { demo1, demo2, demo3, demo4, demo5, demo6 };

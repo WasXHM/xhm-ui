@@ -36,7 +36,7 @@ export default class SearchInput extends CoreInput {
 
     classesMap() {
         let superMap = CoreInput.prototype.classesMap.call(this);
-        superMap['cc-form-search-input-wrap'] = true;
+        superMap['xhm-form-search-input-wrap'] = true;
         return superMap;
     }
 

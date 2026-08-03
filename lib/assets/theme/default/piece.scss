@@ -1,6 +1,6 @@
 @import './variables.scss';
 
-.cc-piece {
+.xhm-piece {
     padding: 2px 12px;
     border-radius: 2px;
     background: $primary-color-60;
@@ -10,7 +10,7 @@
     position: relative;
     color: #67717a;
 
-    .cc-piece-delete {
+    .xhm-piece-delete {
         position: absolute;
         display: inline-block;
         width: 12px;
@@ -23,7 +23,7 @@
             font-size: 12px;
         }
     }
-    .cc-piece-delete:hover {
+    .xhm-piece-delete:hover {
         box-shadow: -3px 0px 3px -2px #a2aab0;
         width: 16px;
         background: #f2f9fa;
@@ -37,7 +37,7 @@
     }
 }
 
-.cc-piece.with-delete-icon {
+.xhm-piece.with-delete-icon {
     padding-right: 18px;
 }
 

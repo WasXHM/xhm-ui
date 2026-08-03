@@ -1,37 +1,27 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React, { useState } from 'react';
 
 import { Button, Message } from 'xhm-ui';
 
-export default class Lzf extends Component {
-    constructor(props) {
-        super(props);
+export default function MessageDurationDemo() {
+    const [oneSecond, setOneSecond] = useState(false);
+    const [twoSeconds, setTwoSeconds] = useState(false);
+    const [fourSeconds, setFourSeconds] = useState(false);
 
-        this.state = {
-            toggle: false,
-            toggle2: false,
-            toggle4: false,
-        };
-    }
+    return (
+        <div style={{ padding: '10px' }}>
+            <Button onClick={() => setOneSecond(true)}>显示 1 秒</Button>
+            <Button onClick={() => setTwoSeconds(true)}>显示 2 秒</Button>
+            <Button onClick={() => setFourSeconds(true)}>显示 4 秒</Button>
 
-    render() {
-        return (
-            <div style={{ padding: '10px' }}>
-                <Button onClick={() => this.setState({ toggle: true })}>维持1秒</Button>
-                <Button onClick={() => this.setState({ toggle2: true })}>维持2秒</Button>
-                <Button onClick={() => this.setState({ toggle4: true })}>维持4秒</Button>
-
-                <Message toggle={this.state.toggle} displayTime={1000} onClosed={() => this.setState({ toggle: false })}>
-                    <div>维持1秒...</div>
-                </Message>
-                <Message toggle={this.state.toggle2} displayTime={2000} onClosed={() => this.setState({ toggle2: false })}>
-                    <div>维持2秒...</div>
-                </Message>
-                <Message toggle={this.state.toggle4} displayTime={4000} onClosed={() => this.setState({ toggle4: false })}>
-                    <div>维持4秒...</div>
-                </Message>
-            </div>
-        );
-    }
+            <Message toggle={oneSecond} displayTime={1000} onClosed={() => setOneSecond(false)}>
+                这条消息显示 1 秒
+            </Message>
+            <Message toggle={twoSeconds} displayTime={2000} onClosed={() => setTwoSeconds(false)}>
+                这条消息显示 2 秒
+            </Message>
+            <Message toggle={fourSeconds} displayTime={4000} onClosed={() => setFourSeconds(false)}>
+                这条消息显示 4 秒
+            </Message>
+        </div>
+    );
 }

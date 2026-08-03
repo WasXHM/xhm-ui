@@ -83,7 +83,7 @@ class Dialog extends Component {
   //     return (
   //         <div
   //             id={this.dialogModalContainerId}
-  //             className={classes({ 'cc-dialog-model': true, active: this.state.toggle })}
+  //             className={classes({ 'xhm-dialog-model': true, active: this.state.toggle })}
   //             style={{ zIndex: this.state.toggle && modal.makeZIndex(this) }}
   //         >
   //         </div>
@@ -92,7 +92,7 @@ class Dialog extends Component {
 
   manageModelClasses() {
     return {
-      'cc-dialog-model': true,
+      'xhm-dialog-model': true,
       active: this.state.toggle
     };
   }
@@ -103,19 +103,19 @@ class Dialog extends Component {
   renderBody() {
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        'cc-dialog': true,
+        'xhm-dialog': true,
         [this.props.className]: true
       })
     }, this.props.title && /*#__PURE__*/React.createElement("div", {
-      className: "cc-dialog-header"
+      className: "xhm-dialog-header"
     }, /*#__PURE__*/React.createElement("span", null, this.props.title), /*#__PURE__*/React.createElement("span", {
-      className: "cc-dialog-header-close-icon iconfont cuicon-cancel",
+      className: "xhm-dialog-header-close-icon iconfont cuicon-cancel",
       onClick: this.dialogCancel
     })), /*#__PURE__*/React.createElement("div", {
-      className: "cc-dialog-content"
+      className: "xhm-dialog-content"
     }, this.props.children), /*#__PURE__*/React.createElement("div", {
       className: classes({
-        'cc-dialog-footer': true,
+        'xhm-dialog-footer': true,
         'with-header': this.props.title
       })
     }, /*#__PURE__*/React.createElement(Button, {
@@ -144,10 +144,10 @@ class Dialog extends Component {
     // );
   }
   //
-  // <span className="cc-dialog-cancel-btn" onClick={this.dialogCancel}>
+  // <span className="xhm-dialog-cancel-btn" onClick={this.dialogCancel}>
   //   取消
   // </span>
-  // <span className="cc-dialog-confirm-btn" onClick={this.dialogConfirm}>
+  // <span className="xhm-dialog-confirm-btn" onClick={this.dialogConfirm}>
   //   {this.state.startSubmitting ? 'Submiting...' : '确认'}
   // </span>
 
@@ -186,13 +186,13 @@ export const useConfirmDialog = function (props) {
   const [open, close, confirmDialog] = useDialog(_objectSpread(_objectSpread({}, confirmData), {}, {
     render: function () {
       return /*#__PURE__*/React.createElement("div", {
-        className: "cc-confirm-dialog-content"
+        className: "xhm-confirm-dialog-content"
       }, title && /*#__PURE__*/React.createElement("div", {
-        className: "cc-confirm-dialog-title"
+        className: "xhm-confirm-dialog-title"
       }, /*#__PURE__*/React.createElement("span", {
         className: "info-icon iconfont cuicon-info"
       }), title), message && /*#__PURE__*/React.createElement("div", {
-        className: "cc-confirm-dialog-message"
+        className: "xhm-confirm-dialog-message"
       }, message));
     }
   }));

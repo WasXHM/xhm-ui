@@ -77,7 +77,7 @@ class PopupPortal extends _react.Component {
       onMouseEnter: this.props.onMouseEnter,
       onMouseLeave: this.props.onMouseLeave,
       className: (0, _utils.classes)({
-        'cc-popup-portal': true,
+        'xhm-popup-portal': true,
         [this.props.overlayClassName]: !!this.props.overlayClassName
       }),
       style: Object.assign({}, {

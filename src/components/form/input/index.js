@@ -167,7 +167,7 @@ export default class Input extends Component {
         let invalidInfo = this.getInvalidInfo();
 
         let classNameMap = {
-            'cc-form-input-wrap': true,
+            'xhm-form-input-wrap': true,
             invalid: invalidInfo.invalid,
             focus: this.state.focus,
             disabled: this.state.disabled,
@@ -212,12 +212,12 @@ export default class Input extends Component {
 
         return (
             invalidInfo.invalid &&
-            invalidInfo.invalidMsg && <div className="cc-invalid-msg">{invalidInfo.invalidMsg}</div>
+            invalidInfo.invalidMsg && <div className="xhm-invalid-msg">{invalidInfo.invalidMsg}</div>
         );
         // return invalidInfo.invalid && invalidInfo.invalidMsg && <MessagePortal
         //     handler={this.iptEle}
         //     visible={true}
-        //     className="cc-popup-invalid-msg"
+        //     className="xhm-popup-invalid-msg"
         // >{invalidInfo.invalidMsg}</MessagePortal>;
     }
 

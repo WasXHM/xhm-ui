@@ -49,10 +49,10 @@ function Accordion(props) {
     return _react.default.Children.toArray(children).filter(childEle => (childEle === null || childEle === void 0 ? void 0 : childEle.type) === _AccordionItem.default);
   };
   return /*#__PURE__*/_react.default.createElement("div", {
-    className: "cc-accordion"
+    className: "xhm-accordion"
   }, filterChildren().map((childEle, idx) => /*#__PURE__*/_react.default.createElement("div", {
     key: idx,
-    className: (0, _classnames.default)('cc-accordion-item-wrap', {
+    className: (0, _classnames.default)('xhm-accordion-item-wrap', {
       active: checkIsActive(idx)
     }),
     onClick: e => clickAccordion(e, idx)

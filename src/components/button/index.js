@@ -52,7 +52,7 @@ const Button = props => {
     );
 
     const classes = classNames(
-        'cc-btn',
+        'xhm-btn',
         ['tiny', 'large'].includes(size) ? `size-${size}` : null,
         ['primary', 'cancel', 'text'].includes(type) ? `type-${type}` : null,
         {
@@ -65,7 +65,7 @@ const Button = props => {
     return (
         <div {...reset} className={classes} onClick={handleClick}>
             {loading ? <div className="iconfont cuicon-loadingOuter" /> : null}
-            { icon ? <span className={`cc-btn-left-icon iconfont cuicon-${icon}`}></span> : null }
+            { icon ? <span className={`xhm-btn-left-icon iconfont cuicon-${icon}`}></span> : null }
             <span className="label">{children}</span>
         </div>
     );

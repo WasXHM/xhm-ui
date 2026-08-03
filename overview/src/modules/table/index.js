@@ -1,9 +1,6 @@
-import React, { Component } from 'react';
+import React from 'react';
 
 import DemoPage from './../../components/DemoPage';
-import PropsTable from './../../components/PropsTable';
-
-import { Table } from 'xhm-ui';
 
 import CommonTable from './common';
 import SizeTable from './size';
@@ -11,8 +8,6 @@ import SelectionTableDemo from './selection';
 import DataSourceTableDemo from './dataSource';
 import SortTableDemo from './sort';
 import FilterTableDemo from './filter';
-import ActiveTableDemo from './activeTable';
-
 import CustomRowTableDemo from './customRow';
 
 import codePieces from './codePieces';
@@ -20,323 +15,226 @@ import codePieces from './codePieces';
 const PropsInfoList = [
     {
         propsName: 'dataSource',
-        desc: '数据源， 主体结构是数组格式， 理想情况下， 数组内元素可以为任何格式， 因为表格列的具体内容由columns属性描述映射关系',
-        instancetType: 'Array[AnyThing]',
-        codeExamples: ``
+        desc: '行数据数组。每个对象代表一行，列配置负责读取和渲染字段。',
+        instancetType: 'Array<Object>',
+        codeExamples: "[{ id: 1, name: '小红帽' }]"
     },
     {
         propsName: 'columns',
-        desc: '表格列详情配置， 详情见 Table Column 配置详情',
-        instancetType: 'Array[Object]',
-        codeExamples: ``
+        desc: '列定义数组，支持字段计算、自定义渲染、列宽、固定列、排序和筛选。',
+        instancetType: 'Array<Column>',
+        codeExamples: "[{ title: '姓名', key: 'name', data: row => row.name }]"
+    },
+    {
+        propsName: 'loading',
+        desc: '在表格内容上显示加载遮罩。',
+        instancetType: 'Boolean',
+        codeExamples: '默认 false'
+    },
+    {
+        propsName: 'size',
+        desc: '表格密度。当前样式提供 tiny 紧凑尺寸。',
+        instancetType: "'tiny' | undefined",
+        codeExamples: "size=\"tiny\""
     },
     {
         propsName: 'rowSelection',
-        desc: '行数据选择配置， 详情见 Table rowSelection 配置详情',
+        desc: '行多选配置。当前可运行实现为 checkbox，多选控件固定在第一列。',
+        instancetType: 'RowSelection | undefined',
+        codeExamples: "{ type: 'checkbox', key: 'id', onChange: setSelectedIds }"
+    },
+    {
+        propsName: 'pagination',
+        desc: '分页配置，原样传给 Pagination；未传时不显示分页器。',
         instancetType: 'Object',
-        codeExamples: `{ key: 'key' }`
-    }
-];
-
-const ColumnInfoList = [
-    {
-        propsName: 'title',
-        desc: '表格列 列头名称',
-        instancetType: 'String',
-        codeExamples: ``
+        codeExamples: '{ total, pageIndex, pageSize, onChange }'
     },
     {
-        propsName: 'key | dataKey | dataIndex',
-        desc: '表格列 获取 dataSource对象内字段 映射 Field 配置',
-        instancetType: 'String',
-        codeExamples: ``
-    },
-    {
-        propsName: 'percentWidth',
-        desc: '表格列 设置列宽占比。 （ 表格列宽逻辑： 列宽按percentWidth百分比计算， 未设置percentWidth的列会在剩下的宽度中平均分配 ）',
-        instancetType: 'Number',
-        codeExamples: ``
-    },
-    {
-        propsName: 'data | computed',
-        desc: '表格列 数据定制方法， 数据维度包装， 类似 vue computed 计算属性， ',
-        instancetType: 'Function(rowData: 当前行数据)',
-        codeExamples: (
-            <div className="code-panel">
-                <pre>
-                    <code className="language-javascript line-numbers">{`data: function (data) {
-    return data && data['nickName'] && 'WAS-' + data['nickName'];
-}`}</code>
-                </pre>
-            </div>
-        )
-    },
-    {
-        propsName: 'render',
-        desc: '表格列 内部组件定制方法',
-        instancetType: 'Function(rowData: 当前行数据)',
-        codeExamples: (
-            <div className="code-panel">
-                <pre>
-                    <code className="language-javascript line-numbers">{`render: function (data) {
-    return ( data && data['favorite'] &&
-        data['favorite'].map((fa, idx) => (
-        <span key={idx} className="favorite-tag" style={{}}>
-            {fa}
-        </span>
-    )));
-}`}</code>
-                </pre>
-            </div>
-        )
-    },
-    {
-        propsName: 'sort',
-        desc: '数据列排序配置， 详细配置见 “排序详情配置”',
+        propsName: 'expandRow',
+        desc: '展开行配置。可通过 render、data、dataIndex 或 key 提供展开内容。',
         instancetType: 'Object',
-        codeExamples: (
-            <div className="code-panel">
-                <pre>
-                    <code className="language-javascript line-numbers">{`{
-    enable: true,
-    direction: 'asc',
-    onChange: sortDirection => {
-        this.fetchDataList({ direction: sortDirection, field: 'age' });
-    }
-}`}</code>
-                </pre>
-            </div>
-        )
+        codeExamples: '{ initExpandedIndexes: [0], render: (row, rowIndex) => ... }'
     },
     {
-        propsName: 'filter',
-        desc: '数据列筛选配置， 详细配置见 “筛选详情配置”',
+        propsName: 'rowClassName',
+        desc: '为数据行追加类名，可传固定字符串或按行计算。',
+        instancetType: 'String | Function(row, rowIndex)',
+        codeExamples: "(row, index) => index % 2 ? 'is-odd' : ''"
+    },
+    {
+        propsName: 'rowStyle',
+        desc: '为数据行追加样式，可传对象或按行计算。',
+        instancetType: 'Object | Function(row, rowIndex)',
+        codeExamples: '(row, index) => ({ background: index % 2 ? ... : ... })'
+    },
+    {
+        propsName: 'className / style / id',
+        desc: '附加到表格根节点的类名、行内样式和 DOM id。',
+        instancetType: 'String | Object',
+        codeExamples: '—'
+    },
+    {
+        propsName: 'columns[].title / name',
+        desc: '列头内容，优先读取 name，随后读取 title。',
+        instancetType: 'ReactNode',
+        codeExamples: "title: '姓名'"
+    },
+    {
+        propsName: 'columns[].key / dataKey / dataIndex',
+        desc: '行对象的字段索引。当前源码的直接取值分支存在已知运行时缺陷，修复前请同时使用 data 或 render。',
+        instancetType: 'String',
+        codeExamples: "key: 'name'"
+    },
+    {
+        propsName: 'columns[].data / computed',
+        desc: '计算单元格文本，参数为当前行和完整数据源。data 优先于 computed。',
+        instancetType: 'Function(row, dataSource)',
+        codeExamples: 'data: row => row.name'
+    },
+    {
+        propsName: 'columns[].render',
+        desc: '完全自定义单元格内容；优先级高于 data、computed 和字段索引。',
+        instancetType: 'Function(row, rowIndex, columnIndex, dataSource)',
+        codeExamples: 'render: row => <strong>{row.name}</strong>'
+    },
+    {
+        propsName: 'columns[].percentWidth',
+        desc: '百分比列宽；未设置的列会分配剩余空间。',
+        instancetType: 'Number | numeric String',
+        codeExamples: '30'
+    },
+    {
+        propsName: 'columns[].cellStyle',
+        desc: '应用到表头和该列数据单元格的行内样式，也可通过 width/minWidth 进入固定宽度模式。',
         instancetType: 'Object',
-        codeExamples: (
-            <div className="code-panel">
-                <pre>
-                    <code className="language-javascript line-numbers">{`{
-    value: null,
-    dataSource: [
-        { name: '上海', value: '上海' },
-        { name: '日本', value: '日本' }
-    ],
-    onChange: filterValue => {
-            this.updateFilterOption('address', filterValue);
-            this.fetchDataList();
-    }
-}`}</code>
-                </pre>
-            </div>
-        )
-    }
-];
-
-const ColumnSortInfoList = [
-    {
-        propsName: 'direction',
-        desc: `排序初始方式传参， 枚举值包括： null|undefined-不排序 'asc'-正序 'desc'-倒叙`,
-        instancetType: 'String',
-        codeExamples: ''
+        codeExamples: "{ minWidth: 160, textAlign: 'left' }"
     },
     {
-        propsName: 'onChange',
-        desc: `排序状态变化触发的回调（ 排序状态变化主动更新列表数据源的入口 ）`,
-        instancetType: 'Function( direction: 排序方式枚举值 )'
-    }
-];
-
-const ColumnFilterInfoList = [
-    {
-        propsName: 'render',
-        desc: '筛选弹出框定制组件（ 筛选功能定制化方式多种多样， 故而主推这种全定制化方式， 后续会以 type 方式 逐步推出 ‘date’‘dateRange’... 等标准功能 ）',
-        instancetType: 'React Component',
-        codeExamples: ''
+        propsName: 'columns[].fixed / fix',
+        desc: '将列固定在横向滚动容器的一侧；支持 true、left 或 right。',
+        instancetType: 'Boolean | String',
+        codeExamples: "fixed: 'left'"
     },
     {
-        propsName: 'search',
-        desc: `筛选下拉框是否支持关键字搜索`,
-        instancetType: 'boolean',
-        codeExamples: ``
+        propsName: 'columns[].sort',
+        desc: '排序配置。点击时按 null → asc → desc → null 循环；无 onChange 时执行内置数值排序。',
+        instancetType: 'SortOption',
+        codeExamples: '{ enable: true, direction: null, onChange: direction => ... }'
     },
     {
-        propsName: 'bulk',
-        desc: `筛选下拉框是否支持批量选择`,
-        instancetType: 'boolean',
-        codeExamples: ``
+        propsName: 'columns[].filter',
+        desc: '筛选配置。可使用候选数据源、date-range 类型，或 render 返回自定义筛选组件。',
+        instancetType: 'FilterOption',
+        codeExamples: '{ value, dataSource, search: true, bulk: true, onChange }'
     },
     {
-        propsName: 'value',
-        desc: `筛选功能 关联值`,
-        instancetType: 'AnyThing',
-        codeExamples: ``
+        propsName: 'sort.enable / direction / onChange',
+        desc: '控制排序入口、初始方向和状态变化回调。direction 为 asc、desc 或 null。',
+        instancetType: 'Boolean | String | Function',
+        codeExamples: "{ enable: true, direction: 'asc', onChange }"
     },
     {
-        propsName: 'dataSource',
-        desc: '默认筛选模式下的 筛选框数据源配置',
-        instancetType: `Array[{ name: '选项字面值', value: '选项数据值' }...]`,
-        codeExamples: ``
+        propsName: 'filter.enable / value / onChange',
+        desc: '控制筛选入口、当前筛选值与提交回调。数组为空时会以 null 提交。',
+        instancetType: 'Boolean | Any | Function',
+        codeExamples: '{ value: null, onChange: setFilterValue }'
     },
     {
-        propsName: 'onChange',
-        desc: '默认筛选模式下 提交筛选关联值的回调',
-        instancetType: 'Function(value: 筛选框提交回调值)',
-        codeExamples: ``
-    }
-];
-
-const RowSelectionInfoList = [
-    {
-        propsName: 'type',
-        desc: `行选择类型： 'checkbox'-多选/'radiobox'-单选 (当前只完成了 Checkbox 的功能开发)`,
-        instancetType: 'String',
-        codeExamples: ``
+        propsName: 'filter.dataSource / search / bulk',
+        desc: '默认筛选面板的候选项，以及搜索、批量选择开关。',
+        instancetType: 'Array<Object> | Boolean',
+        codeExamples: "{ dataSource: [{ name: '上海', value: '上海' }], search: true }"
     },
     {
-        propsName: 'key',
-        desc: `选择关联字段映射数据`,
-        instancetType: 'String'
+        propsName: 'filter.type / render',
+        desc: "type='date-range' 使用日期范围筛选；render 可返回完全自定义的筛选组件。",
+        instancetType: 'String | Function',
+        codeExamples: "type: 'date-range'"
     },
     {
-        propsName: 'columnIdx',
-        desc: `选择按钮放置于Table列数索引(尚未支持)`,
-        todo: true
+        propsName: 'rowSelection.key / dataIndex / data',
+        desc: '生成每行的选择标识。优先读取 data 函数，其次 dataIndex 或 key。',
+        instancetType: 'String | Function(row)',
+        codeExamples: "key: 'id'"
+    },
+    {
+        propsName: 'rowSelection.value',
+        desc: '初始化或从外部同步的已选标识数组。',
+        instancetType: 'Array',
+        codeExamples: '[1, 3]'
+    },
+    {
+        propsName: 'rowSelection.bulk',
+        desc: '是否显示表头全选控件。',
+        instancetType: 'Boolean',
+        codeExamples: '默认 true'
+    },
+    {
+        propsName: 'rowSelection.onChange',
+        desc: '选择变化后触发，返回已选标识数组。行数据的 checkAble=false 可禁用该行。',
+        instancetType: 'Function(selectedValues)',
+        codeExamples: 'selectedValues => setSelectedValues(selectedValues)'
     }
 ];
 
 const SampleList = [
     {
-        title: '默认',
+        title: '基础表格',
         component: <CommonTable />,
-        info: '常规使用方式',
+        info: '通过 dataSource 提供行，通过 columns 的 data 或 render 定义每个单元格。',
         codeTxt: codePieces.commonTable
     },
     {
-        title: '小尺寸',
+        title: '紧凑尺寸',
         component: <SizeTable />,
-        info: `通过 size 属性置为 'tiny',  设置小尺寸表格`,
+        info: "设置 size='tiny' 减少单元格留白，适合信息密度较高的区域。",
         codeTxt: codePieces.size
     },
-    // {
-    //     title: 'Selection 选择模式',
-    //     component: <SelectionTableDemo />,
-    //     info: '行选择',
-    //     codeTxt: codePieces.rowSelection
-    // },
     {
-        title: 'DataSource Loading',
+        title: '行选择',
+        component: <SelectionTableDemo />,
+        info: 'rowSelection 在第一列注入复选框，并通过 onChange 返回完整的已选标识数组。',
+        codeTxt: codePieces.rowSelection
+    },
+    {
+        title: '异步加载与分页',
         component: <DataSourceTableDemo />,
-        info: '数据异步加载',
+        info: 'loading 负责加载遮罩，pagination 配置负责页码与页容量切换。',
         codeTxt: codePieces.dataSource
     },
     {
-        title: '排序',
+        title: '列排序',
         component: <SortTableDemo />,
-        info: 'Column配置支持排序',
+        info: 'sort 可使用内置数值排序，也可在 onChange 中请求新的服务端数据。',
         codeTxt: codePieces.sort
     },
     {
-        title: '过滤',
+        title: '列筛选',
         component: <FilterTableDemo />,
-        info: 'Column配置支持过滤',
+        info: 'filter 支持候选项筛选、搜索、多选和日期范围模式。',
         codeTxt: codePieces.filter
     },
     {
-        title: '自定义列宽',
-        component: <CustomRowTableDemo />
+        title: '固定列与自适应列宽',
+        component: <CustomRowTableDemo />,
+        info: 'percentWidth、cellStyle 与 fix/fixed 可组合出固定列和横向滚动布局。'
     }
-    // {
-    //     title: '动态改变 DataSource 以及 内部字段内容',
-    //     component: <ActiveTableDemo />,
-    //     info: '',
-    //     codeTxt: codePieces.activeTable
-    // }
 ];
 
-export default class InputDemoPage extends DemoPage {
+export default class TableDemoPage extends DemoPage {
     constructor(props) {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.ColumnInfoList = ColumnInfoList;
-        this.ColumnSortInfoList = ColumnSortInfoList;
-        this.ColumnFilterInfoList = ColumnFilterInfoList;
-        this.RowSelectionInfoList = RowSelectionInfoList;
-
-        this.DemoTitle = 'Table -- CCUI 表格';
-
+        this.DemoTitle = 'Table 表格';
         this.SampleList = SampleList;
     }
 
     renderPageComments() {
         return (
             <div>
-                <div>Table 表格组件， 用于结构化数据展示</div>
-                <div>提供多种基础功能： 分页机制， 多选， 排序， 过滤... 等</div>
-                <div>
-                    当前table组件创建 只支持 “数据配置” 方式， 需要以 dataSource 属性 传入数据源
-                    columns 属性 配置每一列的数据映射以及展示方式
-                </div>
-            </div>
-        );
-    }
-
-    render() {
-        // return (<div style={{ padding: '20px' }}><SortTableDemo /></div>);
-        // return (<div style={{ padding: '20px' }}><FilterTableDemo /></div>);
-
-        return (
-            <div className="cc-table-demo-page">
-                <div className="page">
-                    <div className="page-title"> {this.DemoTitle} </div>
-
-                    <div className="page-description">
-                        <div className="page-content-title">概述</div>
-                        <div className="page-content-body">
-                            <div className="content-pg">{this.renderPageComments()}</div>
-                        </div>
-
-                        <div className="page-content-title">示例</div>
-                        <div className="page-content-body">
-                            <div className="content-pg">{this.renderSamples()}</div>
-                        </div>
-
-                        <div className="page-content-title">属性Api描述</div>
-                        <div className="page-content-body">
-                            <div className="props-desc-table">
-                                <PropsTable data={this.PropsInfoList} />
-                            </div>
-                        </div>
-
-                        <div className="page-content-title">Column 配置字段详情</div>
-                        <div className="page-content-body">
-                            <div className="props-desc-table">
-                                <PropsTable data={this.ColumnInfoList} />
-                            </div>
-                        </div>
-
-                        <div className="page-content-title">排序详情配置</div>
-                        <div className="page-content-body">
-                            <div className="props-desc-table">
-                                <PropsTable data={this.ColumnSortInfoList} />
-                            </div>
-                        </div>
-
-                        <div className="page-content-title">过滤详情配置</div>
-                        <div className="page-content-body">
-                            <div className="props-desc-table">
-                                <PropsTable data={this.ColumnFilterInfoList} />
-                            </div>
-                        </div>
-
-                        <div className="page-content-title">行选择配置</div>
-                        <div className="page-content-body">
-                            <div className="props-desc-table">
-                                <PropsTable data={this.RowSelectionInfoList} />
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <p>Table 用 dataSource 与 columns 展示结构化数据，并提供加载、分页、选择、排序、筛选、展开行和固定列能力。</p>
+                <p>列的 render 和 data/computed 是当前最稳定的数据映射入口；复杂交互建议把状态保留在页面层，并通过回调更新数据源。</p>
             </div>
         );
     }

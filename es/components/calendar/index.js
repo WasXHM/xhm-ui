@@ -165,7 +165,7 @@ class Calendar extends Component {
     let selectMode = this.state.selectMode;
     if (selectMode === 'day') {
       return /*#__PURE__*/React.createElement("div", {
-        className: "cc-calendar-header"
+        className: "xhm-calendar-header"
       }, /*#__PURE__*/React.createElement("span", {
         className: "prev-btn icon-arrow iconfont cuicon-double-arrow-left",
         onClick: this.prevYear
@@ -173,10 +173,10 @@ class Calendar extends Component {
         className: "prev-btn left-arrow icon-arrow iconfont cuicon-arrow-left",
         onClick: this.prevMonth
       }), /*#__PURE__*/React.createElement("span", {
-        className: "cc-calendar-header-year-label",
+        className: "xhm-calendar-header-year-label",
         onClick: () => this.changeMode('year')
       }, currentMoment.format('YYYY')), /*#__PURE__*/React.createElement("span", {
-        className: "cc-calendar-header-month-label",
+        className: "xhm-calendar-header-month-label",
         onClick: () => this.changeMode('month')
       }, currentMoment.format('MM')), /*#__PURE__*/React.createElement("span", {
         className: "next-btn icon-arrow iconfont cuicon-arrow-right1",
@@ -188,12 +188,12 @@ class Calendar extends Component {
     }
     if (selectMode === 'month') {
       return /*#__PURE__*/React.createElement("div", {
-        className: "cc-calendar-header"
+        className: "xhm-calendar-header"
       }, /*#__PURE__*/React.createElement("span", {
         className: "icon-arrow iconfont cuicon-double-arrow-left",
         onClick: this.prevYear
       }), /*#__PURE__*/React.createElement("span", {
-        className: "cc-calendar-header-year-label",
+        className: "xhm-calendar-header-year-label",
         onClick: () => this.changeMode('year')
       }, currentMoment.format('YYYY')), /*#__PURE__*/React.createElement("span", {
         className: "icon-arrow iconfont cuicon-double-arrow-right",
@@ -203,12 +203,12 @@ class Calendar extends Component {
     if (selectMode === 'year') {
       let yearRangeArr = this.state.yearRangeArr || [];
       return /*#__PURE__*/React.createElement("div", {
-        className: "cc-calendar-header"
+        className: "xhm-calendar-header"
       }, /*#__PURE__*/React.createElement("span", {
         className: "icon-arrow iconfont cuicon-double-arrow-left",
         onClick: this.prev12Year
       }), /*#__PURE__*/React.createElement("span", {
-        className: "cc-calendar-header-year-label"
+        className: "xhm-calendar-header-year-label"
       }, yearRangeArr[0], " ~ ", yearRangeArr[11]), /*#__PURE__*/React.createElement("span", {
         className: "icon-arrow iconfont cuicon-double-arrow-right",
         onClick: this.next12Year
@@ -217,10 +217,10 @@ class Calendar extends Component {
   }
   generateWeeklyHeader() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-date-week-row"
+      className: "xhm-calendar-date-week-row"
     }, this.cDExportService.weekDayTinyLabelArr.map(label => /*#__PURE__*/React.createElement("span", {
       key: label,
-      className: "cc-calendar-date-day-piece week-label"
+      className: "xhm-calendar-date-day-piece week-label"
     }, /*#__PURE__*/React.createElement(Tw, null, label))));
   }
   checkDateIsSelected(date) {
@@ -239,7 +239,7 @@ class Calendar extends Component {
   generateDayPiece(date) {
     return /*#__PURE__*/React.createElement("span", {
       key: date,
-      className: 'cc-calendar-date-day-piece' + (this.checkDateIsSelected(date) ? ' selected' : '') + (IsToday(date) ? ' is-today' : '') + (NotCurrentMonth(date, this.state.viewDate) ? ' not-current' : ' current') + (this.checkDateIsDisabled(date) ? ' disabled' : ''),
+      className: 'xhm-calendar-date-day-piece' + (this.checkDateIsSelected(date) ? ' selected' : '') + (IsToday(date) ? ' is-today' : '') + (NotCurrentMonth(date, this.state.viewDate) ? ' not-current' : ' current') + (this.checkDateIsDisabled(date) ? ' disabled' : ''),
       onClick: () => this.selectDate(date)
     }, /*#__PURE__*/React.createElement("span", {
       className: "date-number-wrap"
@@ -253,7 +253,7 @@ class Calendar extends Component {
       monthNum = dateNumMap.m;
     let weeklyDaysRows = this.cDExportService.getMonthlyBlockWeekDaysRows(monthNum, yearNum, this.props.weekRowCount);
     return weeklyDaysRows.map((datesRow, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-date-week-row",
+      className: "xhm-calendar-date-week-row",
       key: idx
     }, datesRow.map(date => this.generateDayPiece(date, datesRow))));
   }
@@ -279,11 +279,11 @@ class Calendar extends Component {
     let selectedDate = this.state.selectedDate;
     let currentInSelectedYear = moment(currentViewDate).year() === moment(selectedDate).year();
     return monthLabelMatrix.map((row, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-date-month-row",
+      className: "xhm-calendar-date-month-row",
       key: idx
     }, row.map((monthPiece, idx) => /*#__PURE__*/React.createElement("span", {
       key: idx,
-      className: 'cc-calendar-date-month-piece' + (currentInSelectedYear && moment(selectedDate).month() === monthPiece.monthIdx ? ' selected' : ''),
+      className: 'xhm-calendar-date-month-piece' + (currentInSelectedYear && moment(selectedDate).month() === monthPiece.monthIdx ? ' selected' : ''),
       onClick: () => this.selectMonth(monthPiece.monthIdx)
     }, /*#__PURE__*/React.createElement("span", {
       className: "month-label-wrap"
@@ -318,11 +318,11 @@ class Calendar extends Component {
     let yearArr = this.state.yearRangeArr || [];
     let yearMatrix = ArrToMatrix(yearArr, 4);
     return yearMatrix.map((row, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-date-month-row",
+      className: "xhm-calendar-date-month-row",
       key: idx
     }, row.map((year, idx) => /*#__PURE__*/React.createElement("span", {
       key: idx,
-      className: 'cc-calendar-date-month-piece' + (moment(selectedDate).year() === year ? ' selected' : ''),
+      className: 'xhm-calendar-date-month-piece' + (moment(selectedDate).year() === year ? ' selected' : ''),
       onClick: () => this.selectYear(year)
     }, /*#__PURE__*/React.createElement("span", {
       className: "month-label-wrap"
@@ -332,22 +332,22 @@ class Calendar extends Component {
   }
   generateFooter() {
     return this.state.withTodayBtn ? /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-footer"
+      className: "xhm-calendar-footer"
     }, /*#__PURE__*/React.createElement("span", {
-      className: "cc-calendar-today-btn",
+      className: "xhm-calendar-today-btn",
       onClick: () => this.selectDate(moment().format('YYYY-MM-DD'))
     }, /*#__PURE__*/React.createElement(Tw, null, "TODAY"))) : null;
   }
   render() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar",
+      className: "xhm-calendar",
       style: this.props.style
     }, this.generateHeader(), this.state.selectMode === 'day' && /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-day-container"
+      className: "xhm-calendar-day-container"
     }, this.generateWeeklyHeader(), this.generateWeeklyRows()), this.state.selectMode === 'month' && /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-month-container"
+      className: "xhm-calendar-month-container"
     }, this.generateMonthPiecesMatrix()), this.state.selectMode === 'year' && /*#__PURE__*/React.createElement("div", {
-      className: "cc-calendar-year-container"
+      className: "xhm-calendar-year-container"
     }, this.generateYearPiecesMatrix()), this.generateFooter());
   }
   triggerOnChange() {

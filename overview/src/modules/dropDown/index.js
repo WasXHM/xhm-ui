@@ -1,93 +1,124 @@
-import React, { Component } from 'react';
+import React from 'react';
 
 import DemoPage from './../../components/DemoPage';
-import PropsTable from './../../components/PropsTable'
 
 import Demo1 from './demo1';
 import Demo2 from './demo2';
 import Demo3 from './demo3';
 import Demo4 from './demo4';
 import Demo5 from './demo5';
-
 import codePieces from './codePieces';
 
 const PropsInfoList = [
     {
         propsName: 'visible',
-        desc: '下拉开关',
+        desc: '受控显示状态；组件内部触发显示或隐藏时会同步调用 onVisibleChange。',
         instancetType: 'Boolean',
-        codeExamples: `默认: false`
+        codeExamples: '默认: false'
     },
     {
-        propsName: 'withArrow',
-        desc: '弹框是否出现箭头',
-        instancetType: 'Boolean',
-        codeExamples: `默认: false`
-    },
-    {
-        propsName: 'menu',
-        desc: '指定下拉框内容组件（ 兼容 AntDesign Dropdown Api ）',
-        instancetType: 'React Component Instance',
-        codeExamples: ``
+        propsName: 'onVisibleChange',
+        desc: '显示状态因悬浮、点击、遮罩或实例方法发生变化后触发。',
+        instancetType: 'Function(visible)',
+        codeExamples: '—'
     },
     {
         propsName: 'trigger',
-        desc: `触发展开的方式, 默认悬浮触发展开`,
-        instancetType: 'Array[String]',
-        codeExamples: `默认: [ 'hover' ]， 当前可选 'click', 'hover'`
+        desc: '触发方式数组。hover 会在移入时打开、移出时关闭；click 会在点击时打开，并可点击外部关闭。',
+        instancetType: "Array<'hover' | 'click'>",
+        codeExamples: "默认: ['hover']"
+    },
+    {
+        propsName: 'menu / overlay',
+        desc: '直接指定浮层内容；未提供时使用第二个子元素作为浮层内容。menu 与 overlay 是等价入口。',
+        instancetType: 'ReactNode',
+        codeExamples: '—'
+    },
+    {
+        propsName: 'withArrow',
+        desc: '是否在浮层与触发元素之间显示方向箭头。',
+        instancetType: 'Boolean',
+        codeExamples: '默认: false'
     },
     {
         propsName: 'preventHide',
-        desc: `阻止默认的关闭弹框行为`,
+        desc: '阻止组件内置的移出或点击外部关闭行为，适合由业务代码自行控制 visible。',
         instancetType: 'Boolean',
-        codeExamples: `默认: false`
+        codeExamples: '默认: false'
+    },
+    {
+        propsName: 'disabled',
+        desc: '禁用触发行为。触发元素仍会正常渲染。',
+        instancetType: 'Boolean',
+        codeExamples: '默认: false'
+    },
+    {
+        propsName: 'offset',
+        desc: '浮层相对默认位置的像素偏移。',
+        instancetType: '{ top?: Number, left?: Number }',
+        codeExamples: '{ top: 8, left: 0 }'
+    },
+    {
+        propsName: 'inheritWidth',
+        desc: '让浮层宽度继承触发元素的实际宽度。',
+        instancetType: 'Boolean',
+        codeExamples: '默认: false'
+    },
+    {
+        propsName: 'id',
+        desc: '供全局管理器精确定位实例的标识。',
+        instancetType: 'String',
+        codeExamples: "$ccDropDown.open('profile-menu')"
+    },
+    {
+        propsName: 'refInstance',
+        desc: '获取 DropDown 实例，可调用 show()、hide() 与 adujstLayout()。',
+        instancetType: 'Function(instance)',
+        codeExamples: '—'
+    },
+    {
+        propsName: '$ccDropDown.open(id?)',
+        desc: '打开指定 id 的实例；不传 id 时打开注册池中的首个未激活实例。',
+        instancetType: 'Function',
+        codeExamples: '$ccDropDown.open()'
+    },
+    {
+        propsName: '$ccDropDown.hide(id?)',
+        desc: '关闭指定 id 的实例；不传 id 时关闭最近激活的实例。',
+        instancetType: 'Function',
+        codeExamples: '$ccDropDown.hide()'
     }
 ];
 
-const InstanceMethodsList = [
-    {
-        propsName: 'open',
-        desc: '开启弹框: 指定参数 id 时，打开 特定id 属性的 dropDown 实例， 不指定 参数id 时， 打开页面上创建的一个 dropDown 实例， 优先级为 先创建的 先打开',
-        instancetType: 'Function',
-        codeExamples: `$ccDropDown.open() 或 $ccDropDown.open('Open_1')`
-    },
-    {
-        propsName: 'hide',
-        desc: '关闭弹框: 指定参数 id 时，关闭 特定id 属性的 dropDown 实例， 不指定 参数id 时， 关闭页面上创建的一个 dropDown 实例， 优先级为 最后打开的 dropDown 最先关闭。',
-        instancetType: 'Function',
-        codeExamples: `$ccDropDown.hide() 或 $ccDropDown.hide('Open_1')`
-    },
-]
-
 const SampleList = [
     {
-        title: '默认',
+        title: '受控点击触发',
         component: <Demo1 />,
-        info: '常规使用方式',
+        info: '通过 visible 与 onVisibleChange 同步展示状态，点击浮层外部即可关闭。',
         codeTxt: codePieces.demo1
     },
     {
-        title: 'Overlay Property',
-        component: <Demo4 />,
-        info: '指定下拉框内容组件（ 兼容 AntDesign Dropdown Api ）',
-        codeTxt: codePieces.demo4
-    },
-    {
-        title: '点击触发',
-        component: <Demo3 />,
-        info: '鼠标点击触发下拉事件',
-        codeTxt: codePieces.demo3
-    },
-    {
-        title: '定制触发行为',
+        title: '自定义触发与关闭',
         component: <Demo2 />,
-        info: '可在DropDown内部组件上定制触发开启关闭的时机',
+        info: '清空 trigger 并开启 preventHide 后，由业务事件完整控制开关。',
         codeTxt: codePieces.demo2
     },
     {
-        title: '侵入式全局控制 Dropdown 开关状态',
+        title: '点击触发与箭头',
+        component: <Demo3 />,
+        info: 'trigger 支持 click；withArrow 会根据浮层位于触发元素上方或下方调整方向。',
+        codeTxt: codePieces.demo3
+    },
+    {
+        title: 'menu / overlay 内容',
+        component: <Demo4 />,
+        info: '浮层内容也可以通过 menu 或 overlay 传入，此时只需提供一个触发子元素。',
+        codeTxt: codePieces.demo4
+    },
+    {
+        title: '全局实例管理',
         component: <Demo5 />,
-        info: '通过 $ccDropDown 对象， 可以手动触发指定(默认) DropDown 实例的开启关闭状态',
+        info: '$ccDropDown 是当前公开导出的全局实例管理器，可按 id 打开或关闭组件。',
         codeTxt: codePieces.demo5
     }
 ];
@@ -97,52 +128,16 @@ export default class DropDownDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'DropDown -- CCUI 下拉容器 组件';
-
+        this.DemoTitle = 'DropDown 下拉容器';
         this.SampleList = SampleList;
-
-        this.instanceMethodsLIst = InstanceMethodsList;
     }
-
-    // render() {
-    //     return <div>
-    //         <div><Demo2 id="dp1" /></div>
-    //         <div><Demo2 id="dp2" /></div>
-    //         <div><Demo2 id="dp3" /></div>
-    //         <div><Demo2 id="dp4" /></div>
-    //         <div><Demo2 id="dp5" /></div>
-    //     </div>;
-    // }
 
     renderPageComments() {
         return (
             <div>
-                <div>
-                    DropDown 组件 提供类似AntDesign Dropdown 的Api 设置方式， 作为容器类型组件使用{' '}
-                </div>
-                <div>
-                    DropDown 容器内第一个子元素将作为行为触发元素，
-                    第二个元素将作为下拉框内的内容元素
-                </div>
+                <p>DropDown 将第一个子元素作为触发元素，将第二个子元素作为浮层内容，并把浮层挂载到 document.body。</p>
+                <p>触发元素必须是可接收 id 与鼠标事件的 React 元素。浮层会自动处理视口右侧和底部溢出，但不会监听滚动或窗口缩放持续重排。</p>
             </div>
         );
-    }
-
-    render () {
-        return (
-            <>
-            { DemoPage.prototype.render.call(this) }
-            {/*<Demo3 />*/}
-
-            <div style={{margin: '20px'}}>
-                <div className="page-content-title" style={{ fontSize: "14px", marginBottom: "16px" }}> $ccDropDown 实例方法 </div>
-                <div className="page-content-body">
-                  <div className="props-desc-table">
-                    <PropsTable data={this.instanceMethodsLIst} />
-                  </div>
-                </div>
-            </div>
-            </>
-        )
     }
 }

@@ -1,33 +1,16 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React from 'react';
 
 import { Tooltip } from 'xhm-ui';
 
-export default class Lzf extends Component {
-    constructor(props) {
-        super(props);
-
-        this.state = {};
-    }
-
-    render() {
-        return (
-            <div style={{ padding: '10px' }}>
-                <span>这是缩略文本...</span>
-                <Tooltip panelHold>
-                    <div>
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                        这是完整文本这是完整文本这是完整文本
-                        <br />
-                    </div>
-                </Tooltip>
-            </div>
-        );
-    }
+export default function TooltipHoldDemo() {
+    return (
+        <div style={{ padding: '10px' }}>
+            <span className="span-btn">悬浮后移入提示层</span>
+            <Tooltip panelHold>
+                <div style={{ maxWidth: '280px' }}>
+                    panelHold 开启后，可以把鼠标移到这段较长的说明上继续阅读。
+                </div>
+            </Tooltip>
+        </div>
+    );
 }

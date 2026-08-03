@@ -57,11 +57,11 @@ class Radiobox extends Component {
 
         return (
             <div
-                className={classes({ 'cc-radiobox': true, selected: selected, disabled: disabled })}
+                className={classes({ 'xhm-radiobox': true, selected: selected, disabled: disabled })}
                 onClick={this.onSelectValue}
             >
                 <span className={'iconfont radio-icon ' + iconClass}></span>
-                <span className="cc-radio-label-content">{this.props.children}</span>
+                <span className="xhm-radio-label-content">{this.props.children}</span>
             </div>
         );
     }
@@ -128,7 +128,7 @@ export class RadioboxGroup extends Component {
     render() {
         let children = this.injectRadioboxChildren();
 
-        return <div className="cc-radiobox-group" style={this.props.style}>{children}</div>;
+        return <div className="xhm-radiobox-group" style={this.props.style}>{children}</div>;
     }
 }
 

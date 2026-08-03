@@ -46,12 +46,14 @@ export default class TableDemo extends Component {
               title: 'ID',
               dataIndex: 'key',
               key: 'key',
+              data: data => data.key,
               percentWidth: '5'
             },
             {
               title: '姓名',
               dataIndex: 'name',
               key: 'name',
+              data: data => data.name,
               // percentWidth: '20'
             },
             {
@@ -65,6 +67,7 @@ export default class TableDemo extends Component {
               title: '年龄',
               dataIndex: 'age',
               key: 'age',
+              data: data => data.age,
               percentWidth: '10'
             },
             {
@@ -162,6 +165,7 @@ export default class TableDemo extends Component {
               title: '姓名',
               dataIndex: 'name',
               key: 'name',
+              data: data => data.name,
               // percentWidth: '20'
             },
             {
@@ -175,6 +179,7 @@ export default class TableDemo extends Component {
               title: '年龄',
               dataIndex: 'age',
               key: 'age',
+              data: data => data.age,
               // percentWidth: '10'
             },
             {
@@ -277,12 +282,14 @@ export default class TableDemo extends Component {
               title: 'ID',
               dataIndex: 'key',
               key: 'key',
+              data: data => data.key,
               // percentWidth: '10'
             },
             {
               title: '姓名',
               dataIndex: 'name',
               key: 'name',
+              data: data => data.name,
               // percentWidth: '20'
             },
             {
@@ -296,12 +303,14 @@ export default class TableDemo extends Component {
               title: '年龄',
               dataIndex: 'age',
               key: 'age',
+              data: data => data.age,
               // percentWidth: '10'
             },
             {
               title: '体重',
               dataIndex: 'weight',
               key: 'weight',
+              data: data => data.weight,
             },
             {
               title: '爱吃',
@@ -434,6 +443,7 @@ export default class TableDemo extends Component {
               title: '姓名',
               dataIndex: 'name',
               key: 'name',
+              data: data => data.name,
               // percentWidth: '20'
             },
             {
@@ -447,6 +457,7 @@ export default class TableDemo extends Component {
               title: '年龄',
               dataIndex: 'age',
               key: 'age',
+              data: data => data.age,
               // percentWidth: '10'
               sort: {
                   enable: true,
@@ -460,6 +471,7 @@ export default class TableDemo extends Component {
               title: '体重',
               dataIndex: 'weight',
               key: 'weight',
+              data: data => data.weight,
               // percentWidth: '10'
               sort: {
                   enable: true,
@@ -602,12 +614,14 @@ export default class TableDemo extends Component {
               title: '姓名',
               dataIndex: 'name',
               key: 'name',
+              data: data => data.name,
               // percentWidth: '20'
             },
             {
               title: '昵称',
               dataIndex: 'nickName',
               key: 'nickName',
+              data: data => data.nickName,
               filter: {
                   dataSource: [{ name: '晚安说', value: '晚安说' }, { name: 'Cat', value: 'Cat' }],
                   value: null,
@@ -620,6 +634,7 @@ export default class TableDemo extends Component {
             {
               title: '地址',
               dataIndex: 'address',
+              data: data => data.address,
               // key: 'address'
               filter: {
                   value: null,
@@ -633,6 +648,7 @@ export default class TableDemo extends Component {
             {
                 title: '生日',
                 dataIndex: 'birthday',
+                data: data => data.birthday,
                 filter: {
                     type: 'date-range',
                     onChange: () => {}

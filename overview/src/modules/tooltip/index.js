@@ -1,105 +1,110 @@
-import React, { Component } from 'react';
-import { Tooltip } from 'xhm-ui';
+import React from 'react';
 
 import DemoPage from './../../components/DemoPage';
-
-// export default class Lzf extends Component {
-//     constructor(props) {
-//         super(props);
-//
-//         this.state = {};
-//     }
-//
-//     render() {
-//         return (
-//             <div style={{ padding: '10px' }}>
-//                 <span>TRIGGER</span>
-//                 <Tooltip>
-//                     <div>This is Tooltip Container ~</div>
-//                 </Tooltip>
-//             </div>
-//         );
-//     }
-// }
 
 import Demo1 from './demo1';
 import Demo2 from './demo2';
 import Demo3 from './demo3';
 import AutoModeDemo from './autoModeDemo';
 import Demo4 from './demo4';
-
 import codePieces from './codePieces';
 
+const globalManagerCode = `
+import React, { useEffect } from 'react';
+import { $ccTooltip } from 'xhm-ui';
+
+export default function Demo() {
+    useEffect(() => {
+        $ccTooltip.appendTooltip('.summary-cell', 'auto');
+        return () => $ccTooltip.removeTooltip('.summary-cell');
+    }, []);
+
+    return <div className="summary-cell">可能被省略的文本</div>;
+}
+`;
 
 const PropsInfoList = [
     {
-        propsName: 'panelHold',
-        desc: '继承自Popup: 鼠标移入气泡内， 是否需要维持气泡显示， false-不维持 true-维持',
-        instancetType: 'Boolean',
-        codeExamples: `默认: false`
-    },
-    {
-        propsName: 'offset',
-        desc: '继承自Popup: 悬浮偏移量, { top: 10, left: 10 }, 单位 px',
-        instancetType: 'Object',
-        codeExamples: `默认: null`
+        propsName: 'children',
+        desc: '提示内容。Tooltip 紧跟在触发元素之后，不会额外包裹触发元素。',
+        instancetType: 'ReactNode',
+        codeExamples: '必填',
+        required: true
     },
     {
         propsName: 'mode',
-        desc: 'Tooltip 渲染模式, "visible"-显示(默认)； "auto"-自适应Handler元素是否有被隐藏部分',
+        desc: 'visible 始终允许悬浮显示；auto 仅在触发元素存在文本溢出时显示。',
+        instancetType: "'visible' | 'auto'",
+        codeExamples: "默认: 'visible'"
+    },
+    {
+        propsName: 'panelHold',
+        desc: '继承自 Popup；鼠标移入提示层后维持显示。',
+        instancetType: 'Boolean',
+        codeExamples: '默认: false'
+    },
+    {
+        propsName: 'offset',
+        desc: '继承自 Popup；相对触发元素左下角的像素偏移。',
+        instancetType: '{ top?: Number, left?: Number }',
+        codeExamples: '默认: { top: 2, left: 0 }'
+    },
+    {
+        propsName: 'overlayClassName',
+        desc: '继承自 Popup；追加到提示层节点上的类名。',
         instancetType: 'String',
-        codeExamples: `默认: "visible"`
+        codeExamples: '—'
+    },
+    {
+        propsName: 'overlayStyle',
+        desc: '继承自 Popup；追加到提示层节点上的行内样式。',
+        instancetType: 'Object',
+        codeExamples: '{ maxWidth: 320 }'
+    },
+    {
+        propsName: '$ccTooltip.appendTooltip(selector, mode?)',
+        desc: '为后续匹配选择器的 DOM 节点注册全局悬浮提示；mode 传 visible 时始终显示，其余值按文本溢出判断。',
+        instancetType: 'Function',
+        codeExamples: "$ccTooltip.appendTooltip('.summary-cell', 'auto')"
+    },
+    {
+        propsName: '$ccTooltip.removeTooltip(selector)',
+        desc: '移除指定选择器对应的全局 mouseenter 监听，应在组件卸载时调用。',
+        instancetType: 'Function',
+        codeExamples: "$ccTooltip.removeTooltip('.summary-cell')"
     }
 ];
 
 const SampleList = [
     {
-        title: '默认',
+        title: '基础提示',
         component: <Demo1 />,
-        info: '常规使用方式',
+        info: '默认 visible 模式下，只要鼠标进入触发元素就会显示内容。',
         codeTxt: codePieces.demo1
     },
     {
-        title: 'Auto Mode',
+        title: '文本溢出检测',
         component: <AutoModeDemo />,
-        info: 'Auto 模式可根据Handler元素是否有被隐藏的部分决定是否展示 tooltip 内容',
+        info: '修改输入内容：只有触发元素实际出现横向省略时，auto 模式才显示提示。',
         codeTxt: codePieces.autoDemo
     },
     {
-        title: '悬浮维持显示',
+        title: '允许移入提示层',
         component: <Demo2 />,
-        info: '鼠标移入弹出框可阻止弹出框消失',
+        info: 'panelHold 适合内容较长、需要把鼠标移入提示层的场景。',
         codeTxt: codePieces.demo2
     },
     {
-        title: '偏移',
+        title: '位置偏移',
         component: <Demo3 />,
-        info: '悬浮偏移量设置',
+        info: '通过 offset 微调提示层位置。',
         codeTxt: codePieces.demo3
     },
     {
-        title: '全局控制支持',
+        title: '全局选择器挂载',
         component: <Demo4 />,
-        info: '通过 $ccTooltip 凭空挂载 tooltip 元素到指定 dom 节点',
-        codeTxt: `
-...
-componentDidMount () {
-    $ccTooltip.appendTooltip('.any-special-class-selector-001');
-
-    $ccTooltip.appendTooltip('.ant-picker-body .ant-picker-calendar-date-value', 'visible');
-
-    $ccTooltip.appendTooltip('.ant-table-filter-dropdown .ant-tree-node-content-wrapper.ant-tree-node-content-wrapper-normal', 'visible');
-}
-
-componentWillUnmount() {
-    $ccTooltip.removeTooltip('.any-special-class-selector-001');
-
-    $ccTooltip.removeTooltip('.ant-picker-body .ant-picker-calendar-date-value');
-
-    $ccTooltip.removeTooltip('.ant-table-filter-dropdown .ant-tree-node-content-wrapper.ant-tree-node-content-wrapper-normal');
-}
-...
-        `
+        info: '全局管理器适合无法逐个插入 Tooltip 组件的既有 DOM；请始终配对卸载监听。',
+        codeTxt: globalManagerCode
     }
 ];
 
@@ -108,24 +113,15 @@ export default class TooltipDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Tooltip -- CCUI Tooltip 组件';
-
+        this.DemoTitle = 'Tooltip 文字提示';
         this.SampleList = SampleList;
     }
-
-    // render () {
-    //     return <Demo4 />;
-    // }
 
     renderPageComments() {
         return (
             <div>
-                <div>Tooltip 组件， 继承自 Popup 类交互组件的基础功能实现， 增加动态判断是否需要展示 tooltip 的属性</div>
-                <div>
-                    Tooltip 组件将前一个兄弟组件作为行为触发元素( 设计用以在于 1. 不破坏界面元素层级，
-                    2. 参考 material-ui 设计 )，
-                    <div>子组件将作为下拉框内的内容元素。</div>
-                </div>
+                <p>Tooltip 继承 Popup 的悬浮与 Portal 能力，并增加基于文本溢出的 auto 模式。</p>
+                <p>组件模式要求 Tooltip 紧邻触发 DOM。全局管理器只复制目标元素的 innerText，不支持富文本提示内容。</p>
             </div>
         );
     }

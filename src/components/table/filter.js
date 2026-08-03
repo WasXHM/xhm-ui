@@ -122,7 +122,7 @@ class ColumnFilter extends Component {
         return (
             <span
                 className={classes({
-                    'cc-column-filter-container': true,
+                    'xhm-column-filter-container': true,
                     active: isActive
                 })}
                 onClick={this.setDirection}
@@ -137,7 +137,7 @@ class ColumnFilter extends Component {
                         offset={{ left: -13 }}
                     >
                         <i className="iconfont cuicon-filter1 filter" onClick={this.openToggle}></i>
-                        <div className="cc-table-column-filter-popup-container popup-container" style={{ padding: this.props.type == 'date-range' ? '0 1px' : '0 4px' }}>
+                        <div className="xhm-table-column-filter-popup-container popup-container" style={{ padding: this.props.type == 'date-range' ? '0 1px' : '0 4px' }}>
                             <ColumnFilterComponent
                                 search={this.state.search}
                                 bulk={this.state.bulk}
@@ -218,7 +218,7 @@ class DataSourceFilterComponent extends Component {
 
         return (
             <div>
-                <div className="cc-table-filter-selector">
+                <div className="xhm-table-filter-selector">
                     {false && dataSource.map(data => (
                         <div key={data.name}>
                             <Select.Option
@@ -240,7 +240,7 @@ class DataSourceFilterComponent extends Component {
                         onCheckChanged={checkedIds => this.setState({ selectedValue: checkedIds })}
                     ></CheckableTree>
                 </div>
-                <div className="cc-table-filter-btn-container">
+                <div className="xhm-table-filter-btn-container">
                     <Button type="cancel" size="tiny" onClick={this.cancel}>
                         取消
                     </Button>
@@ -272,7 +272,7 @@ class DateRangeFilterComponent extends Component {
 
     render() {
         return (
-            <div className="cc-table-filter-date-range-pick">
+            <div className="xhm-table-filter-date-range-pick">
                 <DateRangePickerWithHoldPanel calendarVisible={true} value={this.props.value} onChange={this.submit}/>
             </div>
         );

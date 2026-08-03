@@ -12,11 +12,11 @@ function AccordionItem(props) {
     children
   } = props;
   return /*#__PURE__*/React.createElement("div", {
-    className: "cc-accordion-item"
+    className: "xhm-accordion-item"
   }, /*#__PURE__*/React.createElement("div", {
-    className: classNames('cc-accordion-item-title', ItemTriggerClickHandlerClass)
+    className: classNames('xhm-accordion-item-title', ItemTriggerClickHandlerClass)
   }, title), /*#__PURE__*/React.createElement("div", {
-    className: "cc-accordion-item-content"
+    className: "xhm-accordion-item-content"
   }, children));
 }
 AccordionItem.propTypes = propTypes;

@@ -1,9 +1,9 @@
-.cc-tabs .tabs-nav {
+.xhm-tabs .tabs-nav {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   border-bottom: 1px solid #e2e6e9; }
-  .cc-tabs .tabs-nav .tabs-nav-title {
+  .xhm-tabs .tabs-nav .tabs-nav-title {
     height: 42px;
     line-height: 42px;
     font-size: 14px;
@@ -13,7 +13,7 @@
     cursor: pointer;
     margin-right: 24px;
     position: relative; }
-  .cc-tabs .tabs-nav .tabs-nav-title.active:after {
+  .xhm-tabs .tabs-nav .tabs-nav-title.active:after {
     content: '';
     display: block;
     width: 100%;
@@ -22,20 +22,20 @@
     position: absolute;
     bottom: 0;
     transition: width 0.3s, left 0.3s, right 0.3s; }
-  .cc-tabs .tabs-nav .disabled {
+  .xhm-tabs .tabs-nav .disabled {
     cursor: not-allowed;
     color: rgba(0, 0, 0, 0.25); }
 
-.cc-tabs .tabs-tab {
+.xhm-tabs .tabs-tab {
   padding: 10px 0; }
 
-.cc-tabs .tabs-content-wrapper {
+.xhm-tabs .tabs-content-wrapper {
   display: none; }
 
-.cc-tabs .tabs-content-wrapper.active {
+.xhm-tabs .tabs-content-wrapper.active {
   display: block; }
 
-.cc-tabs .tabs-content {
+.xhm-tabs .tabs-content {
   font-size: 14px;
   text-align: left;
   min-width: 200px; }

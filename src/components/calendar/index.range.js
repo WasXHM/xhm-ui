@@ -171,7 +171,7 @@ class RangeCalendar extends Calendar {
             <span
                 key={date}
                 className={
-                    'cc-calendar-date-day-piece' +
+                    'xhm-calendar-date-day-piece' +
                     (this.checkDateIsSelected(date) ? ' selected' : '') +
                     (IsToday(date) ? ' is-today' : '') +
                     (NotCurrentMonth(date, this.state.viewDate) ? ' not-current' : ' current') +
@@ -189,7 +189,7 @@ class RangeCalendar extends Calendar {
                 <span className="date-number-wrap">
                     <span className="date-number">{moment(date).format('DD')}</span>
                 </span>
-                <span className="cc-calendar-date-day-piece-rect"></span>
+                <span className="xhm-calendar-date-day-piece-rect"></span>
             </span>
         );
     }

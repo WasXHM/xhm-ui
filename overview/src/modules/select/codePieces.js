@@ -1,5 +1,5 @@
 const demo1 = `
-import React, { Component, useState } from 'react';
+import React, { useState } from 'react';
 
 import { SuperSelect as Select } from 'xhm-ui';
 
@@ -936,7 +936,7 @@ export default function (props) {
             <Option value="gold">GOLD</Option>
             <Option value="dodgerblue">BLUE</Option>
             <Option value="rgb(0, 0, 0)">BLACK</Option>
-            <Option value="rgb(43, 149, 179)">驰骛蓝</Option>
+            <Option value="rgb(43, 149, 179)">rgb(43, 149, 179)</Option>
             <Option value="rgb(227, 174, 0)">百威黄</Option>
         </Select>
     );
@@ -992,7 +992,7 @@ const themeColors = [{
 }, {
     value: 'black', label: 'BLACK',
 }, {
-    value: 'rgb(43, 149, 179)', label: '驰骛蓝',
+    value: 'rgb(43, 149, 179)', label: 'rgb(43, 149, 179)',
 }, {
     value: 'rgb(227, 174, 0)', label: '百威黄',
 }];
@@ -1222,7 +1222,7 @@ export default function (props) {
 `;
 
 const demo13 = `
-import React, { Component, useState } from 'react';
+import React, { useState } from 'react';
 
 import { SuperSelect as Select } from 'xhm-ui';
 
@@ -1251,21 +1251,20 @@ const MakeSegmentGroupList = function () {
     ];
 };
 
-export default function (props) {
-    let [segmentGroupId, setSegmentGroupId] = useState();
+export default function TagSelectDemo() {
+    const [segmentGroupIds, setSegmentGroupIds] = useState(['boboChicken', 'rice']);
 
     return (
         <div>
             <Select
-                value={segmentGroupId}
+                value={segmentGroupIds}
                 options={MakeSegmentGroupList()}
-                onChange={setSegmentGroupId}
-                style={{ width: '220px' }}
+                onChange={setSegmentGroupIds}
                 multi
                 mode="tag"
-                style={{width: '300px'}}
+                style={{ width: '300px' }}
             ></Select>
-            <span>选中人群分组ID: {segmentGroupId}</span>
+            <div>当前值：{segmentGroupIds.join(', ') || '暂无'}</div>
         </div>
     );
 }
@@ -2240,8 +2239,8 @@ const demo15 = {
     demoCss: `
     .custom-selector-drop-panel {
         position: relative;
-        .cc-select-option-wrapper { padding: 2px 0; }
-        .cc-select-option { display: block; position: relative; padding-left: 16px; padding-right: 16px; }
+        .xhm-select-option-wrapper { padding: 2px 0; }
+        .xhm-select-option { display: block; position: relative; padding-left: 16px; padding-right: 16px; }
 
         .object-name-wrapper {
             padding: 0px 8px;
@@ -2253,8 +2252,8 @@ const demo15 = {
             top: 50%; margin-top: -11px;
         }
 
-        .cc-select-option-wrapper:hover .object-name-wrapper,
-        .cc-select-option-wrapper.selected .object-name-wrapper {
+        .xhm-select-option-wrapper:hover .object-name-wrapper,
+        .xhm-select-option-wrapper.selected .object-name-wrapper {
             background: #FFF;
             color: #707E9B;
         }
@@ -2271,8 +2270,8 @@ const demo15 = {
         }
 
         .subject-filter-header, .action-filter-header {
-            .cc-form-input-wrap { border: none; padding: 1px 8px; }
-            .cc-form-input-wrap input {
+            .xhm-form-input-wrap { border: none; padding: 1px 8px; }
+            .xhm-form-input-wrap input {
                 line-height: 16px;
             }
         }
@@ -2290,7 +2289,7 @@ const demo15 = {
         }
     }
     .object-filter-checkboxgroup-wrapper {
-        .cc-checkbox { display: block; }
+        .xhm-checkbox { display: block; }
     }
     `
 };
@@ -2648,8 +2647,8 @@ const demo17 = {
         }
 
         .id-filter-header {
-            .cc-form-input-wrap { padding: 2px 8px; padding-left: 22px; }
-            .cc-form-input-wrap input {
+            .xhm-form-input-wrap { padding: 2px 8px; padding-left: 22px; }
+            .xhm-form-input-wrap input {
                 line-height: 22px;
             }
         }

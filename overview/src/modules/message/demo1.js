@@ -1,27 +1,16 @@
-import React, { Component } from 'react';
-
-import ReactDom from 'react-dom';
+import React, { useState } from 'react';
 
 import { Button, Message } from 'xhm-ui';
 
-export default class Lzf extends Component {
-    constructor(props) {
-        super(props);
+export default function MessageBasicDemo() {
+    const [open, setOpen] = useState(false);
 
-        this.state = {
-            toggle: false
-        };
-    }
-
-    render() {
-        return (
-            <div style={{ padding: '10px' }}>
-                <Button onClick={() => this.setState({ toggle: true })}>Toggle</Button>
-
-                <Message toggle={this.state.toggle} displayTime={2000} onClosed={() => this.setState({ toggle: false })}>
-                    <div>消息文本...</div>
-                </Message>
-            </div>
-        );
-    }
+    return (
+        <div style={{ padding: '10px' }}>
+            <Button onClick={() => setOpen(true)}>显示消息</Button>
+            <Message toggle={open} displayTime={2000} onClosed={() => setOpen(false)}>
+                操作已完成
+            </Message>
+        </div>
+    );
 }

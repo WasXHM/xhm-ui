@@ -100,7 +100,7 @@ class Checkbox extends Component {
         return (
             <div
                 className={classes({
-                    'cc-checkbox': true,
+                    'xhm-checkbox': true,
                     selected: selected,
                     selectedsome: indeterminate,
                     disabled: disabled,
@@ -109,7 +109,7 @@ class Checkbox extends Component {
                 onClick={this.onToggleValue}
             >
                 <span className={'iconfont check-icon ' + iconClass}></span>
-                <span className="cc-check-label-content">{this.props.children}</span>
+                <span className="xhm-check-label-content">{this.props.children}</span>
             </div>
         );
     }

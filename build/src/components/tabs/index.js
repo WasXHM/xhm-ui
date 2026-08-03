@@ -70,7 +70,7 @@ class TabsRoot extends _react.Component {
     let childrensCp = this.manageTabContentComponents();
     return /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        "cc-tabs": true,
+        "xhm-tabs": true,
         [className]: className
       }),
       style: style

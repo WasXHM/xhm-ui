@@ -21,7 +21,7 @@ export default class Drawer extends Dialog {
         let classMap = Dialog.prototype.manageModelClasses.call(this);
 
         return Object.assign({}, classMap, {
-            'cc-drawer-model': true,
+            'xhm-drawer-model': true,
             'dimmer-hide': this.props.withDimmer === false
         });
     }
@@ -31,12 +31,12 @@ export default class Drawer extends Dialog {
 
         return (
             <div className={classes({
-                'cc-drawer': true,
+                'xhm-drawer': true,
                 'align-right': !this.props.align || (this.props.align === 'right'),
                 [this.props.className]: true
             })} style={this.props.style}>
             { (this.props.title || (buttonPosition == 'top')) && (
-                <div className="cc-drawer-header">
+                <div className="xhm-drawer-header">
                     <span>{this.props.title}</span>
 
                     { buttonPosition == 'top' && <span>
@@ -52,11 +52,11 @@ export default class Drawer extends Dialog {
                     </span>}
                 </div>
             ) }
-                <div className="cc-drawer-content">{this.props.children}</div>
+                <div className="xhm-drawer-content">{this.props.children}</div>
 
                 { buttonPosition == 'bottom' && <div
                     className={classes({
-                        'cc-drawer-footer': true,
+                        'xhm-drawer-footer': true,
                         'with-header': this.props.title
                     })}
                 >

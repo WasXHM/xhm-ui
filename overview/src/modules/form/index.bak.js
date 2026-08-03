@@ -7,7 +7,7 @@ export default function demo(props) {
 
     return (
         <div>
-            <div className="cc-form-input-container">
+            <div className="xhm-form-input-container">
                 <RadioboxGroup
                     value={value}
                     onChange={function (newValue) {

@@ -178,7 +178,7 @@ class Timer extends Component {
                     (num === selectedHour ? 'selected' : '')
                 }
                 onClick={e => this.selectHour(num, e)}
-                className={'cc-time-row' + (num === selectedHour ? ' selected' : '') + ( this.checkHourDisabled(num) ? ' disabled' : '' )}
+                className={'xhm-time-row' + (num === selectedHour ? ' selected' : '') + ( this.checkHourDisabled(num) ? ' disabled' : '' )}
             >
                 {num}
             </div>
@@ -196,7 +196,7 @@ class Timer extends Component {
                     (num === selectedMinite ? 'selected' : '')
                 }
                 onClick={e => this.selectMinite(num, e)}
-                className={'cc-time-row' + (num === selectedMinite ? ' selected' : '') + ( this.checkMiniteDisabled(num) ? ' disabled' : '' )}
+                className={'xhm-time-row' + (num === selectedMinite ? ' selected' : '') + ( this.checkMiniteDisabled(num) ? ' disabled' : '' )}
             >
                 {num}
             </div>
@@ -214,7 +214,7 @@ class Timer extends Component {
                     (num === selectedSecond ? 'selected' : '')
                 }
                 onClick={e => this.selectSecond(num, e)}
-                className={'cc-time-row' + (num === selectedSecond ? ' selected' : '') + ( this.checkSecondDisabled(num) ? ' disabled' : '' )}
+                className={'xhm-time-row' + (num === selectedSecond ? ' selected' : '') + ( this.checkSecondDisabled(num) ? ' disabled' : '' )}
             >
                 {num}
             </div>
@@ -223,14 +223,14 @@ class Timer extends Component {
 
     render() {
         return (
-            <div className={"cc-timer " + "column_count_" + this.state.columnCount}>
-                { this.state.showHour &&  <div className="cc-timer-column cc-timer-column-hour">
+            <div className={"xhm-timer " + "column_count_" + this.state.columnCount}>
+                { this.state.showHour &&  <div className="xhm-timer-column xhm-timer-column-hour">
                     {this.generateHouerScroller()}
                 </div> }
-                { this.state.showMinite &&  <div className="cc-timer-column cc-timer-column-minite">
+                { this.state.showMinite &&  <div className="xhm-timer-column xhm-timer-column-minite">
                     {this.generateMiniteScroller()}
                 </div> }
-                { this.state.showSecond && <div className="cc-timer-column cc-timer-column-second">
+                { this.state.showSecond && <div className="xhm-timer-column xhm-timer-column-second">
                     {this.generateSecondScroller()}
                 </div> }
             </div>

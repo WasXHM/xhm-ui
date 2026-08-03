@@ -21,7 +21,7 @@ class Drawer extends _index_v.default {
   manageModelClasses() {
     let classMap = _index_v.default.prototype.manageModelClasses.call(this);
     return Object.assign({}, classMap, {
-      'cc-drawer-model': true,
+      'xhm-drawer-model': true,
       'dimmer-hide': this.props.withDimmer === false
     });
   }
@@ -29,13 +29,13 @@ class Drawer extends _index_v.default {
     let buttonPosition = this.props.buttonPosition || 'bottom';
     return /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        'cc-drawer': true,
+        'xhm-drawer': true,
         'align-right': !this.props.align || this.props.align === 'right',
         [this.props.className]: true
       }),
       style: this.props.style
     }, (this.props.title || buttonPosition == 'top') && /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-drawer-header"
+      className: "xhm-drawer-header"
     }, /*#__PURE__*/_react.default.createElement("span", null, this.props.title), buttonPosition == 'top' && /*#__PURE__*/_react.default.createElement("span", null, /*#__PURE__*/_react.default.createElement(_button.default, {
       onClick: this.dialogCancel
     }, /*#__PURE__*/_react.default.createElement(_translate.default, null, this.props.cancelText || 'CANCEL')), /*#__PURE__*/_react.default.createElement(_button.default, {
@@ -44,10 +44,10 @@ class Drawer extends _index_v.default {
       loading: this.state.startSubmitting,
       disabled: this.props.confirmEnable === false
     }, /*#__PURE__*/_react.default.createElement(_translate.default, null, this.props.confirmText || 'CONFIRM')))), /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-drawer-content"
+      className: "xhm-drawer-content"
     }, this.props.children), buttonPosition == 'bottom' && /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        'cc-drawer-footer': true,
+        'xhm-drawer-footer': true,
         'with-header': this.props.title
       })
     }, /*#__PURE__*/_react.default.createElement(_button.default, {

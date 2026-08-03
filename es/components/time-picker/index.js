@@ -93,7 +93,7 @@ export default class TimePicker extends DatePicker {
   render() {
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        "cc-date-picker cc-time-picker": true,
+        "xhm-date-picker xhm-time-picker": true,
         "disabled": this.props.disabled
       }),
       onClick: this.inputClick,
@@ -103,7 +103,7 @@ export default class TimePicker extends DatePicker {
       disabled: this.props.disabled,
       trigger: []
     }, /*#__PURE__*/React.createElement("div", {
-      className: 'cc-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')
+      className: 'xhm-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')
     }, /*#__PURE__*/React.createElement("input", {
       type: "text",
       value: this.state.value,
@@ -114,9 +114,9 @@ export default class TimePicker extends DatePicker {
     }), /*#__PURE__*/React.createElement("span", {
       className: "iconfont cuicon-clock-line time-icon"
     })), /*#__PURE__*/React.createElement("div", {
-      className: 'cc-time-picker cc-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
+      className: 'xhm-time-picker xhm-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "cc-timer-wrap"
+      className: "xhm-timer-wrap"
     }, /*#__PURE__*/React.createElement(Timer, {
       value: this.state.value,
       onChange: this.setTempValue,
@@ -124,13 +124,13 @@ export default class TimePicker extends DatePicker {
       max: this.state.max,
       min: this.state.min
     }), /*#__PURE__*/React.createElement("div", {
-      className: "cc-time-picker-footer"
+      className: "xhm-time-picker-footer"
     }, /*#__PURE__*/React.createElement("span", {
-      className: "cc-time-now-btn",
+      className: "xhm-time-now-btn",
       onClick: e => this.setCurrentTime(e)
     }, /*#__PURE__*/React.createElement(Tw, null, "NOW")), /*#__PURE__*/React.createElement("span", {
       className: classes({
-        'cc-time-submit-btn': true,
+        'xhm-time-submit-btn': true,
         disabled: !this.state.tempValue
       }),
       onClick: e => this.selectTime(e)

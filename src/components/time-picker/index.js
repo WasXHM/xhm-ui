@@ -112,9 +112,9 @@ export default class TimePicker extends DatePicker {
 
     render() {
         return (
-            <div className={classes({ "cc-date-picker cc-time-picker": true, "disabled": this.props.disabled })} onClick={this.inputClick} style={this.props.style}>
+            <div className={classes({ "xhm-date-picker xhm-time-picker": true, "disabled": this.props.disabled })} onClick={this.inputClick} style={this.props.style}>
                 <DropDown visible={this.state.calendarVisible} disabled={this.props.disabled} trigger={[]}>
-                    <div className={'cc-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')}>
+                    <div className={'xhm-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')}>
                         <input
                             type="text"
                             value={this.state.value}
@@ -128,22 +128,22 @@ export default class TimePicker extends DatePicker {
 
                     <div
                         className={
-                            'cc-time-picker cc-date-picker-drop-panel' +
+                            'xhm-time-picker xhm-date-picker-drop-panel' +
                             (this.state.calendarVisible ? ' visible' : '')
                         }
                     >
-                        <div className="cc-timer-wrap">
+                        <div className="xhm-timer-wrap">
                             <Timer value={this.state.value} onChange={this.setTempValue} mode={this.state.mode} max={this.state.max} min={this.state.min} />
-                            <div className="cc-time-picker-footer">
+                            <div className="xhm-time-picker-footer">
                                 <span
-                                    className="cc-time-now-btn"
+                                    className="xhm-time-now-btn"
                                     onClick={e => this.setCurrentTime(e)}
                                 >
                                     <Tw>NOW</Tw>
                                 </span>
                                 <span
                                     className={classes({
-                                        'cc-time-submit-btn': true,
+                                        'xhm-time-submit-btn': true,
                                         disabled: !this.state.tempValue
                                     })}
                                     onClick={e => this.selectTime(e)}

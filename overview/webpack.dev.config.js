@@ -8,22 +8,13 @@ const baseHref = '/xhm-ui-overview/';
 module.exports = merge(config, {
     devtool: 'inline-source-map',
     devServer: {
-        historyApiFallback: true,
+        historyApiFallback: {
+            index: `${baseHref}index.html`
+        },
         contentBase: `${__dirname}/src/`,
-        host: 'localhost',
+        publicPath: baseHref,
+        host: '127.0.0.1',
         port,
-        inline: true,
-        proxy: [
-            {
-                path: `${baseHref}**`,
-                target: {
-                    host: 'localhost',
-                    port: port
-                },
-                pathRewrite: {
-                    [`^${baseHref}`]: '/'
-                }
-            }
-        ]
+        inline: true
     }
 });

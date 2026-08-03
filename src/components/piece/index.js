@@ -7,10 +7,10 @@ const Piece = function (props) {
     const { className, children, onDelete, ...reset } = props;
 
     return (
-        <span className={classes({ [className]: true, 'cc-piece': true, "with-delete-icon": !!onDelete })} {...reset}>
+        <span className={classes({ [className]: true, 'xhm-piece': true, "with-delete-icon": !!onDelete })} {...reset}>
             {children}
             {onDelete && (
-                <span className="cc-piece-delete" onClick={onDelete}>
+                <span className="xhm-piece-delete" onClick={onDelete}>
                     <span className="iconfont cuicon-cancel"></span>
                 </span>
             )}
@@ -67,7 +67,7 @@ export const PieceList = function (props) {
     };
 
     return (
-        <div className='cc-piece-list'>
+        <div className='xhm-piece-list'>
             { pieceOptions && pieceOptions.length > 0 && pieceOptions.map(opt => <Piece key={opt.id} onDelete={deleteAble ? function () { deletePiece(opt.id); } : null}>{opt.name}</Piece>) }
             { addAble && !addMode && <span className="iconfont cuicon-add_form add-piece-icon" onClick={function () { setAddMode(true); }}></span> }
             { addAble && addMode && <Input size="tiny" value={addPieceTxt} onChange={setAddPieceTxt} onEnter={addPiece} /> }

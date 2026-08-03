@@ -109,7 +109,7 @@ const Dialog = props => {
   const modelContainer = /*#__PURE__*/React.createElement("div", {
     id: dialogModalContainerId,
     className: classes({
-      'cc-dialog-model': true,
+      'xhm-dialog-model': true,
       [props.modelClassName]: !!props.modelClassName,
       active: toggle
     }),
@@ -119,23 +119,23 @@ const Dialog = props => {
   }, toggle && /*#__PURE__*/React.createElement("div", {
     id: dialogId,
     className: classes({
-      'cc-dialog': true,
+      'xhm-dialog': true,
       [className]: !!className
     }),
     style: Object.assign({}, props.style, {})
   }, !hideTitleBar && props.title && /*#__PURE__*/React.createElement("div", {
     className: classes({
-      'cc-dialog-header': true,
+      'xhm-dialog-header': true,
       'hide-bar-line': hideBarLine
     })
   }, /*#__PURE__*/React.createElement("span", null, title), /*#__PURE__*/React.createElement("span", {
-    className: "cc-dialog-header-close-icon iconfont cuicon-cancel",
+    className: "xhm-dialog-header-close-icon iconfont cuicon-cancel",
     onClick: dialogCancel
   })), /*#__PURE__*/React.createElement("div", {
-    className: "cc-dialog-content"
+    className: "xhm-dialog-content"
   }, children), !hideFooter && /*#__PURE__*/React.createElement("div", {
     className: classes({
-      'cc-dialog-footer': true,
+      'xhm-dialog-footer': true,
       'with-header': title,
       'hide-bar-line': hideBarLine
     })
@@ -184,13 +184,13 @@ export const useConfirmDialog = function (props) {
   let renderContent = confirmData.render || function () {
     let iconName = iconClassName || 'cuicon-Warning32';
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-confirm-dialog-content"
+      className: "xhm-confirm-dialog-content"
     }, title && /*#__PURE__*/React.createElement("div", {
-      className: "cc-confirm-dialog-title"
+      className: "xhm-confirm-dialog-title"
     }, icon ? icon : /*#__PURE__*/React.createElement("span", {
       className: `info-icon iconfont ${iconName}`
     }), title), message && /*#__PURE__*/React.createElement("div", {
-      className: "cc-confirm-dialog-message"
+      className: "xhm-confirm-dialog-message"
     }, message));
   };
   const [open, close, confirmDialog] = useDialog(_objectSpread(_objectSpread({
@@ -198,7 +198,7 @@ export const useConfirmDialog = function (props) {
     confirmText,
     hideTitleBar: true,
     hideBarLine: true,
-    className: 'cc-confirm-dialog'
+    className: 'xhm-confirm-dialog'
   }, confirmData), {}, {
     render: renderContent
   }));
@@ -244,16 +244,16 @@ Dialog.confirm = function (props) {
   let iconName = iconClassName || 'cuicon-Warning32';
   let RenderContent = props && props.render;
   let renderContent = RenderContent ? typeof RenderContent === 'function' ? /*#__PURE__*/React.createElement(RenderContent, null) : RenderContent : /*#__PURE__*/React.createElement("div", {
-    className: "cc-confirm-dialog-content"
+    className: "xhm-confirm-dialog-content"
   }, title && /*#__PURE__*/React.createElement("div", {
-    className: "cc-confirm-dialog-title"
+    className: "xhm-confirm-dialog-title"
   }, icon ? icon : /*#__PURE__*/React.createElement("span", {
     className: `info-icon iconfont ${iconName}`
   }), title), message && /*#__PURE__*/React.createElement("div", {
-    className: "cc-confirm-dialog-message"
+    className: "xhm-confirm-dialog-message"
   }, message));
   let dialog = /*#__PURE__*/React.createElement(Dialog, _extends({
-    className: "cc-confirm-dialog",
+    className: "xhm-confirm-dialog",
     hideTitleBar: true,
     hideBarLine: true
   }, confirmProps), renderContent);
@@ -278,12 +278,12 @@ Dialog.alert = function (props) {
   });
   let RenderContent = props && props.render;
   let renderContent = RenderContent ? typeof RenderContent === 'function' ? /*#__PURE__*/React.createElement(RenderContent, null) : RenderContent : /*#__PURE__*/React.createElement("div", {
-    className: "cc-confirm-dialog-content"
+    className: "xhm-confirm-dialog-content"
   }, alertProps.message && /*#__PURE__*/React.createElement("div", {
-    className: "cc-confirm-dialog-message"
+    className: "xhm-confirm-dialog-message"
   }, alertProps.message));
   let dialog = /*#__PURE__*/React.createElement(Dialog, _extends({
-    className: "cc-confirm-dialog",
+    className: "xhm-confirm-dialog",
     hideFooter: true
   }, alertProps), renderContent);
   ReactDom.render(dialog, newNode);

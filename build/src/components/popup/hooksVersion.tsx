@@ -63,7 +63,7 @@ const PopupPortal = (props: PopupPortalPropTypes) => {
             ref={domRef}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
-            className={classes({ 'cc-popup-portal': true })}
+            className={classes({ 'xhm-popup-portal': true })}
             style={{
                 position: 'absolute',
                 top: top,

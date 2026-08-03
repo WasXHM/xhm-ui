@@ -1,157 +1,84 @@
-import React, { Component } from 'react';
+import React, { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import { Utils } from 'xhm-ui';
+import packageInfo from '../../../../package.json';
 
-import {withRouter}from "react-router-dom"
+const themeColors = ['#1890ff', '#147d73', '#b35f3f', '#6f6b62'];
 
-import localLogo from './../../assets/images/logo.png';
-
-import { SuperSelect as Select, Utils, Input, TranslateWrapper as Tw } from 'xhm-ui';
-
-export default withRouter(class Header extends Component {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            specialColor: '',
-            themePrimaryColor: '#1890ff',
-            lang: Utils.cookie.get('lang')
-        };
-        this.setThemeColor = this.setThemeColor.bind(this);
-        this.setSpecialColor = this.setSpecialColor.bind(this);
-        this.setLang = this.setLang.bind(this);
+const applyTheme = color => {
+    if (!Utils.colorAvailable(color)) {
+        return;
     }
 
-    setThemeColor (color) {
-        Utils.deployTheme({ 'primary-color': color });
+    Utils.deployTheme({ 'primary-color': color });
+    document.documentElement.style.setProperty('--docs-accent', color);
+};
 
-        this.setState({
-            themePrimaryColor: color,
-            specialColor: color
-        }, () => {
+export default function Header(props) {
+    const [themeColor, setThemeColor] = useState('#1890ff');
 
-        });
-    }
+    useEffect(() => {
+        applyTheme(themeColor);
+    }, [themeColor]);
 
-    setSpecialColor (color) {
-        this.setState({
-            specialColor: color
-        }, () => {
-            if (Utils.colorAvailable(this.state.specialColor)) {
-                this.setThemeColor(this.state.specialColor);
-            }
-        });
-    }
-
-    setLang (langKey) {
-        this.setState({
-            lang: langKey
-        }, () => {
-            Utils.setTranslateLang(langKey);
-            Utils.cookie.set('lang', langKey);
-        })
-    }
-
-    render() {
-        let themeColors = Utils.getThemeColors();
-
-        return (
-            <div className="header-container" style={{ backgroundColor: themeColors['primary-color-60'] }}>
-                <span className="header-nav">
-                    <div
-                        className="header-logo"
-                        onClick={() => {
-                            // window.location = '/xhm-ui-overview/home';
-                            // history.pushState({}, '', '/xhm-ui-overview/home')
-                            this.props.history && this.props.history.push('/home')
-                        }}
-                    >
-                        <span
-                            className="iconfont cuicon-chiefclouds"
-                            style={{
-                                height: '30px',
-                                lineHeight: '30px',
-                                fontSize: '30px',
-                                cursor: 'pointer',
-                                color: themeColors['primary-color']
-                            }}
-                        ></span>
-                    </div>
-                    <span className="header-title" style={{ color: themeColors['primary-color'] }}>XHM-UI</span>
-                    <span className="header-sub-title" ><Tw>通用组件集合</Tw>（ React ）</span>
-                </span>
-                <span style={{ paddingRight: '20px' }}>
-                    {/*<Select
-                        placeholder="请选择主题色"
-                        value={this.state.themePrimaryColor}
-                        options={[
-                            'darkviolet',
-                            'slateblue',
-                            '#f08080',
-                            'dodgerblue',
-                            'rgb(43, 149, 179)',
-                            'turquoise',
-                            '#1790E4',
-                            'gold',
-                            'darkorange'
-                        ]}
-                        onChange={this.setThemeColor}
-                    />*/}
-                    <Select
-                        placeholder="请选择主题色"
-                        value={this.state.themePrimaryColor}
-                        onChange={this.setThemeColor}
-                    >
-                        <Select.OptGroup label="HEX">
-                        {
-                            [
-                                { value: '#1890ff', label: '新版驰骛蓝 - #1890ff' },
-                                { value: '#f08080', label: 'Alert - #f08080' },
-                                { value: '#1790E4', label: '哆来A梦 - #1790E4' }
-                            ].map(color => (
-                                <Select.Option key={color.value} value={color.value}><span style={{color: color.value}}>{color.label}</span></Select.Option>
-                            ))
-                        }
-                        </Select.OptGroup>
-                        <Select.OptGroup label="Color Name">
-                        {
-                            [
-                                'darkviolet',
-                                'slateblue',
-                                'dodgerblue',
-                                'turquoise',
-                                'gold',
-                                'darkorange'
-                            ].map(color => (
-                                <Select.Option key={color} value={color}><span style={{color: color}}>{color}</span></Select.Option>
-                            ))
-                        }
-                        </Select.OptGroup>
-                        <Select.OptGroup label="RGB">
-                        {
-                            [
-                                { value: 'rgb(43, 149, 179)', label: '旧版驰骛蓝 - rgb(43, 149, 179)' },
-                                { value: 'rgb(0, 0, 0)', label: 'rgb(0, 0, 0)' },
-                            ].map(color => (
-                                <Select.Option key={color.value} value={color.value}><span style={{color: color.value}}>{color.label}</span></Select.Option>
-                            ))
-                        }
-                        </Select.OptGroup>
-                    </Select>
-                    <span style={{ 'verticalAlign': 'middle', 'fontSize': '12px', marginLeft: '10px' }}><Tw>或自定义主题色</Tw>： </span>
-                    <Input debounce value={this.state.specialColor} onChange={this.setSpecialColor} style={{ 'verticalAlign': 'middle', width: '100px', }} />
-
-                    <Select
-                        placeholder="请选择语言"
-                        value={this.state.lang}
-                        options={[
-                            'en-US',
-                            'zh-CN',
-                            'zh-HK'
-                        ]}
-                        onChange={this.setLang}
-                        style={{ marginLeft: "20px" }}
-                    />
-                </span>
+    return (
+        <header className="docs-header">
+            <div className="docs-header-brand-row">
+                <button
+                    className={`docs-menu-trigger ${props.navigationVisible ? 'is-active' : ''}`}
+                    type="button"
+                    aria-label={props.navigationVisible ? '关闭组件导航' : '打开组件导航'}
+                    aria-expanded={props.navigationVisible}
+                    onClick={props.onMenuToggle}
+                >
+                    <span />
+                    <span />
+                </button>
+                <NavLink className="docs-brand" exact to="/" aria-label="XHM UI 首页">
+                    <span className="docs-brand-mark" aria-hidden="true">
+                        <span />
+                    </span>
+                    <span className="docs-brand-copy">
+                        <strong>XHM UI</strong>
+                        <small>React component reference</small>
+                    </span>
+                </NavLink>
+                <span className="docs-version">v{packageInfo.version}</span>
             </div>
-        );
-    }
-})
+
+            <div className="docs-header-actions">
+                <nav className="docs-header-links" aria-label="主导航">
+                    <NavLink exact to="/" activeClassName="is-active">
+                        开始
+                    </NavLink>
+                    <NavLink to="/overview" activeClassName="is-active">
+                        组件索引
+                    </NavLink>
+                </nav>
+
+                <div className="docs-theme-control" aria-label="主题色">
+                    <span className="docs-theme-label">主题</span>
+                    {themeColors.map(color => (
+                        <button
+                            key={color}
+                            className={themeColor === color ? 'is-active' : ''}
+                            type="button"
+                            aria-label={`使用主题色 ${color}`}
+                            title={color}
+                            style={{ '--swatch-color': color }}
+                            onClick={() => setThemeColor(color)}
+                        />
+                    ))}
+                    <label className="docs-custom-color" title="自定义主题色">
+                        <span className="sr-only">自定义主题色</span>
+                        <input
+                            type="color"
+                            value={themeColor}
+                            onChange={event => setThemeColor(event.target.value)}
+                        />
+                    </label>
+                </div>
+            </div>
+        </header>
+    );
+}

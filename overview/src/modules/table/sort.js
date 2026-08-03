@@ -62,7 +62,8 @@ export default class TableDemo extends Component {
       {
         title: '姓名',
         dataIndex: 'name',
-        key: 'name'
+        key: 'name',
+        data: data => data.name
         // percentWidth: '20'
       },
       {
@@ -78,6 +79,7 @@ export default class TableDemo extends Component {
         title: '年龄',
         dataIndex: 'age',
         key: 'age',
+        data: data => data.age,
         // percentWidth: '10'
         sort: {
           enable: true,
@@ -93,6 +95,7 @@ export default class TableDemo extends Component {
         title: '体重',
         dataIndex: 'weight',
         key: 'weight',
+        data: data => data.weight,
         // percentWidth: '10'
         sort: {
           enable: true,

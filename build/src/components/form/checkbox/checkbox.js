@@ -97,7 +97,7 @@ class Checkbox extends _react.Component {
 
     return /*#__PURE__*/_react.default.createElement("div", {
       className: (0, _utils.classes)({
-        'cc-checkbox': true,
+        'xhm-checkbox': true,
         selected: selected,
         selectedsome: indeterminate,
         disabled: disabled,
@@ -107,7 +107,7 @@ class Checkbox extends _react.Component {
     }, /*#__PURE__*/_react.default.createElement("span", {
       className: 'iconfont check-icon ' + iconClass
     }), /*#__PURE__*/_react.default.createElement("span", {
-      className: "cc-check-label-content"
+      className: "xhm-check-label-content"
     }, this.props.children));
   }
 }

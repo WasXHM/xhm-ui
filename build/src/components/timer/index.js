@@ -176,7 +176,7 @@ class Timer extends _react.Component {
       key: num,
       id: 'J_cc_timer_hour_' + this.randomRootId + (num === selectedHour ? 'selected' : ''),
       onClick: e => this.selectHour(num, e),
-      className: 'cc-time-row' + (num === selectedHour ? ' selected' : '') + (this.checkHourDisabled(num) ? ' disabled' : '')
+      className: 'xhm-time-row' + (num === selectedHour ? ' selected' : '') + (this.checkHourDisabled(num) ? ' disabled' : '')
     }, num)) : null;
   }
   generateMiniteScroller() {
@@ -185,7 +185,7 @@ class Timer extends _react.Component {
       key: num,
       id: 'J_cc_timer_minite_' + this.randomRootId + (num === selectedMinite ? 'selected' : ''),
       onClick: e => this.selectMinite(num, e),
-      className: 'cc-time-row' + (num === selectedMinite ? ' selected' : '') + (this.checkMiniteDisabled(num) ? ' disabled' : '')
+      className: 'xhm-time-row' + (num === selectedMinite ? ' selected' : '') + (this.checkMiniteDisabled(num) ? ' disabled' : '')
     }, num)) : null;
   }
   generateSecondScroller() {
@@ -194,18 +194,18 @@ class Timer extends _react.Component {
       key: num,
       id: 'J_cc_timer_second_' + this.randomRootId + (num === selectedSecond ? 'selected' : ''),
       onClick: e => this.selectSecond(num, e),
-      className: 'cc-time-row' + (num === selectedSecond ? ' selected' : '') + (this.checkSecondDisabled(num) ? ' disabled' : '')
+      className: 'xhm-time-row' + (num === selectedSecond ? ' selected' : '') + (this.checkSecondDisabled(num) ? ' disabled' : '')
     }, num)) : null;
   }
   render() {
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-timer " + "column_count_" + this.state.columnCount
+      className: "xhm-timer " + "column_count_" + this.state.columnCount
     }, this.state.showHour && /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-timer-column cc-timer-column-hour"
+      className: "xhm-timer-column xhm-timer-column-hour"
     }, this.generateHouerScroller()), this.state.showMinite && /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-timer-column cc-timer-column-minite"
+      className: "xhm-timer-column xhm-timer-column-minite"
     }, this.generateMiniteScroller()), this.state.showSecond && /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-timer-column cc-timer-column-second"
+      className: "xhm-timer-column xhm-timer-column-second"
     }, this.generateSecondScroller()));
   }
   componentDidMount() {

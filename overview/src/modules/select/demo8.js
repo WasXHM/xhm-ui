@@ -12,7 +12,7 @@ const themeColors = [{
 }, {
     value: 'black', label: 'BLACK',
 }, {
-    value: 'rgb(43, 149, 179)', label: '驰骛蓝',
+    value: 'rgb(43, 149, 179)', label: 'rgb(43, 149, 179)',
 }, {
     value: 'rgb(227, 174, 0)', label: '百威黄',
 }];

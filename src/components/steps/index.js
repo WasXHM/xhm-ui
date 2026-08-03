@@ -28,14 +28,14 @@ class Steps extends Component {
 
     render() {
         return (
-            <div className="cc-steps">
+            <div className="xhm-steps">
                 {this.props.stepDataList.map((item, index) => {
                     return (
                         <div
                             key={index}
                             className={
-                                (index !== this.state.arrowFlag ? 'cc-step-wrap' : '') +
-                                (index === this.state.arrowFlag ? 'cc-step-arrow' : '')
+                                (index !== this.state.arrowFlag ? 'xhm-step-wrap' : '') +
+                                (index === this.state.arrowFlag ? 'xhm-step-arrow' : '')
                             }
                             style={{
                                 width:
@@ -45,21 +45,21 @@ class Steps extends Component {
                             }}
                         >
                             <div
-                                className={`cc-step ${
+                                className={`xhm-step ${
                                     index + 1 === this.state.currentStepId ? 'current' : ''
                                 } ${index + 1 < this.state.currentStepId ? 'finished' : ''} ${
                                     index + 1 > this.state.currentStepId ? 'behind' : ''
                                 }`}
                             >
                                 {index + 1 < this.state.currentStepId ? (
-                                    <span className="cc-step-num">
+                                    <span className="xhm-step-num">
                                         {' '}
                                         <i className="iconfont cuicon-Submission"></i>
                                     </span>
                                 ) : (
-                                    <span className="cc-step-num">{index + 1}</span>
+                                    <span className="xhm-step-num">{index + 1}</span>
                                 )}
-                                <span className="cc-step-name">{item.name}</span>
+                                <span className="xhm-step-name">{item.name}</span>
                             </div>
                         </div>
                     );

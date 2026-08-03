@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 
 import { HashRouter, Link } from 'react-router-dom';
 
-import CCUI, {
+import {
   Nav,
   DropDown,
   Accordion,

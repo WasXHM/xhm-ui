@@ -144,7 +144,7 @@ class Pagination extends _react.Component {
   render() {
     let pagesArrNum = this.refreshPages();
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "cc-pagination"
+      className: "xhm-pagination"
     }, /*#__PURE__*/_react.default.createElement("div", {
       className: "total-current"
     }, /*#__PURE__*/_react.default.createElement(_translate.default, null, "TOTAL_OF"), " ", this.props.total || '0', " ", /*#__PURE__*/_react.default.createElement(_translate.default, null, "UNIT_RECORDS"), "\uFF0C", /*#__PURE__*/_react.default.createElement(_translate.default, null, "CURRENT_RECORDS"), " ", this.props.total ? this.state.pageIndex * this.state.pageSize - this.state.pageSize + 1 : 0, "-", Math.min(this.state.pageIndex * this.state.pageSize, this.props.total)), this.props.total && /*#__PURE__*/_react.default.createElement("div", {

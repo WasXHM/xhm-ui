@@ -1,58 +1,93 @@
-import React, { Component } from 'react';
-import { Popup } from 'xhm-ui';
+import React from 'react';
 
 import DemoPage from './../../components/DemoPage';
-
-// export default class Lzf extends Component {
-//     constructor(props) {
-//         super(props);
-//
-//         this.state = {};
-//     }
-//
-//     render() {
-//         return (
-//             <div style={{ padding: '10px' }}>
-//                 <span>TRIGGER</span>
-//                 <Popup>
-//                     <div>This is Popup Container ~</div>
-//                 </Popup>
-//             </div>
-//         );
-//     }
-// }
 
 import Demo1 from './demo1';
 import Demo2 from './demo2';
 import Demo3 from './demo3';
 
+const basicCode = `
+import React from 'react';
+import { Popup } from 'xhm-ui';
+
+export default function Demo() {
+    return (
+        <div>
+            <span>将鼠标移到这里</span>
+            <Popup>
+                <div>浮层中的完整内容</div>
+            </Popup>
+        </div>
+    );
+}
+`;
+
+const holdCode = `
+<span>将鼠标移到这里</span>
+<Popup panelHold>
+    <div>鼠标可以从触发元素移入这块内容</div>
+</Popup>
+`;
+
+const offsetCode = `
+<span>将鼠标移到这里</span>
+<Popup offset={{ top: 20, left: 20 }}>
+    <div>向下、向右各偏移 20px</div>
+</Popup>
+`;
+
 const PropsInfoList = [
     {
+        propsName: 'children',
+        desc: '浮层内容。Popup 自身不包裹触发元素，而是把紧邻它之前的 DOM 兄弟元素作为触发目标。',
+        instancetType: 'ReactNode',
+        codeExamples: '必填',
+        required: true
+    },
+    {
         propsName: 'panelHold',
-        desc: '鼠标移入气泡内， 是否需要维持气泡显示， false-不维持 true-维持',
+        desc: '允许鼠标从触发元素移入浮层，并在浮层内停留时维持显示。',
         instancetType: 'Boolean',
-        codeExamples: `默认: false`
+        codeExamples: '默认: false'
     },
     {
         propsName: 'offset',
-        desc: '悬浮偏移量, { top: 10, left: 10 }, 单位 px',
+        desc: '相对触发元素左下角的像素偏移。',
+        instancetType: '{ top?: Number, left?: Number }',
+        codeExamples: '默认: { top: 2, left: 0 }'
+    },
+    {
+        propsName: 'overlayClassName',
+        desc: '追加到 body 浮层节点上的类名。',
+        instancetType: 'String',
+        codeExamples: '—'
+    },
+    {
+        propsName: 'overlayStyle',
+        desc: '追加到 body 浮层节点上的行内样式。',
         instancetType: 'Object',
-        codeExamples: `默认: null`
+        codeExamples: '{ maxWidth: 320 }'
     }
 ];
 
 const SampleList = [
     {
-        title: '默认',
-        component: <Demo1 />
+        title: '基础悬浮',
+        component: <Demo1 />,
+        info: 'Popup 监听前一个 DOM 兄弟元素的 mouseenter 与 mouseleave 事件。',
+        codeTxt: basicCode
     },
     {
-        title: '悬浮维持显示',
-        component: <Demo2 />
+        title: '允许移入浮层',
+        component: <Demo2 />,
+        info: 'panelHold 会延长离开判定，并在鼠标进入浮层后保持可见。',
+        codeTxt: holdCode
     },
     {
-        title: '偏移',
-        component: <Demo3 />
+        title: '位置偏移',
+        component: <Demo3 />,
+        info: '通过 offset 微调浮层的垂直与水平位置。',
+        codeTxt: offsetCode
     }
 ];
 
@@ -61,20 +96,15 @@ export default class PopupDemoPage extends DemoPage {
         super(props);
 
         this.PropsInfoList = PropsInfoList;
-        this.DemoTitle = 'Popup -- CCUI 气泡弹窗 组件';
-
+        this.DemoTitle = 'Popup 气泡浮层';
         this.SampleList = SampleList;
     }
 
     renderPageComments() {
         return (
             <div>
-                <div>Popup 组件 气泡弹窗， 作为 Tooltip 类交互组件的基础功能实现</div>
-                <div>
-                    Popup 组件将前一个兄弟组件作为行为触发元素( 设计用以在于 1. 不破坏界面元素层级，
-                    2. 参考 material-ui 设计 )，
-                    <div>子组件将作为下拉框内的内容元素。</div>
-                </div>
+                <p>Popup 是 Tooltip 的基础浮层实现，采用悬浮触发，并通过 Portal 将内容挂载到 document.body。</p>
+                <p>请让 Popup 紧跟在一个可产生真实 DOM 节点的元素之后。Fragment、条件渲染空节点或自定义组件未透传 DOM 时，都可能导致找不到触发目标。</p>
             </div>
         );
     }

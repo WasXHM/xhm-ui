@@ -152,12 +152,12 @@ class Table extends Component {
     let columns = this.state.columns;
     let dataSource = this.state.dataSource;
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-body"
+      className: "xhm-table-body"
     }, !!dataSource.length && dataSource.map((data, rowIdx) => /*#__PURE__*/React.createElement("div", {
       key: rowIdx,
-      className: "cc-table-row"
+      className: "xhm-table-row"
     }, columns.map((column, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-cell",
+      className: "xhm-table-cell",
       key: this.renderCellKey(data, column, idx),
       style: Object.assign({}, column.cellStyle, {
         width: column.percentWidth ? column.percentWidth + '%' : 'unset'
@@ -177,13 +177,13 @@ class Table extends Component {
     // let { header,  } = this.renderSelection();
 
     return /*#__PURE__*/React.createElement("div", {
-      className: "cc-table"
+      className: "xhm-table"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-header-container"
+      className: "xhm-table-header-container"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-row cc-table-header-row"
+      className: "xhm-table-row xhm-table-header-row"
     }, columns.map((column, idx) => /*#__PURE__*/React.createElement("div", {
-      className: "cc-table-cell cc-table-header",
+      className: "xhm-table-cell xhm-table-header",
       key: this.renderCellKey(null, column, idx),
       style: Object.assign({}, column.cellStyle, {
         width: column.percentWidth ? column.percentWidth + '%' : 'unset'
