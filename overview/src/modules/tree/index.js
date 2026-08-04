@@ -386,67 +386,41 @@ export default class TreeDemoPage extends DemoPage {
         );
     }
 
-    render() {
-        // return <CheckableTreeDemo />
-        // return <Demo />
-        // return <DraggableTreeDemo />;
-        // return <AsyncAppendDemo />
+    renderSamples(sampleList) {
+        return (
+            <div className="docs-reference-groups">
+                <section className="docs-reference-group">
+                    <h3>Tree 基础树</h3>
+                    {super.renderSamples(sampleList)}
+                </section>
+                <section className="docs-reference-group">
+                    <h3>CheckableTree 多选树</h3>
+                    {this.renderCheckableTreeSamples()}
+                </section>
+                <section className="docs-reference-group">
+                    <h3>DraggableTree 拖拽树</h3>
+                    {this.renderDraggableTreeSamples()}
+                </section>
+            </div>
+        );
+    }
 
-        // return <NodeRenderDemo />;
+    renderApi() {
+        const apiGroups = [
+            { title: 'Tree Options', data: this.PropsInfoList },
+            { title: '节点对象字段约定', data: this.NodeInfoList },
+            { title: 'CheckableTree Options', data: this.CheckableTreePropsInfoList },
+            { title: 'DraggableTree Options', data: this.DraggableTreePropsInfoList }
+        ];
 
         return (
-            <div className="page">
-                <div className="page-title"> {this.DemoTitle} </div>
-
-                <div className="page-description">
-                    <div className="page-content-title">概述</div>
-                    <div className="page-content-body">
-                        <div className="content-pg">{this.renderPageComments()}</div>
-                    </div>
-
-                    <div className="page-content-title">Tree示例</div>
-                    <div className="page-content-body">
-                        <div className="content-pg">{this.renderSamples()}</div>
-                    </div>
-
-                    <div className="page-content-title">Tree属性Api描述</div>
-                    <div className="page-content-body">
-                        <div className="props-desc-table">
-                            <PropsTable data={this.PropsInfoList} />
-                        </div>
-                    </div>
-
-                    <div className="page-content-title">节点对象字段功能约定</div>
-                    <div className="page-content-body">
-                        <div className="props-desc-table">
-                            <PropsTable data={this.NodeInfoList} />
-                        </div>
-                    </div>
-
-                    <div className="page-content-title">CheckableTree示例</div>
-                    <div className="page-content-body">
-                        <div className="content-pg">{this.renderCheckableTreeSamples()}</div>
-                    </div>
-
-                    <div className="page-content-title">CheckableTree属性Api描述</div>
-                    <div className="page-content-body">
-                        <div className="props-desc-table">
-                            <PropsTable data={this.CheckableTreePropsInfoList} />
-                        </div>
-                    </div>
-
-                    <div className="page-content-title">DraggableTree示例</div>
-                    <div className="page-content-body">
-                        <div className="content-pg">{this.renderDraggableTreeSamples()}</div>
-                    </div>
-
-                    <div className="page-content-title">DraggableTree属性Api描述</div>
-                    <div className="page-content-body">
-                        <div className="props-desc-table">
-                            <PropsTable data={this.DraggableTreePropsInfoList} />
-                        </div>
-                    </div>
-                </div>
+            <div className="docs-reference-groups">
+                {apiGroups.map(group => (
+                    <section className="docs-reference-group" key={group.title}>
+                        <h3>{group.title}</h3>
+                        <PropsTable data={group.data} />
+                    </section>
+                ))}
             </div>
         );
     }

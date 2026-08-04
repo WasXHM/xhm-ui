@@ -440,6 +440,22 @@ export const componentCatalog = [
         tags: ['国际化', '响应更新']
     },
     {
+        id: 'limit-async',
+        path: '/limit-async',
+        name: 'LimitAsyncGenerator',
+        title: '异步并发高阶函数',
+        categoryId: 'utility',
+        source: 'src/utils/limitAsyncHoc.js',
+        summary: '接收一个异步方法并返回由共享 Manager 统一限制并发、记录状态的新异步方法。',
+        exports: [
+            'Utils.LimitAsyncGenerator',
+            'Utils.setLimitAsyncCount',
+            'Utils.getLimitAsyncManagerState',
+            'Utils.bindLimitAsyncFinishedAll'
+        ],
+        tags: ['异步', '高阶函数', '并发控制', '任务队列', 'Promise', '状态监控']
+    },
+    {
         id: 'theme',
         path: '/theme',
         name: 'ThemeRoller',

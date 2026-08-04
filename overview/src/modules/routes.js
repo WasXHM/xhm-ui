@@ -30,6 +30,7 @@ const Tabs = React.lazy(() => import('./tabs'));
 const Dialog = React.lazy(() => import('./dialog'));
 const Drawer = React.lazy(() => import('./drawer'));
 const TransferBox = React.lazy(() => import('./transferBox'));
+const LimitAsync = React.lazy(() => import('./limitAsync'));
 
 const loadAdditionalPage = exportName => React.lazy(() =>
     import('./additional').then(module => ({ default: module[exportName] }))
@@ -87,6 +88,7 @@ const componentPageMap = {
     'water-mark': WaterMarkPage,
     'highlight-text': HighlightTextPage,
     'translate-wrapper': TranslatePage,
+    'limit-async': LimitAsync,
     theme: ThemePage
 };
 

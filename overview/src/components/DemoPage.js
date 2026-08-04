@@ -32,6 +32,20 @@ export default class DemoPage extends Component {
         ));
     }
 
+    renderApi(propsList) {
+        return <PropsTable data={propsList || this.PropsInfoList || []} />;
+    }
+
+    getSectionHref(sectionId) {
+        if (typeof window === 'undefined') {
+            return `#${sectionId}`;
+        }
+
+        // index.html declares a site-level <base>. A bare "#section" would therefore
+        // resolve against the site root instead of the current component route.
+        return `${window.location.pathname}${window.location.search}#${sectionId}`;
+    }
+
     getComponentMeta() {
         if (this.ComponentMeta) {
             return this.ComponentMeta;
@@ -78,9 +92,9 @@ export default class DemoPage extends Component {
                         </div>
                     )}
                     <nav className="docs-anchor-nav" aria-label="页内导航">
-                        <a href="#overview">概述</a>
-                        <a href="#examples">功能 Demo</a>
-                        <a href="#api">Options / API</a>
+                        <a href={this.getSectionHref('overview')}>概述</a>
+                        <a href={this.getSectionHref('examples')}>功能 Demo</a>
+                        <a href={this.getSectionHref('api')}>Options / API</a>
                     </nav>
                 </header>
 
@@ -109,7 +123,7 @@ export default class DemoPage extends Component {
                         <h2 className="page-content-title">Options / API</h2>
                         <div className="page-content-body">
                             <div className="props-desc-table">
-                                <PropsTable data={propsList} />
+                                {this.renderApi(propsList)}
                             </div>
                         </div>
                     </section>
