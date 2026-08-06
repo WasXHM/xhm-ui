@@ -18,7 +18,9 @@ const propTypes = {
     cancelText: PropTypes.string,
     hideTitleBar: PropTypes.bool,
     hideBarLine: PropTypes.bool,
-    hideFooter: PropTypes.bool
+    hideFooter: PropTypes.bool,
+    displayTime: PropTypes.number,
+    type: PropTypes.oneOf(['success', 'warn', 'error'])
 };
 
 import Dialog from './../dialog/index_v3';
@@ -45,7 +47,7 @@ class GlobalMessageManager {
     register (messageId, data) {
         this.map[messageId] = this.map[messageId] || { messageId: messageId, visibleIndex: -1 };
         this.map[messageId] = Object.assign(this.map[messageId], data);
-        this.list.indexOf(messageId) == -1 && this.list.push(messageId);
+        this.list.indexOf(messageId) === -1 && this.list.push(messageId);
     }
 
     unRegister (messageId) {
@@ -75,7 +77,7 @@ class GlobalMessageManager {
 
             window.clearTimeout(this.updateTimeoutFlag);
             this.updateTimeoutFlag = window.setTimeout(() => {
-                let visibleMessageDataList = this.list.map(messageId => this.map[messageId]).filter(data => data.toggle).sort(function (l, r) { return l.visibleIndex < r.visibleIndex ? -1 : 1 });
+                let visibleMessageDataList = this.list.map(messageId => this.map[messageId]).filter(data => data.toggle).sort(function (l, r) { return l.visibleIndex < r.visibleIndex ? -1 : 1; });
                 // console.log(visibleMessageDataList.map(data => document.getElementById(data.messageId)));
 
                 let marginTopOffset = 0;
@@ -84,7 +86,7 @@ class GlobalMessageManager {
                     let messageDom = document.getElementById(data.messageId);
 
                     if (messageDom) {
-                        messageDom.style.transition = `margin-top 200ms`;
+                        messageDom.style.transition = 'margin-top 200ms';
                         messageDom.style['margin-top'] = marginTopOffset + 'px';
 
                         let currentRect = messageDom.getBoundingClientRect();
@@ -102,7 +104,7 @@ class GlobalMessageManager {
 
         let messageComponent = (
             <Message
-                toggle={true}
+                toggle
                 type={type}
                 displayTime={displayTime || DefaultDisplayTime}
                 onClosed={function () { document.body.removeChild(newNode); }}
@@ -145,6 +147,8 @@ const Message = function (props) {
     let hideBarLine = props.hideBarLine !== false;
     let hideTitleBar = props.hideTitleBar !== false;
     let displayTime = props.displayTime || DefaultDisplayTime;
+    const displayTimeRef = useRef(displayTime);
+    displayTimeRef.current = displayTime;
     let type = props.type;
 
     let [ toggle, setToggle ] = useState(props.toggle);
@@ -159,22 +163,26 @@ const Message = function (props) {
         return function () {
             globalMessageManager.unRegister(messageId);
         };
-    }, []);
+    }, [messageId, onVisibleChangeFromGlobal]);
 
     useEffect(function () {
-        if (props.toggle !== toggle) {
-            setToggle(props.toggle);
-        }
-    }, [ props.toggle ]);
+        setToggle(currentToggle =>
+            props.toggle !== currentToggle ? props.toggle : currentToggle
+        );
+    }, [props.toggle]);
 
     useEffect(function () {
+        let hideTimer = null;
         if (toggle) {
-            setTimeout(function () {
+            hideTimer = setTimeout(function () {
                 setToggle(false);
-            }, displayTime);
+            }, displayTimeRef.current);
         }
         globalMessageManager.updateToggle(messageId, toggle);
-    }, [ toggle ]);
+        return function () {
+            hideTimer && clearTimeout(hideTimer);
+        };
+    }, [messageId, toggle]);
 
     let iconClassName = null;
     type && CommonIconTypeClassNameMap[type] && (iconClassName = CommonIconTypeClassNameMap[type]);
@@ -184,18 +192,20 @@ const Message = function (props) {
             id={messageId}
             {...props}
             modelClassName="xhm-message-model"
-            className={classes({ "xhm-message": true, [type]: !!type })}
+            className={classes({ 'xhm-message': true, [type]: !!type })}
             toggle={toggle}
             hideFooter={hideFooter}
             hideBarLine={hideBarLine}
             hideTitleBar={hideTitleBar}
         >
             <div className="message-wrap">
-                { iconClassName && <span className={classes({ 'message-icon iconfont': true, [iconClassName]: !!iconClassName })}></span>}<span className="message-content">{props.children}</span>
+                { iconClassName && <span className={classes({ 'message-icon iconfont': true, [iconClassName]: !!iconClassName })} />}<span className="message-content">{props.children}</span>
             </div>
         </Dialog>
     );
 };
+
+Message.propTypes = propTypes;
 
 export const message = globalMessageManager;
 

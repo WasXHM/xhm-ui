@@ -12,6 +12,8 @@ type PopupPortalPropTypes = {
     className?: string
 };
 
+const EDGE_RIGHT_OFFSET = 4;
+
 const PopupPortal = (props: PopupPortalPropTypes) => {
     const {
       handler: handlerEle,
@@ -25,7 +27,7 @@ const PopupPortal = (props: PopupPortalPropTypes) => {
         return null;
     }
 
-    const domRef = useRef(null);
+    const domRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(function () {
         let domInstance = domRef.current;
@@ -50,7 +52,7 @@ const PopupPortal = (props: PopupPortalPropTypes) => {
             if (portalRight > containerRight) {
                 leftPix = handlerRect.left + relativeOffsetLeft - (portalRight - containerRight);
 
-                leftPix = leftPix - EdgeRightOffset;
+                leftPix = leftPix - EDGE_RIGHT_OFFSET;
             }
 
             domInstance.style.top = topPix + 'px';
@@ -66,8 +68,6 @@ const PopupPortal = (props: PopupPortalPropTypes) => {
             className={classes({ 'xhm-popup-portal': true })}
             style={{
                 position: 'absolute',
-                top: top,
-                left: left,
                 display: visible ? 'block' : 'none'
             }}
         >
@@ -128,7 +128,10 @@ export default (props: PopupTypes) => {
 
     const triggerPopupEnter = useCallback(() => {
       if(panelHold) {
-        timerRef.current && clearTimeout(timerRef.current) && (timerRef.current = null);
+        if (timerRef.current) {
+          clearTimeout(timerRef.current);
+          timerRef.current = null;
+        }
         setVisible(true);
         onVisibleChange && onVisibleChange(true);
        }

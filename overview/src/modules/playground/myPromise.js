@@ -13,7 +13,7 @@ import { ObserverService } from "xhm-ui";
 
 
 class MyPromiseBak {
-    constructor (excutor) {
+    constructor(excutor) {
         this.thenHandler = null;
 
         this.resolver = this.resolver.bind(this);
@@ -21,7 +21,7 @@ class MyPromiseBak {
     }
 
     // 接受执行函数返回值， 触发回调方法。
-    resolver (value) {
+    resolver(value) {
         this.value = value;
         if (value instanceof MyPromise) {
             value.then(response => {
@@ -34,7 +34,7 @@ class MyPromiseBak {
 
     // 注册回调方法
     // 返回新的 Promise 对象
-    then (resolveFunc) {
+    then(resolveFunc) {
         let self = this;
         const nextPromise = new MyPromise(function (nextResolve) {
             // nextResolveFunc = nextResolve;
@@ -86,40 +86,33 @@ class ObserverService {
 const globalPromiseObserver = new ObserverService();
 
 class MyOBPromise {
-    constructor (excutor, parentPromise) {
+    constructor(excutor, parentPromise) {
         this.resolver = this.resolver.bind(this);
         this.excutor = excutor;
 
         excutor(this.resolver);
 
-        globalPromiseObserver.bindEvent('THEN_RESOLVED', ({promise, value}) => {
+        globalPromiseObserver.bindEvent('THEN_RESOLVED', ({ promise, value }) => {
             if (promise === parentPromise) {
                 this.resolver(value);
             }
         });
     }
 
-    resolver (value) {
+    resolver(value) {
         this.value = value;
         const thenValue = this.thenHandler && this.thenHandler(value);
         if (thenValue instanceof MyOBPromise) {
-                thenValue.then(res => globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: res }))
-            } else {
-                globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: thenValue });
-            }
-
-        // globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: thenValue });
+            thenValue.then(res => globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: res }))
+        } else {
+            globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: thenValue });
+        }
     }
 
-    then (resolveFunc) {
+    then(resolveFunc) {
         this.thenHandler = function (currentValue) {
             const thenFuncValue = resolveFunc(currentValue);
             return thenFuncValue;
-            // if (thenFuncValue instanceof MyOBPromise) {
-            //     thenFuncValue.then(res => globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: res }))
-            // } else {
-            //     globalPromiseObserver.triggerEvent('THEN_RESOLVED', { promise: this, value: thenFuncValue });
-            // }
         };
 
         return new MyOBPromise(function (nextResolver) {
@@ -127,4 +120,4 @@ class MyOBPromise {
     }
 }
 
-var p = new MyOBPromise(function (resolve) { setTimeout(function () { resolve('abc') }, 2000) }).then(function (r) { console.log(r); return new MyOBPromise(function (resolve) { setTimeout(function() {resolve('efg')}, 2000) }); }).then(function (r) { console.log(r); return r; }).then(console.log)
+var p = new MyOBPromise(function (resolve) { setTimeout(function () { resolve('abc') }, 2000) }).then(function (r) { console.log(r); return new MyOBPromise(function (resolve) { setTimeout(function () { resolve('efg') }, 2000) }); }).then(function (r) { console.log(r); return r; }).then(console.log)

@@ -59,7 +59,9 @@ const propTypes = {
     onChange: PropTypes.func,
     rowSelection: PropTypes.arrayOf(PropTypes.object),
     type: PropTypes.string,
-    render: PropTypes.func
+    render: PropTypes.func,
+    search: PropTypes.bool,
+    bulk: PropTypes.bool
 };
 
 class ColumnFilter extends Component {
@@ -132,12 +134,12 @@ class ColumnFilter extends Component {
                         trigger={['click']}
                         visible={this.state.dropToggle}
                         onClosed={this.closeToggle}
-                        onVisibleChange={(visible) => this.setState({dropToggle: visible})}
+                        onVisibleChange={visible => this.setState({dropToggle: visible})}
                         withArrow
                         offset={{ left: -13 }}
                     >
-                        <i className="iconfont cuicon-filter1 filter" onClick={this.openToggle}></i>
-                        <div className="xhm-table-column-filter-popup-container popup-container" style={{ padding: this.props.type == 'date-range' ? '0 1px' : '0 4px' }}>
+                        <i className="iconfont cuicon-filter1 filter" onClick={this.openToggle} />
+                        <div className="xhm-table-column-filter-popup-container popup-container" style={{ padding: this.props.type === 'date-range' ? '0 1px' : '0 4px' }}>
                             <ColumnFilterComponent
                                 search={this.state.search}
                                 bulk={this.state.bulk}
@@ -238,7 +240,7 @@ class DataSourceFilterComponent extends Component {
                         list={dataSource.map(data => ({ id: data.value, name: data.name }))}
                         checkedIds={this.state.selectedValue}
                         onCheckChanged={checkedIds => this.setState({ selectedValue: checkedIds })}
-                    ></CheckableTree>
+                     />
                 </div>
                 <div className="xhm-table-filter-btn-container">
                     <Button type="cancel" size="tiny" onClick={this.cancel}>
@@ -273,11 +275,17 @@ class DateRangeFilterComponent extends Component {
     render() {
         return (
             <div className="xhm-table-filter-date-range-pick">
-                <DateRangePickerWithHoldPanel calendarVisible={true} value={this.props.value} onChange={this.submit}/>
+                <DateRangePickerWithHoldPanel calendarVisible value={this.props.value} onChange={this.submit}/>
             </div>
         );
     }
 }
+
+DateRangeFilterComponent.propTypes = {
+    value: PropTypes.any,
+    onChange: PropTypes.func,
+    close: PropTypes.func
+};
 
 
 

@@ -85,7 +85,7 @@ class TabsRoot extends Component {
         let childrensCp = this.manageTabContentComponents();
 
         return (
-            <div className={classes({ "xhm-tabs": true, [className]: className })} style={style}>
+            <div className={classes({ 'xhm-tabs': true, [className]: className })} style={style}>
                 <div className="tabs-nav">{childrensCp.titles}</div>
                 <div className="tabs-tab">{childrensCp.contents}</div>
             </div>

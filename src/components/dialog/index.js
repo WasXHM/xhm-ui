@@ -121,7 +121,7 @@ class Dialog extends Component {
                                 <span
                                     className="xhm-dialog-header-close-icon iconfont cuicon-cancel"
                                     onClick={this.dialogCancel}
-                                ></span>
+                                 />
                             </div>
                         )}
                         <div className="xhm-dialog-content">{this.props.children}</div>
@@ -204,7 +204,7 @@ export const useConfirmDialog = function (props = {}) {
                 <div className="xhm-confirm-dialog-content">
                     {title && (
                         <div className="xhm-confirm-dialog-title">
-                            <span className="info-icon iconfont cuicon-info"></span>
+                            <span className="info-icon iconfont cuicon-info" />
                             {title}
                         </div>
                     )}

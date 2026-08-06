@@ -15,6 +15,8 @@ export const propTypes = {
     onChange: PropTypes.func,
     onChangeMode: PropTypes.func,
     onNav: PropTypes.func,
+    max: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+    min: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
     weekRowCount: PropTypes.number,
     style: PropTypes.object
 };
@@ -188,11 +190,11 @@ class Calendar extends Component {
                     <span
                         className="prev-btn icon-arrow iconfont cuicon-double-arrow-left"
                         onClick={this.prevYear}
-                    ></span>
+                     />
                     <span
                         className="prev-btn left-arrow icon-arrow iconfont cuicon-arrow-left"
                         onClick={this.prevMonth}
-                    ></span>
+                     />
 
                     <span
                         className="xhm-calendar-header-year-label"
@@ -210,11 +212,11 @@ class Calendar extends Component {
                     <span
                         className="next-btn icon-arrow iconfont cuicon-arrow-right1"
                         onClick={this.nextMonth}
-                    ></span>
+                     />
                     <span
                         className="next-btn icon-arrow iconfont cuicon-double-arrow-right"
                         onClick={this.nextYear}
-                    ></span>
+                     />
                 </div>
             );
         }
@@ -224,7 +226,7 @@ class Calendar extends Component {
                     <span
                         className="icon-arrow iconfont cuicon-double-arrow-left"
                         onClick={this.prevYear}
-                    ></span>
+                     />
 
                     <span
                         className="xhm-calendar-header-year-label"
@@ -236,7 +238,7 @@ class Calendar extends Component {
                     <span
                         className="icon-arrow iconfont cuicon-double-arrow-right"
                         onClick={this.nextYear}
-                    ></span>
+                     />
                 </div>
             );
         }
@@ -247,7 +249,7 @@ class Calendar extends Component {
                     <span
                         className="icon-arrow iconfont cuicon-double-arrow-left"
                         onClick={this.prev12Year}
-                    ></span>
+                     />
 
                     <span className="xhm-calendar-header-year-label">
                         {yearRangeArr[0]} ~ {yearRangeArr[11]}
@@ -256,7 +258,7 @@ class Calendar extends Component {
                     <span
                         className="icon-arrow iconfont cuicon-double-arrow-right"
                         onClick={this.next12Year}
-                    ></span>
+                     />
                 </div>
             );
         }
@@ -391,7 +393,7 @@ class Calendar extends Component {
         for (let i = 0; i < 12; i++) {
             yearArr.push(blockStartYearNum + i);
         }
-        console.log("yearArr");
+        console.log('yearArr');
         console.log(yearArr);
         return yearArr;
     }

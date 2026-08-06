@@ -65,7 +65,7 @@ const Button = props => {
     return (
         <div {...reset} className={classes} onClick={handleClick}>
             {loading ? <div className="iconfont cuicon-loadingOuter" /> : null}
-            { icon ? <span className={`xhm-btn-left-icon iconfont cuicon-${icon}`}></span> : null }
+            { icon ? <span className={`xhm-btn-left-icon iconfont cuicon-${icon}`} /> : null }
             <span className="label">{children}</span>
         </div>
     );

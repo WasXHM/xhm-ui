@@ -35,11 +35,11 @@ export default class Drawer extends Dialog {
                 'align-right': !this.props.align || (this.props.align === 'right'),
                 [this.props.className]: true
             })} style={this.props.style}>
-            { (this.props.title || (buttonPosition == 'top')) && (
+            { (this.props.title || (buttonPosition === 'top')) && (
                 <div className="xhm-drawer-header">
                     <span>{this.props.title}</span>
 
-                    { buttonPosition == 'top' && <span>
+                    { buttonPosition === 'top' && <span>
                         <Button onClick={this.dialogCancel}><Tw>{this.props.cancelText || 'CANCEL'}</Tw></Button>
                         <Button
                             onClick={this.dialogConfirm}
@@ -54,7 +54,7 @@ export default class Drawer extends Dialog {
             ) }
                 <div className="xhm-drawer-content">{this.props.children}</div>
 
-                { buttonPosition == 'bottom' && <div
+                { buttonPosition === 'bottom' && <div
                     className={classes({
                         'xhm-drawer-footer': true,
                         'with-header': this.props.title
@@ -76,6 +76,16 @@ export default class Drawer extends Dialog {
     }
 
 }
+
+Drawer.propTypes = {
+    ...Dialog.propTypes,
+    buttonPosition: PropTypes.oneOf(['top', 'bottom']),
+    withDimmer: PropTypes.bool,
+    align: PropTypes.string,
+    style: PropTypes.object,
+    confirmText: PropTypes.string,
+    cancelText: PropTypes.string
+};
 
 
 //

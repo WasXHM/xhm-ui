@@ -196,7 +196,7 @@ class DateRangePicker extends DatePicker {
 
     render() {
         return (
-            <div className={classes({ "xhm-date-picker": true, "xhm-daterange-picker": true, "disabled": this.state.disabled })} onClick={this.inputClick} style={this.state.style}>
+            <div className={classes({ 'xhm-date-picker': true, 'xhm-daterange-picker': true, 'disabled': this.state.disabled })} onClick={this.inputClick} style={this.state.style}>
                 <DropDown visible={this.state.calendarVisible} trigger={[]} disabled={this.state.disabled}>
                     <div>
                         <div
@@ -317,9 +317,7 @@ export class DateRangePickerWithHoldPanel extends DateRangePicker {
                     }
                 </div>
                 <div
-                    className={
-                        'xhm-date-range-picker-drop-panel xhm-date-picker-drop-panel popup-container visible'
-                    }
+                    className="xhm-date-range-picker-drop-panel xhm-date-picker-drop-panel popup-container visible"
                 >
                     <CalendarGroup
                         value={[this.state.startDate || '', this.state.endDate || '']}

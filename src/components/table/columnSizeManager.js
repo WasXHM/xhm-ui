@@ -51,7 +51,7 @@ export default class ColumnSizeManager extends ObserverService { // 需要考虑
         columns.forEach(function (column) { percentMode = percentMode && !(column.style && (
             (column.style.width && !column.style.width.endsWith('%')) // width 判断
             || (column.style.minWidth && !column.style.minWidth.endsWith('%')) //minWidth 判断
-        )) });
+        )); });
 
         this.mode = percentMode ? 'percent' : 'fix';
 
@@ -61,7 +61,7 @@ export default class ColumnSizeManager extends ObserverService { // 需要考虑
     }
 
     getSizeMap () {
-        return this.columns.map(column => this.columnSizeMap.get(column))
+        return this.columns.map(column => this.columnSizeMap.get(column));
 
         // return this.columnSizeMap;
     }
@@ -176,7 +176,7 @@ export default class ColumnSizeManager extends ObserverService { // 需要考虑
     }
 
     adjustAfterRender (cellDoms) {
-        if (!cellDoms || cellDoms.length == 0) { return; }
+        if (!cellDoms || cellDoms.length === 0) { return; }
 
         let columns = this.columns;
 
@@ -344,7 +344,7 @@ export default class ColumnSizeManager extends ObserverService { // 需要考虑
 
                 let size = this.columnSizeMap.get(targetColumn);
 
-                this.columnSizeMap.set(targetColumn, Object.assign({}, size, { fixPos }))
+                this.columnSizeMap.set(targetColumn, Object.assign({}, size, { fixPos }));
                 // return {};
             }
         }

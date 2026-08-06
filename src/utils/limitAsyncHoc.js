@@ -141,7 +141,7 @@ const LimitAsyncGenerator = function (fetchFunc) {
 
         return returnPromise;
     };
-}
+};
 
 export function getLimitAsyncManagerState () {
     return limitAsyncManagerInstance.getState();

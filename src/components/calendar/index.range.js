@@ -189,7 +189,7 @@ class RangeCalendar extends Calendar {
                 <span className="date-number-wrap">
                     <span className="date-number">{moment(date).format('DD')}</span>
                 </span>
-                <span className="xhm-calendar-date-day-piece-rect"></span>
+                <span className="xhm-calendar-date-day-piece-rect" />
             </span>
         );
     }

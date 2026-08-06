@@ -15,6 +15,8 @@ const propTypes = {
     onClosed: PropTypes.func,
     onConfirm: PropTypes.func,
     confirmEnable: PropTypes.bool,
+    confirmText: PropTypes.string,
+    cancelText: PropTypes.string,
 
     children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]),
     className: PropTypes.string
@@ -38,7 +40,7 @@ class Dialog extends Component {
     UNSAFE_componentWillReceiveProps(newProps) {
         if (newProps) {
             if (newProps.toggle !== this.state.toggle) {
-                let zIndex = newProps.toggle && !this.state.zIndex ? modal.makeZIndex(this) : this.state.zIndex
+                let zIndex = newProps.toggle && !this.state.zIndex ? modal.makeZIndex(this) : this.state.zIndex;
                 this.setState({
                     toggle: newProps.toggle,
                     zIndex: zIndex
@@ -125,7 +127,7 @@ class Dialog extends Component {
                         <span
                             className="xhm-dialog-header-close-icon iconfont cuicon-cancel"
                             onClick={this.dialogCancel}
-                        ></span>
+                         />
                     </div>
                 )}
                 <div className="xhm-dialog-content">{this.props.children}</div>
@@ -219,7 +221,7 @@ export const useConfirmDialog = function (props = {}) {
                 <div className="xhm-confirm-dialog-content">
                     {title && (
                         <div className="xhm-confirm-dialog-title">
-                            <span className="info-icon iconfont cuicon-info"></span>
+                            <span className="info-icon iconfont cuicon-info" />
                             {title}
                         </div>
                     )}

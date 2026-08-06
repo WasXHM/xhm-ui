@@ -17,28 +17,33 @@ const propTypes = {
     loading: PropTypes.bool,
     pagination: PropTypes.object,
     expandRow: PropTypes.object,
-    style: PropTypes.object
+    style: PropTypes.object,
+    id: PropTypes.string,
+    size: PropTypes.string,
+    className: PropTypes.string,
+    rowClassName: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
+    rowStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.func])
 };
 
 class Table extends Component {
     constructor(props) {
         super(props);
-        this.state = {};
-        this.state.loading = !!props.loading;
-        this.state.dataSource = props.dataSource;
-        this.state.pagination = props.pagination;
-        this.state.size = props.size;
-
-        // this.status.columns = props.columns;
-        this.state.expandedRowIdxList = props.expandRow && props.expandRow.initExpandedIndexes ? props.expandRow.initExpandedIndexes : []; // 默认展开的行下标
-
-        this.domId = this.props.id || makeRandomID("CC_Table");
-
-        this.CSManager = new ColumnSizeManager(this.domId, this.props.columns);
+        this.domId = props.id || makeRandomID('CC_Table');
+        this.CSManager = new ColumnSizeManager(this.domId, props.columns);
 
         window['TableCSManager'] = this.CSManager;
 
-        this.state.columnSizeMap = this.CSManager.getSizeMap();
+        this.state = {
+            loading: !!props.loading,
+            dataSource: props.dataSource,
+            pagination: props.pagination,
+            size: props.size,
+            expandedRowIdxList:
+                props.expandRow && props.expandRow.initExpandedIndexes
+                    ? props.expandRow.initExpandedIndexes
+                    : [],
+            columnSizeMap: this.CSManager.getSizeMap()
+        };
 
         this.adjustAfterRender = this.adjustAfterRender.bind(this);
         this.CSManager.bindEvent('adjust', this.adjustAfterRender);
@@ -117,8 +122,8 @@ class Table extends Component {
 
             if (newState) {
                 this.CSManager.update(newProps.columns);
-                this.state.columnSizeMap = this.CSManager.getSizeMap();
-                this.setState(newState, () => {
+                const columnSizeMap = this.CSManager.getSizeMap();
+                this.setState(Object.assign({}, newState, { columnSizeMap }), () => {
                     this.updateColumnsSize();
                 });
             }
@@ -219,7 +224,7 @@ class Table extends Component {
     getCellFixSide (column) {
         let { left, right } = this.CSManager.getFixedPos(column);
 
-        let side = "";
+        let side = '';
         if (left !== undefined && left !== null) {
             side = 'fix_at_left';
             if (this.state.isScrollLeaveLeft) {
@@ -269,7 +274,7 @@ class Table extends Component {
     }
 
     renderRowClassName (data, rowIdx) {
-        let rowClassName = "xhm-table-row xhm-table-body-row J_table_data_row" + " CCTableRow_" + rowIdx;
+        let rowClassName = 'xhm-table-row xhm-table-body-row J_table_data_row' + ' CCTableRow_' + rowIdx;
         if (this.props.rowClassName) {
             let customRowClassName = '';
             if (typeof this.props.rowClassName === 'string') {
@@ -313,16 +318,16 @@ class Table extends Component {
 
         return (
             <div id={this.domId} className={classes({ 'xhm-table custom-scroll-container': true, [this.props.className]: this.props.className, ['size-' + this.props.size]: !!this.props.size })} style={this.props.style}>
-                <div className={'xhm-table-rows-container'} style={containerStyle}>
+                <div className="xhm-table-rows-container" style={containerStyle}>
                     <div className="J_table_header xhm-table-header-container">
-                        <div className={"xhm-table-row xhm-table-header-row J_table_data_row " + " CCTableRow_Header" } style={rowStyle}>
+                        <div className={'xhm-table-row xhm-table-header-row J_table_data_row ' + ' CCTableRow_Header' } style={rowStyle}>
                             {columns.map((column, idx) => (
                                 <div
-                                    className={"xhm-table-cell xhm-table-header" + (idx == 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
+                                    className={'xhm-table-cell xhm-table-header' + (idx === 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
                                     key={this.renderCellKey(null, column, idx)}
                                     style={Object.assign({}, column.cellStyle, this.getColumnStyle(column))}
                                 >
-                                    { (column.fix || column.fixed) && <div className={"xhm-table-cell-background " + this.getCellFixSide(column)} style={{ height: this.getRowHeight('Header'), backgroundColor: this.getRowBackageGroundColor('Header') }}></div> }
+                                    { (column.fix || column.fixed) && <div className={'xhm-table-cell-background ' + this.getCellFixSide(column)} style={{ height: this.getRowHeight('Header'), backgroundColor: this.getRowBackageGroundColor('Header') }} /> }
                                     {this.renderHeaderCell(column, idx)}
                                     {this.renderOperations(column, idx)}
                                 </div>
@@ -335,11 +340,11 @@ class Table extends Component {
                                 <div key={'ROW_' + rowIdx} className={this.renderRowClassName(data, rowIdx)} style={this.renderRowStyle(data, rowIdx)}>
                                     {columns.map((column, idx) => (
                                         <div
-                                            className={"xhm-table-cell J_table_data_cell " + this.getCellMatrixId(rowIdx, idx) + (idx == 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
+                                            className={'xhm-table-cell J_table_data_cell ' + this.getCellMatrixId(rowIdx, idx) + (idx === 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
                                             key={this.renderCellKey(data, column, idx)}
                                             style={Object.assign({}, column.cellStyle, this.getColumnStyle(column, idx))}
                                         >
-                                            { (column.fix || column.fixed) && <div className={"xhm-table-cell-background " + this.getCellFixSide(column)} style={{ height: this.getRowHeight(rowIdx), backgroundColor: this.getRowBackageGroundColor() }}></div> }
+                                            { (column.fix || column.fixed) && <div className={'xhm-table-cell-background ' + this.getCellFixSide(column)} style={{ height: this.getRowHeight(rowIdx), backgroundColor: this.getRowBackageGroundColor() }} /> }
                                             {this.renderCellOperators(data, rowIdx, idx)}
                                             <span style={{ verticalAlign: 'middle' }}>
                                                 {this.renderCell(data, column, dataSource, idx, rowIdx)}
@@ -362,9 +367,9 @@ class Table extends Component {
     }
 
     adjustAfterRender () {
-        this.state.columnSizeMap = this.CSManager.getSizeMap();
+        const columnSizeMap = this.CSManager.getSizeMap();
         let { isLeft, isRight } = this.getScroll0State();
-        this.setState({ columnSizeMap: this.state.columnSizeMap, isScrollLeaveLeft: isLeft, isScrollLeaveRight: isRight }, () => {
+        this.setState({ columnSizeMap, isScrollLeaveLeft: isLeft, isScrollLeaveRight: isRight }, () => {
             this.refreshDoms();
             this.CSManager.updateRowSizeList(this.rowDoms);
             this.adjustRowHeight();
@@ -372,8 +377,8 @@ class Table extends Component {
     }
 
     adjustRowHeight () {
-        this.state.rowSizeList = this.CSManager.getRowSizeList();
-        this.setState({ rowSizeList: this.state.rowSizeList });
+        const rowSizeList = this.CSManager.getRowSizeList();
+        this.setState({ rowSizeList });
     }
 
     updateColumnsSize () {
@@ -394,7 +399,7 @@ class Table extends Component {
         let bodyScrollLeft = this.tableBodyContainer.scrollLeft;
         let bodyRect = this.tableBodyContainer.getBoundingClientRect();
         let isScrollLeaveLeft = bodyScrollLeft > 0;
-        let isScrollLeaveRight = !(this.tableBodyContainer.scrollWidth == (bodyScrollLeft + bodyRect.width));
+        let isScrollLeaveRight = !(this.tableBodyContainer.scrollWidth === (bodyScrollLeft + bodyRect.width));
 
         return { isLeft: isScrollLeaveLeft, isRight: isScrollLeaveRight };
     }

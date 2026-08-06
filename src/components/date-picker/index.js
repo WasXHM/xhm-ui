@@ -175,7 +175,7 @@ class DatePicker extends Component {
 
     render() {
         return (
-            <div className={classes({ "xhm-date-picker": true, "disabled": this.props.disabled })} style={this.state.style}>
+            <div className={classes({ 'xhm-date-picker': true, 'disabled': this.props.disabled })} style={this.state.style}>
                 <DropDown visible={this.state.calendarVisible} disabled={this.props.disabled} trigger={['click']} onVisibleChange={visible => this.setState({ calendarVisible: !!visible })}>
                     <div
                         className={
@@ -192,9 +192,9 @@ class DatePicker extends Component {
                             onFocus={this.inputFocus}
                             onBlur={this.inputBlur}
                             disabled={this.props.disabled}
-                        ></input>
+                         />
                         <Tooltip mode="auto"><div>{this.state.value}</div></Tooltip>
-                        <span className="iconfont cuicon-calendar date-icon"></span>
+                        <span className="iconfont cuicon-calendar date-icon" />
                         {this.props.require && this.state.valueEmpty && (
                             <div className="xhm-invalid-msg">Should Not Be Empty !!</div>
                         )}

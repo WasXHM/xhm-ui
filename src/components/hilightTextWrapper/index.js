@@ -1,3 +1,6 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+
 import Utils from './../../utils';
 
 function HilightTextWrapper (props) {
@@ -14,7 +17,7 @@ function HilightTextWrapper (props) {
         let splitElements = [];
         for (let i = 0; i < splitTxtPieces.length; i++) {
             splitElements.push(splitTxtPieces[i]);
-            (i < (splitTxtPieces.length - 1)) && splitElements.push(<span style={hilightStyle}>{keyword}</span>)
+            (i < (splitTxtPieces.length - 1)) && splitElements.push(<span style={hilightStyle}>{keyword}</span>);
         }
 
         return splitElements;
@@ -22,5 +25,11 @@ function HilightTextWrapper (props) {
 
     return childEle;
 }
+
+HilightTextWrapper.propTypes = {
+    keyword: PropTypes.string,
+    hilightStyle: PropTypes.object,
+    children: PropTypes.node
+};
 
 export default HilightTextWrapper;

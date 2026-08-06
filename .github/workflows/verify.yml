@@ -1,0 +1,51 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps --ignore-scripts
+
+      - name: Lint source
+        run: npm run lint:js
+
+      - name: Type-check TSX sources
+        run: npm run typecheck
+
+      - name: Run unit and contract tests
+        run: npm run test:ci
+
+      - name: Build package outputs
+        run: npm run build
+
+      - name: Build Overview
+        run: npm run build:overview
+
+      - name: Verify publish package
+        run: npm run test:package

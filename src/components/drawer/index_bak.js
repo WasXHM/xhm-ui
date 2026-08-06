@@ -88,7 +88,7 @@ class Drawer extends Component {
                     onClick={() => {
                         this.props.clickOutsideHide ? this.cancel() : '';
                     }}
-                ></div>
+                 />
                 <div className="drawer-wrap">
                     <div className="drawer-header">
                         <div className="drawer-title">{this.props.title}</div>

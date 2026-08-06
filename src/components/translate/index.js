@@ -1,5 +1,6 @@
 // import { translate, getCurrentLang, setTranslateLang } from './../utils';
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 
 import translate from './../../core/translate';
 
@@ -20,7 +21,7 @@ export default class TransWrapper extends Component {
         this.langChangedFunc = (function () {
             this.setState({
                 currentLang: translate.getLang()
-            })
+            });
         }).bind(this);
 
         translate.bindChanged(this.langChangedFunc);
@@ -71,3 +72,7 @@ export default class TransWrapper extends Component {
         return children;
     }
 }
+
+TransWrapper.propTypes = {
+    children: PropTypes.node
+};

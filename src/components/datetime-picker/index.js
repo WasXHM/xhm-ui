@@ -1,11 +1,11 @@
 import React from 'react';
-// import PropTypes from 'prop-types';
+import PropTypes from 'prop-types';
 import moment from 'moment';
 
 import { classes, translate, bindTranslateLangChange, unBindTranslateLangChange } from './../../utils';
 import { GetDayCountBetween } from './../calendar/utils';
 
-import DatePicker from './../date-picker';
+import DatePicker, { propTypes as datePickerPropTypes } from './../date-picker';
 import Calendar from './../calendar';
 import Timer from './../timer';
 import DropDown from './../dropdown/index_v2';
@@ -24,7 +24,7 @@ const DefaultTimeFormat = 'HH:mm:ss';
     // timeMode: 'HH:mm:ss'
     // *******************
 */
-export default class DateTimePicker extends DatePicker {
+class DateTimePicker extends DatePicker {
     constructor(props) {
         super(props);
 
@@ -198,17 +198,17 @@ export default class DateTimePicker extends DatePicker {
 
             if (dateMax) {
                 let betweenDays = GetDayCountBetween(dateValue, dateMax);
-                console.log(betweenDays)
+                console.log(betweenDays);
                 if (GetDayCountBetween(dateValue, dateMax) < 0) {
                     max = '00:00:00';
-                } else if (GetDayCountBetween(dateValue, dateMax) == 0) {
+                } else if (GetDayCountBetween(dateValue, dateMax) === 0) {
                     max = this.state.maxTime;
                 }
             }
             if (dateMin) {
                 if (GetDayCountBetween(dateValue, dateMin) > 0) {
                     min = '24:00:00';
-                } else if (GetDayCountBetween(dateValue, dateMin) == 0) {
+                } else if (GetDayCountBetween(dateValue, dateMin) === 0) {
                     min = this.state.minTime;
                 }
             }
@@ -239,8 +239,8 @@ export default class DateTimePicker extends DatePicker {
                             onChange={this.valueChange}
                             onFocus={this.inputFocus}
                             onBlur={this.inputBlur}
-                        ></input>
-                        <span className="iconfont cuicon-calendar date-icon"></span>
+                         />
+                        <span className="iconfont cuicon-calendar date-icon" />
                         {this.props.require && this.state.valueEmpty && (
                             <div className="xhm-invalid-msg">Should Not Be Empty !!</div>
                         )}
@@ -251,7 +251,7 @@ export default class DateTimePicker extends DatePicker {
                             (this.state.calendarVisible ? ' visible' : '')
                         }
                     >
-                        <div className={"xhm-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount}>
+                        <div className={'xhm-datetime-picker-drops-container ' + 'time-column-count-' + this.state.timeColumnCount}>
                             <Calendar value={this.state.dateValue} onChange={this.selectDate} max={this.state.maxDate} min={this.state.minDate} />
                             <Timer value={this.state.timeValue} mode={this.state.timeMode} onChange={this.selectTime} max={maxTime} min={minTime} />
                         </div>
@@ -275,3 +275,13 @@ export default class DateTimePicker extends DatePicker {
         );
     }
 }
+
+DateTimePicker.propTypes = {
+    ...datePickerPropTypes,
+    timeMode: PropTypes.string,
+    max: PropTypes.string,
+    min: PropTypes.string,
+    nowBtn: PropTypes.bool
+};
+
+export default DateTimePicker;

@@ -5,13 +5,16 @@ import PropTypes from 'prop-types';
 import { classes, makeRandomID, getPreBrotherNode } from '../../utils';
 
 const PopupPortalPropTypes = {
+    id: PropTypes.string,
     handler: PropTypes.object,
     onMouseEnter: PropTypes.func,
     onMouseLeave: PropTypes.func,
     visible: PropTypes.bool,
     offset: PropTypes.object,
     children: PropTypes.node.isRequired,
-    className: PropTypes.string
+    className: PropTypes.string,
+    overlayClassName: PropTypes.string,
+    overlayStyle: PropTypes.object
 };
 
 const EdgeRightOffset = 8; // 边缘偏移量
@@ -214,6 +217,8 @@ class Popup extends Component {
 const propTypes = {
     panelHold: PropTypes.bool,
     offset: PropTypes.object,
+    overlayClassName: PropTypes.string,
+    overlayStyle: PropTypes.object,
     children: PropTypes.node.isRequired
 };
 

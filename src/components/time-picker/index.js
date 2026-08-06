@@ -112,7 +112,7 @@ export default class TimePicker extends DatePicker {
 
     render() {
         return (
-            <div className={classes({ "xhm-date-picker xhm-time-picker": true, "disabled": this.props.disabled })} onClick={this.inputClick} style={this.props.style}>
+            <div className={classes({ 'xhm-date-picker xhm-time-picker': true, 'disabled': this.props.disabled })} onClick={this.inputClick} style={this.props.style}>
                 <DropDown visible={this.state.calendarVisible} disabled={this.props.disabled} trigger={[]}>
                     <div className={'xhm-form-input-wrap' + (this.state.valueVailded ? '' : ' invalid')}>
                         <input
@@ -122,8 +122,8 @@ export default class TimePicker extends DatePicker {
                             onFocus={this.inputFocus}
                             onBlur={this.inputBlur}
                             placeholder={this.state.placeholder}
-                        ></input>
-                        <span className="iconfont cuicon-clock-line time-icon"></span>
+                         />
+                        <span className="iconfont cuicon-clock-line time-icon" />
                     </div>
 
                     <div

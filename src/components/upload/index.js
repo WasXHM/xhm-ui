@@ -20,7 +20,7 @@ const UploadStatusMap = {
     'INPROGRESS': 'INPROGRESS',
     'SUCCESS': 'SUCCESS',
     'FAILED': 'FAILED'
-}
+};
 
 class Upload extends Component {
     constructor(props) {
@@ -56,7 +56,7 @@ class Upload extends Component {
             if (this.state.status === UploadStatusMap.START) {
                 this.submitUpload();
             }
-        })
+        });
     }
 
     checkFileStatus () {
@@ -103,17 +103,17 @@ class Upload extends Component {
             (new Promise(function (resolve, reject) {
                 setTimeout(function () {
                     resolve({ data: 'XAHKFHAUFEKAFHUEAKF' });
-                }, 2000)
-            })).then((response) => {
+                }, 2000);
+            })).then(response => {
                 this.setState({
                     status: 'SUCCESS',
                     statusMessage: '上传成功',
                     loading: false
                 }, () => {
                     this.triggerOnChange();
-                })
-            })
-        })
+                });
+            });
+        });
     }
 
     render() {
@@ -142,7 +142,7 @@ class Upload extends Component {
         statusInfo = statusInfo || {
             status: this.state.status,
             statusMessage: this.state.statusMessage
-        }
+        };
 
         this.props.onChange && typeof this.props.onChange === 'function' && this.props.onChange(statusInfo);
     }

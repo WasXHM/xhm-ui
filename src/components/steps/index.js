@@ -54,7 +54,7 @@ class Steps extends Component {
                                 {index + 1 < this.state.currentStepId ? (
                                     <span className="xhm-step-num">
                                         {' '}
-                                        <i className="iconfont cuicon-Submission"></i>
+                                        <i className="iconfont cuicon-Submission" />
                                     </span>
                                 ) : (
                                     <span className="xhm-step-num">{index + 1}</span>

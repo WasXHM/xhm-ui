@@ -43,17 +43,17 @@ class Table extends CoreTable {
     }
 
     defaultChangeDirection (targetColumn, direction) {
-        if (direction == 'asc' || direction == 'desc') {
+        if (direction === 'asc' || direction === 'desc') {
             this.state.dataSource.forEach((data, idx) => {
-                data.originalSortSeq = data.originalSortSeq == undefined || data.originalSortSeq == null ? idx : data.originalSortSeq;
+                data.originalSortSeq = data.originalSortSeq === undefined || data.originalSortSeq === null ? idx : data.originalSortSeq;
             });
         }
 
-        if (direction == 'asc') {
+        if (direction === 'asc') {
             this.state.dataSource.sort(function (l, r) {
               return l[targetColumn.key] - r[targetColumn.key];
             });
-        } else if (direction == 'desc') {
+        } else if (direction === 'desc') {
             this.state.dataSource.sort(function (l, r) {
               return r[targetColumn.key] - l[targetColumn.key];
             });
@@ -79,8 +79,7 @@ class ColumnSort extends Component {
     constructor(props) {
         super(props);
 
-        this.state = {};
-        this.state.direction = this.props.direction || null;
+        this.state = { direction: props.direction || null };
         this.setDirection = this.setDirection.bind(this);
     }
 
@@ -129,8 +128,8 @@ class ColumnSort extends Component {
                 })}
                 onClick={this.setDirection}
             >
-                <i className="iconfont cuicon-sortup asc"></i>
-                <i className="iconfont cuicon-sortdown desc"></i>
+                <i className="iconfont cuicon-sortup asc" />
+                <i className="iconfont cuicon-sortdown desc" />
             </span>
         );
     }

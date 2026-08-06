@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import ReactDom from 'react-dom';
 import PropTypes from 'prop-types';
 
@@ -57,12 +57,16 @@ const Dialog = props => {
     } = props;
     propsToggle = !!propsToggle;
 
-    const dialogModalContainerId = useMemo(() => (modelId || getDialogModalContainerId()), []);
-    const dialogId = useMemo(() => (id || getDialogId()), []);
+    const [dialogModalContainerId] = useState(() => modelId || getDialogModalContainerId());
+    const [dialogId] = useState(() => id || getDialogId());
 
     const [toggle, setToggle] = useState(propsToggle);
     const [zIndex, setZIndex] = useState(null);
-    const [ firstRendered, setFirstRendered ] = useState(false);
+    const zIndexRef = useRef(zIndex);
+    zIndexRef.current = zIndex;
+    const firstRenderedRef = useRef(false);
+    const onClosedRef = useRef(onClosed);
+    onClosedRef.current = onClosed;
 
     const [startSubmitting, setStartSubmitting] = useState(false);
     const dialogCancel = useCallback(() => {
@@ -75,7 +79,7 @@ const Dialog = props => {
                 // onClosed && typeof onClosed === 'function' && onClosed();
             }
         });
-    }, [onCancel, onClosed]);
+    }, [onCancel]);
 
     const dialogConfirm = useCallback(() => {
         if (!startSubmitting) {
@@ -91,32 +95,28 @@ const Dialog = props => {
                 setStartSubmitting(false);
             });
         }
-    }, [onConfirm, onClosed, startSubmitting]);
+    }, [onConfirm, startSubmitting]);
 
     useEffect(() => {
         setToggle(propsToggle);
     }, [propsToggle]);
 
     useEffect(() => {
-        if (!zIndex && toggle) {
+        if (!zIndexRef.current && toggle) {
             setZIndex(modal.makeZIndex(dialogModalContainerId));
         } else if (!toggle) {
-            modal.clearIndex(dialogModalContainerId)
+            modal.clearIndex(dialogModalContainerId);
             setZIndex(null);
         }
-    }, [toggle])
-
-    useEffect(function () {
-        setFirstRendered(true);
-    }, []);
+    }, [dialogModalContainerId, toggle]);
 
     useEffect(() => {
-        if (firstRendered && !toggle) {
-            // debugger
-            console.log('Trigger Closed');
-            onClosed && typeof onClosed === 'function' && onClosed();
+        if (firstRenderedRef.current && !toggle) {
+            const currentOnClosed = onClosedRef.current;
+            currentOnClosed && typeof currentOnClosed === 'function' && currentOnClosed();
         }
-    }, [ toggle ]);
+        firstRenderedRef.current = true;
+    }, [toggle]);
 
     const modelContainer = (
         <div
@@ -137,7 +137,7 @@ const Dialog = props => {
                             <span
                                 className="xhm-dialog-header-close-icon iconfont cuicon-cancel"
                                 onClick={dialogCancel}
-                            ></span>
+                             />
                         </div>
                     )}
                     <div className="xhm-dialog-content">{children}</div>
@@ -212,7 +212,7 @@ export const useConfirmDialog = function (props = {}) {
                         {icon ? (
                             icon
                         ) : (
-                            <span className={`info-icon iconfont ${iconName}`}></span>
+                            <span className={`info-icon iconfont ${iconName}`} />
                         )}
                         {title}
                     </div>
@@ -275,7 +275,7 @@ Dialog.confirm = function (props = {}) {
                     {icon ? (
                         icon
                     ) : (
-                        <span className={`info-icon iconfont ${iconName}`}></span>
+                        <span className={`info-icon iconfont ${iconName}`} />
                     )}
                     {title}
                 </div>
@@ -336,6 +336,6 @@ Dialog.alert = function (props) {
     );
 
     ReactDom.render(dialog, newNode);
-}
+};
 
 export default Dialog;

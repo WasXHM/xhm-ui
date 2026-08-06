@@ -298,7 +298,7 @@ export const objectContentEqual = function (leftObj, rightObj) {
         });
 
         return allEqual;
-    }
+    };
 
     return contentEqualFunc(leftObj, rightObj);
 };
@@ -698,7 +698,7 @@ export const updateTreeNodeToggleCheckedIds = function (treeList, targetNodeId, 
             parentNode.halfChecked = halfChecked;
             parentNode.checked = allChildChecked;
 
-            toggleNodeParents(parentNode, parentNode.checked)
+            toggleNodeParents(parentNode, parentNode.checked);
         }
     }
 
@@ -718,18 +718,17 @@ export const updateTreeNodeToggleCheckedIds = function (treeList, targetNodeId, 
     }
 
     return { checkedIds: checkedIds, halfCheckedIds: halfCheckedIds, unCheckedIds: unCheckedIds };
-}
+};
 
 let exceptDomForZIndex = function (node) {
     return !node ||
-        (node.style['background-color'] == 'transparent') ||
-        (node.style['background'] == 'transparent')
-}
+        (node.style['background-color'] === 'transparent') ||
+        (node.style['background'] === 'transparent');
+};
 
 export const getDocumentNodeTopZIndex = function () {
     let documentNodes = Array.from(document.all);
 
-    let zIndexCPMap = {};
     let zIndexList = documentNodes.map(node => {
         let zIndex = window.getComputedStyle(node, null).getPropertyValue('z-index');
 
@@ -739,7 +738,7 @@ export const getDocumentNodeTopZIndex = function () {
         if (zIndex >= 99) {
             let rect = node.getBoundingClientRect();
             let visible = (rect.width * rect.height > 0);
-            let except = exceptDomForZIndex(node)
+            let except = exceptDomForZIndex(node);
             zIndex = (rect.width * rect.height > 0 && !except) ? zIndex : -1;
         }
         // zIndex 大于 1999 直接忽略
@@ -747,16 +746,11 @@ export const getDocumentNodeTopZIndex = function () {
             zIndex = -1;
         }
 
-        if (zIndex) {
-            zIndexCPMap[zIndex] = node;
-        }
-
         return zIndex;
     });
     let makeZIndex = Math.max.apply(null, zIndexList) || -1;
-    console.log(zIndexCPMap);
     return makeZIndex;
-}
+};
 
 export const ArrToMatrix = function (arr, rowLength) {
     let matrix = [];

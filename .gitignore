@@ -11,5 +11,4 @@ config.json
 yarn.lock
 .vscode/
 overview-dist/
-package-lock.json
 .npmrc

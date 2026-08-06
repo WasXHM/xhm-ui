@@ -158,7 +158,7 @@ class Table extends Component {
                                 })}
                             >
                                 {idx === 0 && SelectionAllComponent && (
-                                    <SelectionAllComponent></SelectionAllComponent>
+                                    <SelectionAllComponent />
                                 )}
                                 {column.name || column.title}
                             </div>
@@ -181,7 +181,7 @@ class Table extends Component {
                                     {idx === 0 && SelectionComponent && (
                                         <SelectionComponent
                                             value={this.selectionDataSource[idx].value}
-                                        ></SelectionComponent>
+                                         />
                                     )}
                                     {this.renderCell(data, column, dataSource)}
                                 </div>

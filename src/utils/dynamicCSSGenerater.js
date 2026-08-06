@@ -48,7 +48,7 @@ class DynamicCSSGenerater {
     }
 
     formatCSSContext (cssName, styles) {
-        if (!styles) { return null };
+        if (!styles) { return null; }
 
         let stylesContext = '';
 
@@ -67,14 +67,14 @@ class DynamicCSSGenerater {
     }
 
     generateCSSContext (cssName, styles) {
-        if (!styles) { return null };
+        if (!styles) { return null; }
 
         let stylesContext = this.formatCSSContext(cssName, styles);
 
         this.rollerStylesMap[cssName] = stylesContext;
 
         stylesContext = this.replaceVariables(stylesContext);
-        if (!stylesContext) { return null };
+        if (!stylesContext) { return null; }
 
         return `${cssName} {${stylesContext}}`;
     }

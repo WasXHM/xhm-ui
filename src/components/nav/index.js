@@ -7,9 +7,9 @@ const NavSwitcher = function (props) {
     let childrenFromProps = dataSource !== null && dataSource !== undefined;
 
     return childrenFromProps ? (
-        <DTNav {...props}></DTNav> // 属性数据驱动
+        <DTNav {...props} /> // 属性数据驱动
     ) : (
-        <CPNav {...props}></CPNav>
+        <CPNav {...props} />
     ); // 组件实例结构驱动
 };
 NavSwitcher.propTypes = {
@@ -83,7 +83,7 @@ const generateChildrenEles = function (children, otherProps) {
             isActive={childData.isActive}
             dataSource={childData.dataSource || childData.children}
             {...otherProps}
-        ></ItemSwitcher>
+         />
     ));
 };
 
@@ -108,9 +108,9 @@ const ItemSwitcher = withRouter(function (props) {
     let childrenFromProps = dataSource !== null && dataSource !== undefined;
 
     return childrenFromProps ? (
-        <DTItem {...props}></DTItem> // 属性数据驱动
+        <DTItem {...props} /> // 属性数据驱动
     ) : (
-        <CPItem {...props}></CPItem>
+        <CPItem {...props} />
     ); // 组件实例结构驱动
 });
 

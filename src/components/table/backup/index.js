@@ -125,7 +125,7 @@ class Table extends Component {
         let value = this.getSelectionDataValue(data, column, dataSource);
 
         if (type === 'checkbox') {
-            return <Checkbox value={value} onChange={onChange}></Checkbox>;
+            return <Checkbox value={value} onChange={onChange} />;
         }
         return null;
     }
@@ -163,7 +163,7 @@ class Table extends Component {
                 <Checkbox
                     onChange={this.__checkboxAllToggle__}
                     selected={this.state.allSelected}
-                ></Checkbox>
+                 />
             );
         }
         return null;

@@ -78,7 +78,7 @@ const showTooltip = function (handler, tooltipEle) {
     document.body.appendChild(tooltipEle);
 
     return tooltipEle;
-}
+};
 
 class GlobalTooltipManager {
     constructor () {
@@ -104,7 +104,7 @@ class GlobalTooltipManager {
                 return;
             }
 
-            if (mode == 'visible' || checkEllipsis(target)) {
+            if (mode === 'visible' || checkEllipsis(target)) {
                 target.removeEventListener('mouseleave', componentData['onMouseleave']);
                 target.addEventListener('mouseleave', componentData['onMouseleave']);
 
@@ -121,7 +121,7 @@ class GlobalTooltipManager {
         componentData['onMouseleave'] = function (e) {
             let target = e.target;
 
-            if (componentData.handlerTarget == target) {
+            if (componentData.handlerTarget === target) {
                 let tooltipDomEle = componentData['domEle'];
 
                 tooltipDomEle.style.display = 'none';
@@ -139,7 +139,7 @@ class GlobalTooltipManager {
                 document.body.removeChild(tooltipDomEle);
             }, 200);
 
-        }
+        };
 
         document.addEventListener('mouseenter', componentData['onMouseover'], true);
 

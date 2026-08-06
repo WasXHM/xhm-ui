@@ -70,7 +70,7 @@ import HilightTextWrapper from './components/hilightTextWrapper';
 import Utils from './utils';
 import ObserverService from './core/observerService';
 import ObserverComponent from './core/observerComponent';
-import AnyMap from './core/anyMap'
+import AnyMap from './core/anyMap';
 
 import { ThemeRollerContainer, ThemeRollerWrapper } from './utils/themeRoller';
 
@@ -201,4 +201,4 @@ export default {
     TranslateWrapper,
     HilightTextWrapper,
     ThemeRollerContainer, ThemeRollerWrapper
-}
+};
