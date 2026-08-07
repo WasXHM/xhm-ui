@@ -28,10 +28,8 @@ const propTypes = {
 class Table extends Component {
     constructor(props) {
         super(props);
-        this.domId = props.id || makeRandomID('CC_Table');
+        this.domId = props.id || makeRandomID('XHM_Table');
         this.CSManager = new ColumnSizeManager(this.domId, props.columns);
-
-        window['TableCSManager'] = this.CSManager;
 
         this.state = {
             loading: !!props.loading,
@@ -49,7 +47,13 @@ class Table extends Component {
         this.CSManager.bindEvent('adjust', this.adjustAfterRender);
 
         this.triggerBodyContainerScroll = this.triggerBodyContainerScroll.bind(this);
-        this.windowResizeCallback = this.windowResizeCallback.bind(this);
+        this.updateColumnsSize = this.updateColumnsSize.bind(this);
+        this.scheduleColumnsSize = this.scheduleColumnsSize.bind(this);
+        this.scheduleRowMetrics = this.scheduleRowMetrics.bind(this);
+        this.refreshRowMetrics = this.refreshRowMetrics.bind(this);
+        this.handleResizeObserved = this.handleResizeObserved.bind(this);
+        this.handleContentChange = this.handleContentChange.bind(this);
+        this.CSManager.bindEvent('resize', this.scheduleColumnsSize);
     }
 
     /** RENDER METHODS **/
@@ -69,9 +73,6 @@ class Table extends Component {
         }
         if (column.computed && typeof column.computed === 'function') {
             return <span>{column.computed(data, dataSource)}</span>;
-        }
-        if (newProps.columns !== this.props.columns) {
-            needRefresh = true;
         }
         if (column.key || column.dataKey || column.dataIndex) {
             return <span>{data[column.key || column.dataKey || column.dataIndex]}</span>;
@@ -111,19 +112,35 @@ class Table extends Component {
         }
         if (newProps.size !== this.state.size) {
             newState['size'] = newProps.size;
+            needRefresh = true;
         }
 
         return needRefresh ? newState : null;
     }
 
-    UNSAFE_componentWillReceiveProps(newProps, newState) {
+    UNSAFE_componentWillReceiveProps(newProps) {
         if (newProps) {
-            let newState = this.refreshState(newProps);
+            const columnsChanged = newProps.columns !== this.props.columns;
+            const dataChanged = newProps.dataSource !== this.props.dataSource;
+            const contentMetricsChanged = dataChanged ||
+                newProps.size !== this.props.size ||
+                newProps.rowSelection !== this.props.rowSelection ||
+                newProps.expandRow !== this.props.expandRow ||
+                newProps.className !== this.props.className ||
+                newProps.style !== this.props.style ||
+                newProps.rowStyle !== this.props.rowStyle;
+            const nextState = this.refreshState(newProps) || {};
 
-            if (newState) {
+            if (columnsChanged) {
                 this.CSManager.update(newProps.columns);
-                const columnSizeMap = this.CSManager.getSizeMap();
-                this.setState(Object.assign({}, newState, { columnSizeMap }), () => {
+            } else if (contentMetricsChanged) {
+                this.CSManager.invalidateMeasurements(false);
+            }
+
+            if (columnsChanged || contentMetricsChanged || Object.keys(nextState).length) {
+                nextState.columnSizeMap = this.CSManager.getSizeMap();
+                this.setState(nextState, () => {
+                    this.refreshDoms();
                     this.updateColumnsSize();
                 });
             }
@@ -201,17 +218,16 @@ class Table extends Component {
     }
 
     getColumnStyle (column, rowIdx) {
-        let width = this.CSManager.getSize(column);
-        let columnStyle = {
-            width: width, 
-        };
+        let columnStyle = this.CSManager.getColumnStyle(column);
 
         let { left, right } = this.CSManager.getFixedPos(column);
-        if (left) {
+        if (left !== undefined && left !== null) {
             columnStyle.left = left;
+            columnStyle.right = 'auto';
             // columnStyle.borderRightWidth = '1px';
-        } else if (right) {
+        } else if (right !== undefined && right !== null) {
             columnStyle.right = right;
+            columnStyle.left = 'auto';
             // columnStyle.borderLeftWidth = '1px';
         }
 
@@ -219,6 +235,16 @@ class Table extends Component {
         // rowHeight && (columnStyle.height = rowHeight + 'px');
 
         return Object.assign({}, columnStyle);
+    }
+
+    getCellStyle (column, rowIdx) {
+        const cellStyle = Object.assign({}, column.cellStyle || {});
+        delete cellStyle.width;
+        delete cellStyle.minWidth;
+        delete cellStyle.maxWidth;
+        delete cellStyle.marginLeft;
+        delete cellStyle.marginRight;
+        return Object.assign({}, cellStyle, this.getColumnStyle(column, rowIdx));
     }
 
     getCellFixSide (column) {
@@ -248,8 +274,9 @@ class Table extends Component {
         let height = this.CSManager.getRowHeight(rowIdx);
         if (height > 0) {
             height = height - 2;
+            return height + 'px';
         }
-        return height + 'px';
+        return 'auto';
     }
 
     getRowBackageGroundColor (rowIdx) {
@@ -319,15 +346,18 @@ class Table extends Component {
         return (
             <div id={this.domId} className={classes({ 'xhm-table custom-scroll-container': true, [this.props.className]: this.props.className, ['size-' + this.props.size]: !!this.props.size })} style={this.props.style}>
                 <div className="xhm-table-rows-container" style={containerStyle}>
-                    <div className="J_table_header xhm-table-header-container">
+                    <div
+                        className="J_table_header xhm-table-header-container"
+                        style={{ width: this.CSManager.getViewportWidth() }}
+                    >
                         <div className={'xhm-table-row xhm-table-header-row J_table_data_row ' + ' CCTableRow_Header' } style={rowStyle}>
                             {columns.map((column, idx) => (
                                 <div
-                                    className={'xhm-table-cell xhm-table-header' + (idx === 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
+                                    className={'xhm-table-cell xhm-table-header' + (idx === 0 ? ' first-child' : '') + (this.CSManager.getFixedSide(column) ? ' fixed-cell' : '')}
                                     key={this.renderCellKey(null, column, idx)}
-                                    style={Object.assign({}, column.cellStyle, this.getColumnStyle(column))}
+                                    style={this.getCellStyle(column)}
                                 >
-                                    { (column.fix || column.fixed) && <div className={'xhm-table-cell-background ' + this.getCellFixSide(column)} style={{ height: this.getRowHeight('Header'), backgroundColor: this.getRowBackageGroundColor('Header') }} /> }
+                                    { this.CSManager.getFixedSide(column) && <div className={'xhm-table-cell-background ' + this.getCellFixSide(column)} style={{ height: this.getRowHeight('Header'), backgroundColor: this.getRowBackageGroundColor('Header') }} /> }
                                     {this.renderHeaderCell(column, idx)}
                                     {this.renderOperations(column, idx)}
                                 </div>
@@ -335,29 +365,34 @@ class Table extends Component {
                         </div>
                     </div>
                     <div className="J_table_body xhm-table-body custom-scroll-container">
-                        {!!dataSource?.length && dataSource.map((data, rowIdx) => (
-                            <Fragment key={'F_' + rowIdx}>
-                                <div key={'ROW_' + rowIdx} className={this.renderRowClassName(data, rowIdx)} style={this.renderRowStyle(data, rowIdx)}>
-                                    {columns.map((column, idx) => (
-                                        <div
-                                            className={'xhm-table-cell J_table_data_cell ' + this.getCellMatrixId(rowIdx, idx) + (idx === 0 ? ' first-child' : '') + ((column.fixed || column.fix) ? ' fixed-cell' : '')}
-                                            key={this.renderCellKey(data, column, idx)}
-                                            style={Object.assign({}, column.cellStyle, this.getColumnStyle(column, idx))}
-                                        >
-                                            { (column.fix || column.fixed) && <div className={'xhm-table-cell-background ' + this.getCellFixSide(column)} style={{ height: this.getRowHeight(rowIdx), backgroundColor: this.getRowBackageGroundColor() }} /> }
-                                            {this.renderCellOperators(data, rowIdx, idx)}
-                                            <span style={{ verticalAlign: 'middle' }}>
-                                                {this.renderCell(data, column, dataSource, idx, rowIdx)}
-                                            </span>
-                                        </div>
-                                    ))}
-                                </div>
-                                {this.props.expandRow && this.renderExpandRow(data, rowIdx)}
-                            </Fragment>
-                        ))}
-                        {
-                            !dataSource?.length && <Empty message={translate('NO_DATA_OR_NO_PRIVILEGES')} icon />
-                        }
+                        <div
+                            className="xhm-table-body-content"
+                            style={{ width: rowSize, minWidth: '100%' }}
+                        >
+                            {!!dataSource?.length && dataSource.map((data, rowIdx) => (
+                                <Fragment key={'F_' + rowIdx}>
+                                    <div key={'ROW_' + rowIdx} className={this.renderRowClassName(data, rowIdx)} style={this.renderRowStyle(data, rowIdx)}>
+                                        {columns.map((column, idx) => (
+                                            <div
+                                                className={'xhm-table-cell J_table_data_cell ' + this.getCellMatrixId(rowIdx, idx) + (idx === 0 ? ' first-child' : '') + (this.CSManager.getFixedSide(column) ? ' fixed-cell' : '')}
+                                                key={this.renderCellKey(data, column, idx)}
+                                                style={this.getCellStyle(column, idx)}
+                                            >
+                                                { this.CSManager.getFixedSide(column) && <div className={'xhm-table-cell-background ' + this.getCellFixSide(column)} style={{ height: this.getRowHeight(rowIdx), backgroundColor: this.getRowBackageGroundColor() }} /> }
+                                                {this.renderCellOperators(data, rowIdx, idx)}
+                                                <span style={{ verticalAlign: 'middle' }}>
+                                                    {this.renderCell(data, column, dataSource, idx, rowIdx)}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    {this.props.expandRow && this.renderExpandRow(data, rowIdx)}
+                                </Fragment>
+                            ))}
+                            {
+                                !dataSource?.length && <Empty message={translate('NO_DATA_OR_NO_PRIVILEGES')} icon />
+                            }
+                        </div>
                     </div>
                     {this.state.loading && <LoadingDimmer />}
                     {!!dataSource?.length && this.renderPagination()}
@@ -367,25 +402,110 @@ class Table extends Component {
     }
 
     adjustAfterRender () {
+        if (!this.isTableMounted) {
+            return;
+        }
         const columnSizeMap = this.CSManager.getSizeMap();
-        let { isLeft, isRight } = this.getScroll0State();
-        this.setState({ columnSizeMap, isScrollLeaveLeft: isLeft, isScrollLeaveRight: isRight }, () => {
+        this.setState({ columnSizeMap }, () => {
             this.refreshDoms();
-            this.CSManager.updateRowSizeList(this.rowDoms);
-            this.adjustRowHeight();
+            this.refreshRowMetrics();
         });
     }
 
-    adjustRowHeight () {
+    refreshRowMetrics () {
+        if (!this.isTableMounted || !this.tableDom) {
+            return;
+        }
+        const previousRows = this.CSManager.getRowSizeList() || [];
+        const previousHeights = previousRows.map(row => row.rect && row.rect.height);
+        this.CSManager.updateRowSizeList(this.rowDoms);
         const rowSizeList = this.CSManager.getRowSizeList();
-        this.setState({ rowSizeList });
+        const nextHeights = rowSizeList.map(row => row.rect && row.rect.height);
+        const { isLeft, isRight } = this.getScroll0State();
+        const rowHeightChanged = previousHeights.length !== nextHeights.length ||
+            previousHeights.some((height, index) => height !== nextHeights[index]);
+        const scrollStateChanged = this.state.isScrollLeaveLeft !== isLeft ||
+            this.state.isScrollLeaveRight !== isRight;
+
+        if (rowHeightChanged || scrollStateChanged) {
+            this.setState({
+                rowSizeList,
+                isScrollLeaveLeft: isLeft,
+                isScrollLeaveRight: isRight
+            });
+        }
     }
 
     updateColumnsSize () {
-        this.CSManager.adjustAfterRender(Array.from(this.cellDoms));
+        if (!this.isTableMounted || !this.tableDom || !this.tableBodyContainer) {
+            return;
+        }
+        const bodyRect = this.tableBodyContainer.getBoundingClientRect();
+        const containerWidth = this.tableBodyContainer.clientWidth || bodyRect.width || 0;
+        this.lastObservedWidth = containerWidth;
+        const changed = this.CSManager.adjustAfterRender(Array.from(this.cellDoms || []), {
+            headerCells: Array.from(this.headerCellDoms || []),
+            containerWidth
+        });
+        if (!changed) {
+            this.refreshRowMetrics();
+        }
+    }
+
+    scheduleColumnsSize () {
+        if (!this.isTableMounted || this.measureFrame) {
+            return;
+        }
+        this.measureFrame = window.requestAnimationFrame(() => {
+            this.measureFrame = null;
+            if (!this.isTableMounted) {
+                return;
+            }
+            this.refreshDoms();
+            this.updateColumnsSize();
+        });
+    }
+
+    scheduleRowMetrics () {
+        if (!this.isTableMounted || this.rowMetricFrame) {
+            return;
+        }
+        this.rowMetricFrame = window.requestAnimationFrame(() => {
+            this.rowMetricFrame = null;
+            if (!this.isTableMounted) {
+                return;
+            }
+            this.refreshDoms();
+            this.refreshRowMetrics();
+        });
+    }
+
+    handleResizeObserved (entries) {
+        if (!this.isTableMounted) {
+            return;
+        }
+        const entry = entries && entries[0];
+        const observedWidth = entry && entry.contentRect && entry.contentRect.width;
+        const width = this.tableBodyContainer.clientWidth || observedWidth || 0;
+        if (Math.abs((this.lastObservedWidth || 0) - width) > 0.5) {
+            this.scheduleColumnsSize();
+        } else {
+            this.scheduleRowMetrics();
+        }
+    }
+
+    handleContentChange () {
+        if (!this.isTableMounted) {
+            return;
+        }
+        this.CSManager.invalidateMeasurements(false);
+        this.scheduleColumnsSize();
     }
 
     triggerBodyContainerScroll (e) {
+        if (!this.isTableMounted || !this.tableBodyContainer || !this.tableHeaderContainer) {
+            return;
+        }
         let bodyScrollLeft = this.tableBodyContainer.scrollLeft;
         this.tableHeaderContainer.scrollLeft = bodyScrollLeft || 0;
         let { isLeft, isRight } = this.getScroll0State();
@@ -396,45 +516,102 @@ class Table extends Component {
     }
 
     getScroll0State () {
+        if (!this.tableBodyContainer) {
+            return { isLeft: false, isRight: false };
+        }
         let bodyScrollLeft = this.tableBodyContainer.scrollLeft;
-        let bodyRect = this.tableBodyContainer.getBoundingClientRect();
         let isScrollLeaveLeft = bodyScrollLeft > 0;
-        let isScrollLeaveRight = !(this.tableBodyContainer.scrollWidth === (bodyScrollLeft + bodyRect.width));
+        let isScrollLeaveRight = bodyScrollLeft + this.tableBodyContainer.clientWidth <
+            this.tableBodyContainer.scrollWidth - 1;
 
         return { isLeft: isScrollLeaveLeft, isRight: isScrollLeaveRight };
     }
 
     bindBodyScroll () {
-        this.tableBodyContainer.addEventListener('scroll', this.triggerBodyContainerScroll);
-    }
-
-    windowResizeCallback () {
-        this.refreshDoms();
-        this.CSManager.updateRowSizeList(this.rowDoms);
-        this.adjustRowHeight();
+        if (this.tableBodyContainer) {
+            this.tableBodyContainer.addEventListener('scroll', this.triggerBodyContainerScroll);
+        }
     }
 
     componentDidMount () {
+        this.isTableMounted = true;
         this.refreshDoms();
 
-        this.CSManager.adjustAfterRender(Array.from(this.cellDoms));
         this.bindBodyScroll();
+        this.updateColumnsSize();
 
-        window.addEventListener('resize', this.windowResizeCallback);
+        if (typeof ResizeObserver !== 'undefined') {
+            this.resizeObserver = new ResizeObserver(this.handleResizeObserved);
+            this.resizeObserver.observe(this.tableBodyContainer);
+        } else {
+            this.CSManager.bindWindowResize();
+        }
+
+        if (typeof MutationObserver !== 'undefined') {
+            this.contentObserver = new MutationObserver(this.handleContentChange);
+            const contentObserverOptions = {
+                childList: true,
+                characterData: true,
+                subtree: true
+            };
+            this.contentObserver.observe(this.tableHeaderContainer, contentObserverOptions);
+            this.contentObserver.observe(this.tableBodyContainer, contentObserverOptions);
+            this.contentObserver.observe(this.tableDom, {
+                attributes: true,
+                attributeFilter: ['class', 'style']
+            });
+        }
+        this.tableDom.addEventListener('load', this.handleContentChange, true);
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                if (this.isTableMounted) {
+                    this.handleContentChange();
+                }
+            });
+        }
     }
 
     refreshDoms () {
         this.tableDom = document.getElementById(this.domId);
+        if (!this.tableDom) {
+            this.cellDoms = [];
+            this.headerCellDoms = [];
+            this.tableBodyContainer = null;
+            this.tableHeaderContainer = null;
+            this.rowDoms = [];
+            return;
+        }
         this.cellDoms = this.tableDom.getElementsByClassName('J_table_data_cell');
+        this.headerCellDoms = this.tableDom.getElementsByClassName('xhm-table-header');
         this.tableBodyContainer = this.tableDom.getElementsByClassName('J_table_body')[0];
         this.tableHeaderContainer = this.tableDom.getElementsByClassName('J_table_header')[0];
         this.rowDoms = this.tableDom.getElementsByClassName('J_table_data_row');
     }
 
     componentWillUnmount () {
+        this.isTableMounted = false;
         this.CSManager.unbindEvent('adjust', this.adjustAfterRender);
+        this.CSManager.unbindEvent('resize', this.scheduleColumnsSize);
         this.CSManager.destroy();
-        window.removeEventListener('resize', this.windowResizeCallback);
+        if (this.tableBodyContainer) {
+            this.tableBodyContainer.removeEventListener('scroll', this.triggerBodyContainerScroll);
+        }
+        if (this.resizeObserver) {
+            this.resizeObserver.disconnect();
+        }
+        if (this.contentObserver) {
+            this.contentObserver.disconnect();
+        }
+        if (this.tableDom) {
+            this.tableDom.removeEventListener('load', this.handleContentChange, true);
+        }
+        if (this.measureFrame) {
+            window.cancelAnimationFrame(this.measureFrame);
+        }
+        if (this.rowMetricFrame) {
+            window.cancelAnimationFrame(this.rowMetricFrame);
+        }
     }
 
     getCellMatrixId (rowIndex, cellIndex) {

@@ -54,11 +54,28 @@ Table 列配置
 | 字段          | 说明                                       | 类型                                     | (可选)值(示例)                                                                                           |
 | ------------- | ------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | title         | 列名称                                     | String                                   |                                                                                                          |
-| percentWidth  | 列尺寸百分比                               | 0 < Number < 100                         | 如果不设置，默认会平分剩余尺寸                                                                           |
+| width         | 推荐列宽；数字按 px，字符串可用 px 或 %    | Number/String                            | `160`、`'160px'`、`'25%'`                                                                                |
+| percentWidth  | 旧版百分比列宽，继续兼容                   | Number/String                            | `25`、`'25'`、`'25%'`                                                                                    |
+| minWidth      | 最小列宽，可用 px 或 %                     | Number/String                            | `120`、`'120px'`                                                                                         |
+| maxWidth      | 最大列宽，可用 px 或 %                     | Number/String                            | `360`、`'360px'`                                                                                         |
 | dataIndex/key | 当前列在 dataSource 当前行对象中的取值索引 | String/Number                            | 优先级从前到后降序排列                                                                                   |
 | data          | 当前列数据获取方式                         | Function ( data: dataSource 当前行对象 ) | function (data) { return data && data['nickName'] && ( "WAS-" + data['nickName']) } 优先级大于 dataIndex |
 | render        | 当前列组件渲染方式(定制化 Cell 组件)       | Function/Component                       | function (data) { return React Component Instance } 优先级大于 data                                      |
 | sort          | 当前列排序配置                             | Object                                   | 详见下文 "columns[i].sort"                                                                               |
+
+列宽计算按以下步骤执行：
+
+1. `width: 160`、`width: '160px'` 与兼容入口 `cellStyle.width` 作为固定像素列。
+2. `width: '25%'` 与 `percentWidth: 25` 以表格正文可视宽度为基准换算成像素。
+3. 未声明宽度的列作为 auto 列，同时测量表头和正文的 `min-content`/`max-content`；在不小于固有最小宽度的前提下，按首选宽度比例分配剩余空间，内容不可测量时等分。
+4. `minWidth`、`maxWidth` 会参与分配。最小宽度之和超过容器时不压缩声明值，而是扩展整行并启用横向滚动。
+5. 表头、正文和固定列偏移共同使用最终像素列宽；columns、dataSource 及容器尺寸变化后重新计算。
+
+百分比始终针对完整可视容器，而不是“扣除固定列后的剩余宽度”。例如容器为 1000px，配置 `200px + 30% + auto` 时，前两列分别为 200px 和 300px，auto 列获得剩余 500px。
+
+如果所有列都声明了宽度且总和小于容器，组件会保留声明值并在行尾留白；需要填满空间时应至少保留一个 auto 列。隐藏容器的 0px 测量不会覆盖已有轨道，容器重新可见后由 `ResizeObserver` 完成换算。
+
+该算法是 div 布局上的确定性近似，并非浏览器原生 `table-layout: auto`。当前不提供原生表格的 `colSpan`/`rowSpan` 轨道计算；需要这些语义时应优先使用 `<table>`。
 
 ```javascript
 const columns = [

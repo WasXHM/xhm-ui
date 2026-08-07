@@ -9,6 +9,7 @@ import DataSourceTableDemo from './dataSource';
 import SortTableDemo from './sort';
 import FilterTableDemo from './filter';
 import CustomRowTableDemo from './customRow';
+import MixedWidthTableDemo from './mixedWidth';
 
 import codePieces from './codePieces';
 
@@ -81,7 +82,7 @@ const PropsInfoList = [
     },
     {
         propsName: 'columns[].key / dataKey / dataIndex',
-        desc: '行对象的字段索引。当前源码的直接取值分支存在已知运行时缺陷，修复前请同时使用 data 或 render。',
+        desc: '行对象的字段索引；未提供 data、computed 或 render 时会直接读取该字段。',
         instancetType: 'String',
         codeExamples: "key: 'name'"
     },
@@ -98,14 +99,26 @@ const PropsInfoList = [
         codeExamples: 'render: row => <strong>{row.name}</strong>'
     },
     {
+        propsName: 'columns[].width',
+        desc: '推荐的列宽入口。数值和无单位数字字符串按 px 处理，px 字符串为绝对宽度，百分比字符串以表格可视宽度为基准。',
+        instancetType: 'Number | numeric String | px String | percent String',
+        codeExamples: "width: 160 / width: '160px' / width: '25%'"
+    },
+    {
         propsName: 'columns[].percentWidth',
-        desc: '百分比列宽；未设置的列会分配剩余空间。',
-        instancetType: 'Number | numeric String',
-        codeExamples: '30'
+        desc: '兼容旧接口的百分比列宽，支持 30、\'30\' 和 \'30%\'；推荐新代码使用 width: \'30%\'。',
+        instancetType: 'Number | numeric String | percent String',
+        codeExamples: "percentWidth: 30"
+    },
+    {
+        propsName: 'columns[].minWidth / maxWidth',
+        desc: '列宽边界，可放在列顶层或 cellStyle 中。minWidth 无法满足时整行会自然超宽并出现横向滚动；minWidth 优先于冲突的 maxWidth。',
+        instancetType: 'Number | px String | percent String',
+        codeExamples: "minWidth: 180, maxWidth: '360px'"
     },
     {
         propsName: 'columns[].cellStyle',
-        desc: '应用到表头和该列数据单元格的行内样式，也可通过 width/minWidth 进入固定宽度模式。',
+        desc: '应用到表头和该列数据单元格的行内样式。为兼容旧代码，其中的 width/minWidth/maxWidth 也会进入统一列宽计算。',
         instancetType: 'Object',
         codeExamples: "{ minWidth: 160, textAlign: 'left' }"
     },
@@ -215,9 +228,15 @@ const SampleList = [
         codeTxt: codePieces.filter
     },
     {
+        title: '混合列宽（px / % / auto）',
+        component: <MixedWidthTableDemo />,
+        info: '136px 与 168px 列保持固定；18% 和 16% 以可视容器为基准；未声明 width 的标题列吸收剩余空间，并受 minWidth 约束。可切换 920px/620px 容器观察重算和横向滚动。',
+        codeTxt: codePieces.mixedWidth
+    },
+    {
         title: '固定列与自适应列宽',
         component: <CustomRowTableDemo />,
-        info: 'percentWidth、cellStyle 与 fix/fixed 可组合出固定列和横向滚动布局。'
+        info: '多列筛选与超宽内容场景；固定列偏移会使用最终计算出的像素宽度。'
     }
 ];
 
@@ -234,7 +253,15 @@ export default class TableDemoPage extends DemoPage {
         return (
             <div>
                 <p>Table 用 dataSource 与 columns 展示结构化数据，并提供加载、分页、选择、排序、筛选、展开行和固定列能力。</p>
-                <p>列的 render 和 data/computed 是当前最稳定的数据映射入口；复杂交互建议把状态保留在页面层，并通过回调更新数据源。</p>
+                <p>div 本身没有原生 table 的列轨道算法，因此组件会先把每列配置规范为固定 px、容器百分比或 auto，再用同一组最终像素宽度渲染表头与正文。</p>
+                <ol>
+                    <li>解析 width、percentWidth 以及兼容的 cellStyle.width，并应用 minWidth/maxWidth。</li>
+                    <li>同时测量表头和正文的 min-content/max-content，得到 auto 列的固有最小宽度与首选宽度。</li>
+                    <li>固定列先占位，百分比列按可视容器换算为 px，auto 列按内容比例分配剩余空间。</li>
+                    <li>约束总和超过容器时扩展行宽并横向滚动；最后用最终 px 宽度计算左右 sticky 偏移。</li>
+                    <li>columns、dataSource、window 或容器尺寸变化后重新计算，结果没有实质变化时不重复渲染。</li>
+                </ol>
+                <p>该方案能提供确定、可测试的 div 列布局，但内容固有宽度、跨列单元格等能力仍不等价于浏览器原生 table-layout: auto。</p>
             </div>
         );
     }

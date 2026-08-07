@@ -218,7 +218,7 @@ P0 组件的逻辑分支和副作用清理必须在合并前覆盖。P2 组件�
 
 当前 `jest.config.cjs` 使用 Babel coverage，统计 `src/components`、`src/core` 和 `src/utils`，并排除明确的 backup、重构草稿和声明文件。不要按 `index_v2`、`index_v3` 等文件名笼统排除，因为部分版本正由公共入口导出。
 
-当前 17 个套件建立的全库基线为 statements 17.26%、branches 9.55%、functions 14.70%、lines 17.54%；配置中的阻断门槛分别向下取整为 17%、9%、14%、17%。这里统计全部历史源码，而不只统计已有测试的文件，因此数值会真实暴露尚未覆盖的组件。新增的组件目录和身份契约属于静态契约测试，不执行新的生产分支，因此覆盖率数值基本保持不变。
+当前 19 个套件建立的全库基线为 statements 25.80%、branches 16.91%、functions 22.29%、lines 26.10%；配置中的阻断门槛分别向下取整为 25%、16%、22%、26%。这里统计全部历史源码，而不只统计已有测试的文件，因此数值会真实暴露尚未覆盖的组件。Table 列宽管理器及公共 Table 入口新增的实现级测试同时提高了生产分支覆盖率。
 
 覆盖率采用棘轮策略：
 
@@ -282,16 +282,16 @@ npm run test:package
 -   Overview 中相关 Demo/API 与组件实际行为一致。
 -   如果行为必须依赖真实布局，已登记到 Playwright 阶段，而不是用脆弱的全局几何 mock 掩盖。
 
-## 12. 当前实施审计（2026-08-06）
+## 12. 当前实施审计（2026-08-07）
 
-当前基线为 17 个套件、128 个通过、19 个 `todo`、0 个快照。63 个公共导出全部有入口契约；39 个 Overview 目录项全部有唯一详情路由、可解析模块/公开导出，以及 `overview`、`examples`、`api` 三个标准锚点。身份契约同时阻止生产 classname 回退到 `cc-`，并扫描仓库文本以防原公司名称重新出现。
+当前基线为 19 个套件、148 个通过、19 个 `todo`、0 个快照。63 个公共导出全部有入口契约；39 个 Overview 目录项全部有唯一详情路由、可解析模块/公开导出，以及 `overview`、`examples`、`api` 三个标准锚点。身份契约同时阻止生产 classname 回退到 `cc-`，并扫描仓库文本以防原公司名称重新出现。
 
-公共导出中，14 个组件/API 已有直接行为测试，`Utils` 的 LimitAsync 实现已有较完整的实现级测试，剩余 48 个当前只有公共导出或目录烟测。行为级覆盖集中在 Accordion、Button、Checkbox、Dialog、Empty、Input、Message、Pagination、Popup、Radiobox/RadioboxGroup、Steps、Tabs 和 TransferBox。
+行为级覆盖集中在 Accordion、Button、Checkbox、Dialog、Empty、Input、Message、Pagination、Popup、Radiobox/RadioboxGroup、Steps、Table、Tabs 和 TransferBox。Table 已覆盖 px/%/auto 混合列宽、min/max、超宽、固定列偏移、columns 更新和表头/正文共享轨道；`Utils` 的 LimitAsync 实现也已有较完整的实现级测试。其余大量公共导出当前仍只有入口或目录烟测。
 
 因此，测试基础设施、可复现安装、CI、跨组件契约和首批回归测试已经实施，但“所有公开组件均达到最小行为契约”尚未完成。下一批优先补：
 
 1. Form、CheckboxGroup/Generator、Input 衍生组件及 Select/SuperSelect。
-2. Calendar、日期/时间组件、Table 和 Tree/service。
+2. Calendar、日期/时间组件和 Tree/service；Table 后续补 selection/sort/filter 的交互契约。
 3. Tooltip、DropDown、Drawer、Modal、Dialog hooks/异步确认及 Message 静态 API。
 4. Upload、Timer、WaterMark、ThemeRoller、Translate/Observer 等异步或全局副作用模块。
 
