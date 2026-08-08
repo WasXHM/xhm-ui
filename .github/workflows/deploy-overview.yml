@@ -1,0 +1,127 @@
+name: Deploy Overview
+
+on:
+    workflow_dispatch:
+    workflow_run:
+        workflows:
+            - Verify
+        types:
+            - completed
+        branches:
+            - main
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-xhm-ui-overview
+    cancel-in-progress: true
+
+jobs:
+    build-overview:
+        if: >-
+            github.event_name == 'workflow_dispatch' ||
+            (github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'push' &&
+            github.event.workflow_run.head_branch == 'main' &&
+            github.event.workflow_run.head_repository.full_name == github.repository)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        outputs:
+            source-sha: ${{ steps.source-revision.outputs.sha }}
+
+        steps:
+            - name: Check out verified source
+              uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+                  persist-credentials: false
+
+            - name: Record source revision
+              id: source-revision
+              run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  package-manager-cache: false
+
+            - name: Install locked dependencies
+              run: npm ci --legacy-peer-deps --ignore-scripts
+
+            - name: Build Overview
+              run: npm run build:overview
+
+            - name: Verify Pages entry files
+              run: |
+                  test -f dist/overview-dist/index.html
+                  test -f dist/overview-dist/404.html
+                  cmp -s dist/overview-dist/index.html dist/overview-dist/404.html
+
+            - name: Upload Overview artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: overview-pages-${{ github.event.workflow_run.head_sha || github.run_id }}
+                  path: dist/overview-dist
+                  if-no-files-found: error
+                  retention-days: 1
+
+    publish:
+        needs: build-overview
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        environment:
+            name: overview-pages
+            url: https://wasxhm.github.io/xhm-ui-overview/
+
+        steps:
+            - name: Download Overview artifact
+              uses: actions/download-artifact@v8
+              with:
+                  name: overview-pages-${{ github.event.workflow_run.head_sha || github.run_id }}
+                  path: site
+
+            - name: Prepare GitHub Pages files
+              run: |
+                  test -f site/index.html
+                  test -f site/404.html
+                  touch site/.nojekyll
+
+            - name: Verify deployment credential
+              env:
+                  DEPLOY_TOKEN: ${{ secrets.XHM_UI_OVERVIEW_DEPLOY_TOKEN }}
+              run: |
+                  if [ -z "$DEPLOY_TOKEN" ]; then
+                      echo "::error::Missing XHM_UI_OVERVIEW_DEPLOY_TOKEN secret."
+                      exit 1
+                  fi
+
+            - name: Check out Pages repository
+              uses: actions/checkout@v7
+              with:
+                  repository: WasXHM/xhm-ui-overview
+                  ref: gh-pages
+                  path: .pages-repo
+                  fetch-depth: 0
+                  token: ${{ secrets.XHM_UI_OVERVIEW_DEPLOY_TOKEN }}
+
+            - name: Publish gh-pages snapshot
+              working-directory: .pages-repo
+              env:
+                  SOURCE_SHA: ${{ needs.build-overview.outputs.source-sha }}
+              run: |
+                  git rm -r --ignore-unmatch .
+                  git clean -fdx
+                  cp -a ../site/. .
+                  git add --all
+
+                  if git diff --cached --quiet; then
+                      echo "Overview output is unchanged; nothing to publish."
+                      exit 0
+                  fi
+
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -m "Deploy Overview from ${SOURCE_SHA:0:12}"
+                  git push origin HEAD:gh-pages
