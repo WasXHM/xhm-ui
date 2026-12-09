@@ -10,6 +10,8 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.join(__dirname, '.env') });
 
+console.log('ANALYTICS_URL: ', JSON.stringify(process.env.ANALYTICS_URL));
+
 const config = {
     mode: 'development',
     entry: {
