@@ -77,6 +77,7 @@ import { ThemeRollerContainer, ThemeRollerWrapper } from './utils/themeRoller';
 // import dynamicCSSGenerater from './core/dynamicCSSGenerater';
 
 import './core/waterMark';
+import trackVisit from './utils/trackVisit';
 
 export {
     Accordion,
@@ -137,8 +138,9 @@ export {
     AnyMap,
     TranslateWrapper,
     HilightTextWrapper,
-    ThemeRollerContainer, ThemeRollerWrapper
+    ThemeRollerContainer, ThemeRollerWrapper,
     // dynamicCSSGenerater
+    trackVisit
 };
 
 export default {
@@ -200,5 +202,6 @@ export default {
     AnyMap,
     TranslateWrapper,
     HilightTextWrapper,
-    ThemeRollerContainer, ThemeRollerWrapper
+    ThemeRollerContainer, ThemeRollerWrapper,
+    trackVisit
 };

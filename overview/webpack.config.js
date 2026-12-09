@@ -3,8 +3,12 @@ const webpack = require('webpack');
 const { merge } = require('webpack-merge');
 const commonConfig = require('../webpack.common');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+// import dotenv from 'dotenv';
+const dotenv = require('dotenv');
 
 // let BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const config = {
     mode: 'development',
@@ -29,11 +33,13 @@ const config = {
         }
     },
     plugins: [
-        // new webpack.DefinePlugin({
-        //       'process.env':{
-        //           'NODE_ENV': JSON.stringify('production')
-        //       }
-        //   }),
+        new webpack.DefinePlugin({
+            //   'process.env':{
+            //       'NODE_ENV': JSON.stringify('production')
+            //   }
+            'process.env.ANALYTICS_URL':
+                JSON.stringify(process.env.ANALYTICS_URL)
+        }),
         // new webpack.optimize.UglifyJsPlugin({
         //   sourceMap: true,
         //   compress: {

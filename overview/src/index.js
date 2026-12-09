@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDom from 'react-dom';
 
-import { ThemeRollerWrapper, Utils } from 'xhm-ui';
+import { ThemeRollerWrapper, Utils, trackVisit } from 'xhm-ui';
 import App from './modules/app';
 import './assets/index.scss';
 
@@ -24,3 +24,5 @@ ReactDom.render(
     </ThemeRollerWrapper>,
     document.getElementById('root')
 );
+
+void trackVisit(process.env.ANALYTICS_URL);

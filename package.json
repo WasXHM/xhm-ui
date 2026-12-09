@@ -51,7 +51,8 @@
     "registry": "https://registry.npmjs.org"
   },
   "keywords": [
-    "XHM", "React"
+    "XHM",
+    "React"
   ],
   "author": "XHM",
   "license": "ISC",
@@ -63,6 +64,7 @@
   "dependencies": {
     "@babel/runtime": "^7.29.7",
     "classnames": "^2.3.1",
+    "dotenv": "^18.0.10",
     "jsplumb": "^2.15.6",
     "moment": "^2.27.0",
     "prop-types": "^15.7.2",
@@ -73,10 +75,10 @@
   "devDependencies": {
     "@babel/cli": "^7.14.3",
     "@babel/core": "^7.14.3",
+    "@babel/parser": "^7.29.8",
     "@babel/plugin-proposal-object-rest-spread": "^7.20.7",
     "@babel/plugin-proposal-optional-chaining": "^7.21.0",
     "@babel/plugin-transform-runtime": "^7.24.3",
-    "@babel/parser": "^7.29.8",
     "@babel/preset-env": "^7.14.5",
     "@babel/preset-react": "^7.13.13",
     "@babel/preset-typescript": "^7.16.7",
@@ -91,8 +93,8 @@
     "@typescript-eslint/eslint-plugin": "^5.23.0",
     "@typescript-eslint/parser": "^5.23.0",
     "babel-eslint": "^10.1.0",
-    "babel-loader": "^8.2.2",
     "babel-jest": "29.7.0",
+    "babel-loader": "^8.2.2",
     "commitizen": "^4.2.4",
     "copy-webpack-plugin": "^9.0.0",
     "cross-env": "^7.0.3",
