@@ -74,9 +74,9 @@ const Demo = function () {
     let [ count, setCount ] = useState(0);
 
     return (
-        <div>
-            <Button onClick={() => setCount(count + 1)}> 点击 </Button>
-            { count > 0 && <span> 点击: <span>{count}次</span> </span> }
+        <div className="docs-demo-stack">
+            <span><Button onClick={() => setCount(count + 1)}> 点击 </Button></span>
+            { count > 0 && <div className="docs-demo-output"><span> 点击: <span>{count}次</span> </span></div> }
         </div>
     );
 };
@@ -225,11 +225,6 @@ text: 文字按钮，无边框，高亮文字
                     {' '}
                     删除{' '}
                 </Button>
-                <span className="h-split"></span>
-                <Button icon="" onClick={() => console.log('CLICKED')}>
-                    {' '}
-                    {' '}
-                </Button>
             </div>
         ),
         info: '支持左侧图标',
@@ -243,11 +238,6 @@ text: 文字按钮，无边框，高亮文字
         <Button icon="remove_form" onClick={() => console.log('CLICKED')}>
             {' '}
             删除{' '}
-        </Button>
-        <span className="h-split"></span>
-        <Button icon="" onClick={() => console.log('CLICKED')}>
-            {' '}
-            {' '}
         </Button>
     </div>
 `

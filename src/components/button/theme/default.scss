@@ -1,11 +1,12 @@
 @import './../../../assets/theme/default/variables.scss';
 
 .xhm-btn {
-  display: inline-block;
+  display: inline-flex;
   min-width: 64px;
-  padding: 0 8px;
-  height: 28px;
-  line-height: 28px;
+  min-height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px;
   // padding: 4px 15px;
   font-size: 13px;
   border-radius: 2px;
@@ -49,9 +50,17 @@
 .xhm-btn.size-tiny {
   min-width: 50px;
   // font-size: 12px;
-  height: 20px;
-  line-height: 20px;
-  margin: 0 4px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  // line-height: 20px;
+  // margin: 0 4px;
+  font-size: 10px;
+  padding: 1px 4px;
+}
+
+.xhm-btn.size-tiny .label {
+  font-size: 10px;
 }
 
 .xhm-btn.size-large {

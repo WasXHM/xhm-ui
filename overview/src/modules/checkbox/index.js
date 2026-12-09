@@ -50,8 +50,8 @@ class Demo extends Component {
 
     render() {
         return (
-            <div>
-                <div>
+            <div className="docs-demo-stack">
+                <div className="docs-demo-form-cp">
                     <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
                     <Checkbox
                         selected={this.state.boboChicken}
@@ -66,7 +66,7 @@ class Demo extends Component {
                         烤鱼
                     </Checkbox>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>就吃： </span>
                     {[
                         { key: 'boboChicken', name: '钵钵鸡' },
@@ -96,8 +96,8 @@ class CustomContentDemo extends Component {
 
     render() {
         return (
-            <div>
-                <div>
+            <div className="docs-demo-stack">
+                <div className="docs-demo-form-cp">
                     <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
                     <Checkbox
                         selected={this.state.boboChicken}
@@ -130,7 +130,7 @@ class CustomContentDemo extends Component {
                         ></img>
                     </Checkbox>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>就吃： </span>
                     {[
                         { key: 'boboChicken', name: '钵钵鸡' },
@@ -160,15 +160,15 @@ class WithGroupDemo extends Component {
 
     render() {
         return (
-            <div>
-                <div>
+            <div className="docs-demo-stack">
+                <div className="docs-demo-form-cp">
                     <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
                     <CheckboxGroup value={this.state.foods} onChange={this.selectedChanged}>
                         <Checkbox value={'boboChicken'}>钵钵鸡</Checkbox>
                         <Checkbox value={'fish'}>烤鱼</Checkbox>
                     </CheckboxGroup>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>就吃： </span>
                     {[
                         { key: 'boboChicken', name: '钵钵鸡' },
@@ -196,14 +196,15 @@ class WithFormDemo extends Component {
     }
 
     onFormChanged(formData) {
+        console.log(formData);
         this.setState({ formData: formData });
     }
 
     render() {
         return (
-            <div>
+            <div className="docs-demo-stack">
                 <Form onChange={this.onFormChanged}>
-                    <div>
+                    <div className="docs-demo-form-cp">
                         <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
                         <Checkbox value={'boboChicken'} selected={this.state.formData.boboChicken}>
                             钵钵鸡
@@ -212,7 +213,7 @@ class WithFormDemo extends Component {
                             烤鱼
                         </Checkbox>
                     </div>
-                    <div>
+                    <div className="docs-demo-output">
                         <span style={{ fontWeight: 600 }}>FORM 表单对象： </span>{' '}
                         {JSON.stringify(this.state.formData)}
                     </div>
@@ -352,37 +353,44 @@ const SampleList = [
         component: <WithFormDemo />,
         info: 'Checkbox 作为常规Form表单组件， 处于Form组件中的时候， 会在Form中注册name/value字段， change事件同样会透传到Form组件， 触发Form onChange',
         codeTxt: `class WithFormDemo extends Component {
-        constructor (props) {
-            super(props);
+    constructor(props) {
+        super(props);
 
-            this.state = {};
-            this.state.formData = {
-                'boboChicken': true,
-                'fish': false
-            };
-            this.onFormChanged = this.onFormChanged.bind(this);
-        }
+        this.state = {};
+        this.state.formData = {
+            boboChicken: true,
+            fish: false
+        };
+        this.onFormChanged = this.onFormChanged.bind(this);
+    }
 
-        onFormChanged (formData) {
-            this.setState({ formData: formData });
-        }
+    onFormChanged(formData) {
+        console.log(formData);
+        this.setState({ formData: formData });
+    }
 
-        render () {
-            return (
-                <div>
-                    <Form onChange={this.onFormChanged}>
-                        <div><span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
-                            <Checkbox value={'boboChicken'} selected={this.state.formData.boboChicken}
-                            >钵钵鸡</Checkbox>
-                            <Checkbox value={'fish'} selected={this.state.formData.fish}
-                            >烤鱼</Checkbox>
-                        </div>
-                        <div><span style={{ fontWeight: 600 }}>FORM 表单对象： </span> {JSON.stringify(this.state.formData)}</div>
-                    </Form>
-                </div>
-            );
-        }
-    }`
+    render() {
+        return (
+            <div className="docs-demo-stack">
+                <Form onChange={this.onFormChanged}>
+                    <div className="docs-demo-form-cp">
+                        <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
+                        <Checkbox value={'boboChicken'} selected={this.state.formData.boboChicken}>
+                            钵钵鸡
+                        </Checkbox>
+                        <Checkbox value={'fish'} selected={this.state.formData.fish}>
+                            烤鱼
+                        </Checkbox>
+                    </div>
+                    <div className="docs-demo-output">
+                        <span style={{ fontWeight: 600 }}>FORM 表单对象： </span>{' '}
+                        {JSON.stringify(this.state.formData)}
+                    </div>
+                </Form>
+            </div>
+        );
+    }
+}`
     },
     {
         title: 'Disabled - 禁用',

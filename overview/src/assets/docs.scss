@@ -746,6 +746,11 @@ input:focus-visible {
     transform: translateY(-1px);
 }
 
+.docs-demo-form-cp {
+    display: flex;
+    align-items: center;
+}
+
 /* Samples */
 .page .page-content-body:has(> .content-pg > .sample-box),
 .docs-sample-grid {
@@ -775,7 +780,8 @@ input:focus-visible {
 
 .page .sample-box:hover {
     border-color: var(--docs-line-strong);
-    transform: translateY(-2px);
+    
+    // transform: translateY(-2px);
 }
 
 .page .sample-box .sample-title {

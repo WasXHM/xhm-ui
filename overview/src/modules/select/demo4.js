@@ -20,7 +20,7 @@ export default function (props) {
             : '';
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 multi
                 checkStrictly
@@ -28,7 +28,7 @@ export default function (props) {
                 options={options}
                 onChange={setGroups}
             ></Select>
-            <span>选中人群分组: {selectedGroupNames}</span>
+            <span className="docs-demo-output">选中人群分组: {selectedGroupNames}</span>
         </div>
     );
 }

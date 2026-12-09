@@ -29,6 +29,8 @@ import Demo12 from './demo12';
 import Demo13 from './demo13';
 import Demo14 from './demo14';
 import Demo16 from './demo16';
+import Demo17 from './demo17';
+import Demo18 from './demo18';
 
 const PropsInfoList = [
     {
@@ -292,11 +294,13 @@ const SampleList = [
     {
         title: '右侧下拉图标',
         component: <SuffixIconDemo />,
+        info: '右侧下拉图标可定制',
         codeTxt: codePieces.suffixIconDemo
     },
     {
         title: 'Loading 状态',
         component: <LoadingDemo />,
+        info: '数据源Loading状态',
         codeTxt: [
             {
                 title: 'data.js',
@@ -376,12 +380,28 @@ const ComponentSampleList = [
         component: <Demo16 />,
         info: '支持多选',
         codeTxt: codePieces.demo16
-    }
+    },
 ];
+
+const CustomOptionsSampleList = [
+    {
+        title: '多选-自定义选项右侧面板',
+        component: <Demo17 />,
+        info: '为选项构建右侧详情查看面板',
+        codeTxt: codePieces.demo17
+    },
+    {
+        title: '自定义选项左侧分组',
+        component: <Demo18 />,
+        info: '为选项构建左侧分组级联',
+        codeTxt: codePieces.demo18
+    },
+]
 
 const AllSampleList = [
     ...SampleList.map(sample => ({ ...sample, title: `数据源 · ${sample.title}` })),
-    ...ComponentSampleList.map(sample => ({ ...sample, title: `子组件 · ${sample.title}` }))
+    ...ComponentSampleList.map(sample => ({ ...sample, title: `子组件 · ${sample.title}` })),
+    ...CustomOptionsSampleList.map(sample => ({ ...sample, title: `高度自定义 · ${sample.title}` }))
 ];
 
 export default class SelectDemoPage extends DemoPage {

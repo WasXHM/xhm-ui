@@ -22,7 +22,7 @@ export default function (props) {
     }, []);
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 loading={loading}
                 options={segmentGroupList}
@@ -31,7 +31,7 @@ export default function (props) {
                     setSegmentGroupId(value);
                 }}
             ></Select>
-            <div>
+            <div className="docs-demo-output">
                 选中人群分组名称： {findArrayValue(MakeSegmentGroupList(), segmentGroupId, 'name')}
             </div>
         </div>

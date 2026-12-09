@@ -60,6 +60,11 @@ export default class Form extends Component {
             childEle => {
                 let childProps = childEle.props || {};
                 let name = childProps.name;
+                if (!name && childEle.type == Checkbox) {
+                    // Checkbox 在缺失 name 属性的情况下， 可以使用 value 属性代替， 
+                    // 在组件功能场景中， Checkbox 的 value 和 name 有一定的一致性。
+                    name = childProps.value
+                }
                 if (name) {
                     if (
                         childEle.type == RadioboxGroup ||

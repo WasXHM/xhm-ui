@@ -135,14 +135,14 @@ export default function (props) {
     let [segmentGroupId, setSegmentGroupId] = useState();
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 value={segmentGroupId}
                 options={MakeSegmentGroupList()}
                 onChange={setSegmentGroupId}
                 style={{ width: '220px' }}
             ></Select>
-            <span>选中人群分组ID: {segmentGroupId}</span>
+            <div className="docs-demo-output"><span>选中人群分组ID: {segmentGroupId}</span></div>
         </div>
     );
 }

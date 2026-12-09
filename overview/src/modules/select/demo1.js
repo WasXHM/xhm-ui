@@ -84,7 +84,7 @@ export default function (props) {
 
     console.log(' --- RENDER - COMPONENT --- ');
     return (
-        <div>
+        <div className="docs-demo-stack">
             {loading && <div>LOADING...</div>}
             <Select
                 value={dinner}
@@ -94,14 +94,14 @@ export default function (props) {
                 toggle={toggle}
                 onVisibleChange={setToggle}
             ></Select>
-            <span>
+            <div className="docs-demo-output">
                 <span style={{ marginLeft: '10px' }} onClick={function () { setToggle(true); }}>今晚吃什么</span>: {今晚吃什么}
-            </span>
-            <div>
+            </div>
+            {/* <div>
                 <span>
                     <span style={{ marginLeft: '10px' }} onClick={function () { change(true); }}>CLEAR</span>
                 </span>
-            </div>
+            </div> */}
         </div>
     );
 }

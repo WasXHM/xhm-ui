@@ -24,7 +24,7 @@ export default function (props) {
     let selectedOption = options.find(opt => (opt.value == value));
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 placeholder="请选择构建方式"
                 value={value}
@@ -37,7 +37,7 @@ export default function (props) {
             <span>
                 <Button onClick={function () { setToggle(true); }}>{ toggle ? '已开启' : '开启'}</Button>
             </span>
-            <span>
+            <span className="docs-demo-output">
                 { selectedOption && <span style={{ marginLeft: '10px' }} onClick={function () { setToggle(true); }}>构建方式选用:  {selectedOption.label}</span> }
             </span>
         </div>

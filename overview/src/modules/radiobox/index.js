@@ -83,7 +83,7 @@ const WithForm = function (props) {
     let [formData, setFormData] = useState();
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <div>
                 <Form
                     onChange={setFormData}
@@ -93,7 +93,7 @@ const WithForm = function (props) {
                     </Radiobox>
                 </Form>
             </div>
-            <div>FORM DATA： {JSON.stringify(formData)}</div>
+            <div className="docs-demo-output">FORM DATA： {JSON.stringify(formData)}</div>
         </div>
     );
 };

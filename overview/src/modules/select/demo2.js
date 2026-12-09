@@ -12,9 +12,9 @@ export default function (props) {
     let 今晚吃什么 = dinner || '待定';
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select options={MakeDataList()} value={dinner} onChange={setDinner}></Select>
-            <span>今晚吃什么: {今晚吃什么}</span>
+            <div className="docs-demo-output"><span>今晚吃什么: {今晚吃什么}</span></div>
         </div>
     );
 }

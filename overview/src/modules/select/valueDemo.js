@@ -38,8 +38,17 @@ export default function (props) {
     let 今晚吃什么 = selectedDinner ? selectedDinner.name : '待定';
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <div style={{ margin: '4px -4px' }}>
+                <Button
+                            size="tiny"
+                            onClick={function () {
+                                setDinner(null);
+                            }}
+                            style={{ color: 'red' }}
+                        >
+                            不吃
+                        </Button>
                 {options &&
                     options.map(opt => (
                         <Button
@@ -54,7 +63,7 @@ export default function (props) {
                     ))}
             </div>
             <Select value={dinner} options={options} onChange={setDinner}></Select>
-            <span>今晚吃什么: {今晚吃什么}</span>
+            <div className="docs-demo-output"><span>今晚吃什么: {今晚吃什么}</span></div>
         </div>
     );
 }

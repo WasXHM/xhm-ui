@@ -24,7 +24,7 @@ export default function (props) {
     },[groups]);
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 search
                 multi
@@ -34,7 +34,7 @@ export default function (props) {
                 options={options}
                 onChange={setGroups}
             ></Select>
-            <span>选中人群分组: {selectedGroupNames}</span>
+            <span className="docs-demo-output">选中人群分组: {selectedGroupNames}</span>
         </div>
     );
 }

@@ -31,7 +31,7 @@ export default function (props) {
     const [segmentGroupIds, setSegmentGroupIds] = useState(['boboChicken', 'rice']);
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 value={segmentGroupIds}
                 options={MakeSegmentGroupList()}
@@ -40,7 +40,7 @@ export default function (props) {
                 mode="tag"
                 style={{ width: '300px' }}
             ></Select>
-            <div style={{ marginTop: '8px' }}>当前值：{segmentGroupIds.join(', ') || '暂无'}</div>
+            <div className="docs-demo-output" style={{ marginTop: '8px' }}>当前值：{segmentGroupIds.join(', ') || '暂无'}</div>
         </div>
     );
 }

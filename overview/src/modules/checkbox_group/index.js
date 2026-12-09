@@ -122,8 +122,8 @@ class CheckboxGeneratorDemo extends Component {
             .map(option => option.label);
 
         return (
-            <div>
-                <div style={{ marginBottom: 12 }}>
+            <div className="docs-demo-stack">
+                <div>
                     <GeneratedAllCheckbox onChange={this.handleChange}>全选任务</GeneratedAllCheckbox>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
@@ -137,7 +137,7 @@ class CheckboxGeneratorDemo extends Component {
                         </GeneratedCheckbox>
                     ))}
                 </div>
-                <div style={{ marginTop: 14, color: '#454b54' }}>
+                <div className="docs-demo-output" style={{ marginTop: 14, color: '#454b54' }}>
                     当前选择：{selectedLabels.join('、') || '暂无'}
                 </div>
             </div>
@@ -180,7 +180,7 @@ class Demo1 extends Component {
 
     render() {
         return (
-            <div>
+            <div className="docs-demo-stack">
                 <div>
                     <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
                     <CheckboxGroup
@@ -189,7 +189,7 @@ class Demo1 extends Component {
                         onChange={this.selectedChanged}
                     ></CheckboxGroup>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>吃： </span>
                     {this.foodList
                         .filter(data => this.state.selectedFoods.indexOf(data.key) > -1)
@@ -206,7 +206,7 @@ class Demo1 extends Component {
                         onChange={this.selectedTeasChanged}
                     ></CheckboxGroup>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>就喝： </span>
                     {this.milkTeaList
                         .filter(data => this.state.selectedTeas.indexOf(data) > -1)
@@ -255,7 +255,7 @@ class Demo2 extends Component {
 
     render() {
         return (
-            <div>
+            <div className="docs-demo-stack">
                 <div>
                     <span style={{ fontWeight: 600 }}>中午吃什么呀： </span>
                     <CheckboxGroup value={this.state.selectedFoods} onChange={this.selectedChanged}>
@@ -277,7 +277,7 @@ class Demo2 extends Component {
                         ))}
                     </CheckboxGroup>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>吃： </span>
                     {this.foodList
                         .filter(data => this.state.selectedFoods.indexOf(data.key) > -1)
@@ -310,7 +310,7 @@ class Demo2 extends Component {
                         ))}
                     </CheckboxGroup>
                 </div>
-                <div>
+                <div className="docs-demo-output">
                     <span style={{ fontWeight: 600 }}>就喝： </span>
                     {this.milkTeaList
                         .filter(data => this.state.selectedTeas.indexOf(data) > -1)

@@ -20,9 +20,9 @@ export default function (props) {
             : '';
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select search multi value={groups} options={options} onChange={setGroups}></Select>
-            <span>选中人群分组: {selectedGroupNames}</span>
+            <div className="docs-demo-output"><span>选中人群分组: {selectedGroupNames}</span></div>
         </div>
     );
 }

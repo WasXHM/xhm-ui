@@ -1,6 +1,9 @@
 // import dynamicCSSGenerater from './'
 
 const ThemeRollerStylesMap = {
+    // accordion
+    '.xhm-accordion .xhm-accordion-item-title': 'background-color: $primary-color-60; color: $primary-color;',
+
     // active-tabs
     '.active-tabs-nav .wrapper .nav-underline': 'background-color: $primary-color;',
     '.active-tabs-nav .item .status': 'color: $primary-color;',

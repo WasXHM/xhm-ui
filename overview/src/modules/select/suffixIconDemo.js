@@ -39,7 +39,7 @@ export default function (props) {
     let 今晚吃什么 = selectedDinner ? selectedDinner.name : '待定';
 
     return (
-        <div>
+        <div className="docs-demo-stack">
         <div>
             <Select
                 value={dinner}
@@ -47,8 +47,8 @@ export default function (props) {
                 onChange={setDinner}
                 suffixIcon={'cuicon-folder1'}
             ></Select>
-            <span>今晚吃什么: {今晚吃什么}</span>
         </div>
+        <span className="docs-demo-output">今晚吃什么: {今晚吃什么}</span>
         <div>
             <Select
                 value={dinner}
@@ -58,8 +58,8 @@ export default function (props) {
                     <span className="icon-drop iconfont cuicon-expand_filled"></span>
                 }
             ></Select>
-            <span>今晚吃什么: {今晚吃什么}</span>
         </div>
+        <span className="docs-demo-output">今晚吃什么: {今晚吃什么}</span>
         <div>
             <Select
                 value={dinner}
@@ -70,8 +70,8 @@ export default function (props) {
                 }
                 style={{width: '100px'}}
             ></Select>
-            <span>今晚吃什么: {今晚吃什么}</span>
         </div>
+        <span className="docs-demo-output">今晚吃什么: {今晚吃什么}</span>
         </div>
     );
 }

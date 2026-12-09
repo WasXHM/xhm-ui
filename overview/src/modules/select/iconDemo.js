@@ -51,14 +51,14 @@ export default function (props) {
     let name = selectedValue ? selectedValue.name : '待定';
 
     return (
-        <div>
+        <div className="docs-demo-stack">
             <Select
                 value={value}
                 options={options}
                 onChange={setValue}
                 icon={'cuicon-night'}
             ></Select>
-            <span>人群构建方式: {name}</span>
+            <span className="docs-demo-output">人群构建方式: {name}</span>
         </div>
     );
 }
