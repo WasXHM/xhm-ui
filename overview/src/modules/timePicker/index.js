@@ -77,9 +77,9 @@ const ControlledTimeDemo = function () {
     const [value, setValue] = useState('14:30:00');
 
     return (
-        <div>
-            <TimePicker value={value} onChange={setValue} />
-            <span style={{ marginLeft: '12px' }}>
+        <div className="docs-demo-stack">
+            <div><TimePicker value={value} onChange={setValue} /></div>
+            <span className="docs-demo-output">
                 当前值：<code>{value}</code>
             </span>
         </div>
@@ -91,9 +91,9 @@ const ModeRow = function ({ label, mode, initialValue }) {
 
     return (
         <div style={{ margin: '10px 0' }}>
-            <span style={{ display: 'inline-block', width: '88px' }}>{label}</span>
+            <span style={{ display: 'inline-block', width: '48px', fontSize: '12px', marginRight: '12px', textAlign: 'right' }}>{label}</span>
             <TimePicker mode={mode} value={value} onChange={setValue} />
-            <code style={{ marginLeft: '12px' }}>{value}</code>
+            <span className="docs-demo-output" style={{ marginLeft: '12px' }}><code>{value}</code></span>
         </div>
     );
 };
@@ -112,17 +112,19 @@ const BoundedTimeDemo = function () {
     const [value, setValue] = useState('10:30:00');
 
     return (
-        <div>
-            <TimePicker
+        <div className="docs-demo-stack">
+            <div>
+                滚动可选区间：<code>09:30:00</code> 至 <code>18:00:00</code>
+            </div>
+            <div><TimePicker
                 value={value}
                 min="09:30:00"
                 max="18:00:00"
                 onChange={setValue}
             />
-            <div style={{ marginTop: '12px' }}>
-                滚动可选区间：<code>09:30:00</code> 至 <code>18:00:00</code>
             </div>
-            <div style={{ marginTop: '6px' }}>
+            
+            <div className="docs-demo-output">
                 当前值：<code>{value}</code>
             </div>
         </div>

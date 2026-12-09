@@ -71,12 +71,14 @@ const ControlledRangeDemo = function () {
     const [value, setValue] = useState(['2026-08-03', '2026-08-09']);
 
     return (
-        <div>
-            <DateRangePicker value={value} onChange={setValue} />
-            <Button style={{ marginLeft: '12px' }} onClick={() => setValue([])}>
-                外部清空
-            </Button>
-            <div style={{ marginTop: '12px' }}>
+        <div className="docs-demo-stack">
+            <div>
+                <DateRangePicker value={value} onChange={setValue} />
+                <Button style={{ marginLeft: '12px' }} onClick={() => setValue([])}>
+                    外部清空
+                </Button>
+            </div>
+            <div className="docs-demo-output">
                 已确认范围：
                 <code>{value.length === 2 ? `${value[0]} ~ ${value[1]}` : '未选择'}</code>
             </div>
@@ -88,14 +90,16 @@ const PlaceholderDemo = function () {
     const [value, setValue] = useState([]);
 
     return (
-        <div>
-            <DateRangePicker
-                value={value}
-                startPlaceholder="起始日期 YYYY-MM-DD"
-                endPlaceholder="结束日期 YYYY-MM-DD"
-                onChange={setValue}
-            />
-            <div style={{ marginTop: '12px' }}>
+        <div className="docs-demo-stack">
+            <div>
+                <DateRangePicker
+                    value={value}
+                    startPlaceholder="起始日期 YYYY-MM-DD"
+                    endPlaceholder="结束日期 YYYY-MM-DD"
+                    onChange={setValue}
+                />
+            </div>
+            <div className="docs-demo-output">
                 回调值：<code>{value.length ? JSON.stringify(value) : '[]'}</code>
             </div>
         </div>

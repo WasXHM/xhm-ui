@@ -19,16 +19,18 @@ export default class ChangeDemo extends Component {
 
   render() {
     return (
-      <div style={{ textAlign: 'center' }}>
-        <div>使用当年第一个月作为展示月： <br/>this.state.viewDate = moment().format('YYYY') + '-01';</div>
-        <Calendar
-          onChange={date => this.changeDate(date)}
-          style={{ display: 'inline-block', marginTop: '10px' }}
-          value={this.state.selectedDate}
-          viewDate={this.state.viewDate}
-          onNav={viewDate => this.setState({ viewDate: viewDate })}
-        ></Calendar>
-        <div style={{ marginTop: '10px' }}>展示月日期： {this.state.viewDate}</div>
+      <div className="docs-demo-stack">
+        <div style={{ textAlign: 'center' }}>
+          <div>使用当年第一个月作为展示月： <br/>this.state.viewDate = moment().format('YYYY') + '-01';</div>
+          <Calendar
+            onChange={date => this.changeDate(date)}
+            style={{ display: 'inline-block', marginTop: '10px' }}
+            value={this.state.selectedDate}
+            viewDate={this.state.viewDate}
+            onNav={viewDate => this.setState({ viewDate: viewDate })}
+          ></Calendar>
+          <div className="docs-demo-output" style={{ marginTop: '10px' }}>展示月日期： {this.state.viewDate}</div>
+        </div>
       </div>
     );
   }

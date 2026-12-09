@@ -83,9 +83,9 @@ const ControlledDateTimeDemo = function () {
     const [value, setValue] = useState('2026-08-03 14:30:00');
 
     return (
-        <div>
-            <DateTimePicker value={value} onChange={setValue} />
-            <div style={{ marginTop: '12px' }}>
+        <div className="docs-demo-stack">
+            <div><DateTimePicker value={value} onChange={setValue} /></div>
+            <div className="docs-demo-output">
                 当前值：<code>{value}</code>
             </div>
         </div>
@@ -96,14 +96,16 @@ const MinuteModeDemo = function () {
     const [value, setValue] = useState('2026-08-03 14:30');
 
     return (
-        <div>
-            <DateTimePicker
-                value={value}
-                timeMode="HH:mm"
-                placeholder="精确到分钟"
-                onChange={setValue}
-            />
-            <div style={{ marginTop: '12px' }}>
+        <div className="docs-demo-stack">
+            <div>
+                <DateTimePicker
+                    value={value}
+                    timeMode="HH:mm"
+                    placeholder="精确到分钟"
+                    onChange={setValue}
+                />
+            </div>
+            <div className="docs-demo-output">
                 当前值：<code>{value}</code>
             </div>
         </div>
@@ -114,19 +116,21 @@ const BoundedDateTimeDemo = function () {
     const [value, setValue] = useState('2026-08-04 12:00:00');
 
     return (
-        <div>
-            <DateTimePicker
-                value={value}
-                min="2026-08-03 09:00:00"
-                max="2026-08-05 18:30:00"
-                nowBtn={false}
-                onChange={setValue}
-            />
-            <div style={{ marginTop: '12px' }}>
+        <div className="docs-demo-stack">
+            <div>
                 可选区间：<code>2026-08-03 09:00:00</code> 至{' '}
                 <code>2026-08-05 18:30:00</code>
             </div>
-            <div style={{ marginTop: '6px' }}>
+            <div>
+                <DateTimePicker
+                    value={value}
+                    min="2026-08-03 09:00:00"
+                    max="2026-08-05 18:30:00"
+                    nowBtn={false}
+                    onChange={setValue}
+                />
+            </div>
+            <div className="docs-demo-output">
                 当前值：<code>{value}</code>
             </div>
         </div>

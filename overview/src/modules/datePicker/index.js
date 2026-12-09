@@ -65,14 +65,16 @@ const ControlledDemo = function () {
     const [value, setValue] = useState('2026-08-03');
 
     return (
-        <div>
+        <div className="docs-demo-stack">
+            <div>
             <DatePicker value={value} onChange={setValue} />
-            <span style={{ marginLeft: '12px' }}>
-                当前值：<code>{value || '未选择'}</code>
-            </span>
             <Button style={{ marginLeft: '12px' }} onClick={() => setValue('2026-08-15')}>
                 设为 2026-08-15
             </Button>
+            </div>
+            <span className="docs-demo-output">
+                当前值：<code>{value || '未选择'}</code>
+            </span>
         </div>
     );
 };
@@ -82,7 +84,8 @@ const FormatDemo = function () {
     const [disabled, setDisabled] = useState(false);
 
     return (
-        <div>
+        <div className="docs-demo-stack">
+            <div>
             <DatePicker
                 value={value}
                 placeholder="请输入 YYYY-MM-DD"
@@ -93,7 +96,8 @@ const FormatDemo = function () {
             <Button style={{ marginLeft: '12px' }} onClick={() => setDisabled(!disabled)}>
                 {disabled ? '恢复编辑' : '禁用'}
             </Button>
-            <div style={{ marginTop: '12px' }}>
+            </div>
+            <div className="docs-demo-output">
                 最近一次合法值：<code>{value || '暂无'}</code>
             </div>
         </div>

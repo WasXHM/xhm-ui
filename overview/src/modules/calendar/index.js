@@ -126,8 +126,8 @@ const RangeCalendarDemo = function () {
   const formatRange = range => (range || []).filter(Boolean).join(' 至 ') || '请选择起止日期';
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'center', overflowX: 'auto' }}>
+    <div className="docs-demo-stack">
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
         <RangeCalendar
           value={value}
           viewDate="2024-05"
@@ -138,7 +138,7 @@ const RangeCalendarDemo = function () {
           style={{ display: 'inline-block' }}
         />
       </div>
-      <div style={{ marginTop: 16, color: '#454b54', lineHeight: 1.7 }}>
+      <div className="docs-demo-output" style={{ marginTop: 16, color: '#454b54', lineHeight: 1.7 }}>
         <div><strong>已选区间：</strong>{formatRange(value)}</div>
         <div><strong>悬停预览：</strong>{formatRange(hoverValue)}</div>
       </div>

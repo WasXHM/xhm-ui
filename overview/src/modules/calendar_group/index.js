@@ -60,7 +60,7 @@ function CalendarCountDemo() {
                     减少一个月
                 </Button>
                 <span style={outputStyle}>当前展示 {count} 个月</span>
-                <Button disabled={count === 3} onClick={() => setCount(current => current + 1)}>
+                <Button disabled={count === 6} onClick={() => setCount(current => current + 1)}>
                     增加一个月
                 </Button>
             </div>
