@@ -981,7 +981,7 @@ input:focus-visible {
     width: 100%;
     overflow-x: auto;
     border: 1px solid var(--docs-line);
-    border-radius: 7px;
+    border-radius: 3px;
     background: var(--docs-surface);
 }
 
@@ -1089,7 +1089,7 @@ input:focus-visible {
 .docs-empty-panel {
     padding: 24px;
     border: 1px dashed var(--docs-line-strong);
-    border-radius: 6px;
+    border-radius: 3px;
     color: var(--docs-muted);
     text-align: center;
 }
@@ -1358,7 +1358,7 @@ input:focus-visible {
 .docs-home-code-card {
     overflow: hidden;
     border: 1px solid #30373c;
-    border-radius: 6px;
+    border-radius: 3px;
     background: var(--docs-code);
 }
 
@@ -1603,14 +1603,14 @@ input:focus-visible {
     flex-direction: column;
     padding: 21px;
     border: 1px solid var(--docs-line);
-    border-radius: 6px;
+    border-radius: 3px;
     background: var(--docs-surface);
     transition: border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .docs-component-card:hover {
     border-color: var(--docs-line-strong);
-    transform: translateY(-2px);
+    // transform: translateY(-2px);
 }
 
 .docs-component-card-heading {
@@ -1801,7 +1801,7 @@ input:focus-visible {
     min-height: 150px;
     overflow: hidden;
     border: 1px dashed var(--docs-line-strong);
-    border-radius: 6px;
+    border-radius: 3px;
     background: #fafbf9;
 }
 
@@ -1871,7 +1871,7 @@ input:focus-visible {
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--docs-line-strong);
-    border-radius: 6px;
+    border-radius: 3px;
     background: #f7f8f6;
     color: var(--docs-ink);
 }
