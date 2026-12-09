@@ -34,11 +34,10 @@ export default function Home() {
                 <div className="docs-home-hero-copy">
                     <p className="docs-eyebrow">REACT COMPONENT LIBRARY</p>
                     <h1 id="home-title" className="docs-home-title">
-                        从可运行示例开始，快速理解每一个组件。
+                        开始使用
                     </h1>
                     <p className="docs-home-lead">
-                        XHM UI 是一套基于 React 的通用界面组件集合。本站将组件说明、交互示例、公开导出与
-                        Options 集中在同一处，方便开发时查询，也方便在接入前验证行为。
+                        XHM UI : 基于 React 的通用界面组件集合。
                     </p>
                     <div className="docs-home-actions">
                         <Link className="docs-primary-link" to="/overview">
