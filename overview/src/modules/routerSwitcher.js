@@ -90,17 +90,18 @@ export default function RouterSwitcher({ onNavigate }) {
                                 {category.title}
                                 <small>{components.length}</small>
                             </span>
-                            {components.map(component => (
-                                <NavLink
+                            {components.map(component => {
+                                return <NavLink
                                     key={component.id}
                                     to={component.path}
                                     activeClassName="is-active"
                                     onClick={onNavigate}
                                 >
                                     <span>{component.name}</span>
+                                    {component.status === 'bug' && <span className='iconfont cuicon-info' style={{ color: 'red', fontSize: '13px' }}></span>}
                                     <small>{component.title}</small>
                                 </NavLink>
-                            ))}
+                            })}
                         </div>
                     );
                 })}

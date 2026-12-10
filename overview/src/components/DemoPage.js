@@ -81,7 +81,7 @@ export default class DemoPage extends Component {
             <article className="page docs-component-page">
                 <header className="docs-component-header">
                     <h1 className="page-title">{title}</h1>
-                    {meta && <p className="docs-page-lead">{meta.summary}</p>}
+                    {meta && <p className="docs-page-lead">{meta.summary}{ meta.status == 'bug' && <span style={{ color: 'red' }}>【存在Bug，暂不开放】</span> }</p>}
                     {meta && (
                         <div className="docs-page-meta" aria-label="组件信息">
                             {category && <span>{category.title}</span>}

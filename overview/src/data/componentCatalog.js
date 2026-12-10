@@ -294,7 +294,8 @@ export const componentCatalog = [
         source: 'src/components/active-tabs',
         summary: '面向工作区场景的可新增、关闭、滚动与激活标签页。',
         exports: ['ActiveTabs', 'ActiveTabs.Content'],
-        tags: ['动态标签', '工作区']
+        tags: ['动态标签', '工作区'],
+        status: 'bug'
     },
     {
         id: 'steps',
