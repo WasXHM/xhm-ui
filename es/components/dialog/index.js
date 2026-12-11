@@ -134,7 +134,9 @@ class Dialog extends Component {
 }
 Dialog.propTypes = propTypes;
 export const useDialog = function (props) {
-  let [toggle, setToggle] = useState(false);
+  let _useState = useState(false),
+    toggle = _useState[0],
+    setToggle = _useState[1];
   let open = function () {
     setToggle(true);
   };
@@ -155,27 +157,32 @@ export const useConfirmDialog = function (props) {
   if (props === void 0) {
     props = {};
   }
-  let [confirmData, setConfirmData] = useState({});
+  let _useState2 = useState({}),
+    confirmData = _useState2[0],
+    setConfirmData = _useState2[1];
   let defaultTitle = props.title;
   let defaultMessage = props.message || '';
   let defaultOnConfirm = props.onConfirm;
   let title = confirmData.title || defaultTitle;
   let message = confirmData.message || defaultMessage;
   let onConfirm = confirmData.onConfirm || defaultOnConfirm;
-  let [open, close, confirmDialog] = useDialog({
-    onConfirm: onConfirm,
-    render: function () {
-      return /*#__PURE__*/React.createElement("div", {
-        className: "xhm-confirm-dialog-content"
-      }, title && /*#__PURE__*/React.createElement("div", {
-        className: "xhm-confirm-dialog-title"
-      }, /*#__PURE__*/React.createElement("span", {
-        className: "info-icon iconfont cuicon-info"
-      }), title), message && /*#__PURE__*/React.createElement("div", {
-        className: "xhm-confirm-dialog-message"
-      }, message));
-    }
-  });
+  let _useDialog = useDialog({
+      onConfirm: onConfirm,
+      render: function () {
+        return /*#__PURE__*/React.createElement("div", {
+          className: "xhm-confirm-dialog-content"
+        }, title && /*#__PURE__*/React.createElement("div", {
+          className: "xhm-confirm-dialog-title"
+        }, /*#__PURE__*/React.createElement("span", {
+          className: "info-icon iconfont cuicon-info"
+        }), title), message && /*#__PURE__*/React.createElement("div", {
+          className: "xhm-confirm-dialog-message"
+        }, message));
+      }
+    }),
+    open = _useDialog[0],
+    close = _useDialog[1],
+    confirmDialog = _useDialog[2];
   let confirmOpen = function (data) {
     data && setConfirmData(data);
     return open();

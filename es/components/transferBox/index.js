@@ -1,20 +1,41 @@
-import React, { Component, useState, useEffect, useMemo, Fragment } from 'react';
+import React, { Component, useState, useEffect, useMemo, useRef, Fragment } from 'react';
+import PropTypes from 'prop-types';
 import Utils from './../../utils';
 import Tooltip from './../tooltip';
 import SearchInput from './../form/input/searchInput';
 const classes = Utils.classes;
 const managerOptionDataList = Utils.managerOptionDataList;
 export default function TransferBox(props) {
-  let [value, setValue] = useState(props.value);
-  let [options, setOptions] = useState(props.options || []);
-  let [keyword, setKeyword] = useState("");
+  const propsValue = props.value,
+    propsOptions = props.options,
+    onChange = props.onChange,
+    style = props.style,
+    searchAble = props.searchAble;
+  let _useState = useState(propsValue),
+    value = _useState[0],
+    setValue = _useState[1];
+  let _useState2 = useState(propsOptions || []),
+    options = _useState2[0],
+    setOptions = _useState2[1];
+  let _useState3 = useState(''),
+    keyword = _useState3[0],
+    setKeyword = _useState3[1];
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
+  const propsValueRef = useRef(propsValue);
+  propsValueRef.current = propsValue;
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
   useEffect(function () {
-    props.value !== value && setValue(props.value);
-    props.options !== options && setValue(props.options);
-  }, [props.value, props.options]);
+    propsValue !== valueRef.current && setValue(propsValue);
+    propsOptions !== optionsRef.current && setOptions(propsOptions || []);
+  }, [propsOptions, propsValue]);
   useEffect(function () {
-    if (value !== props.value) {
-      props.onChange && typeof props.onChange === 'function' && props.onChange(value);
+    if (value !== propsValueRef.current) {
+      const currentOnChange = onChangeRef.current;
+      currentOnChange && typeof currentOnChange === 'function' && currentOnChange(value);
     }
   }, [value]);
   let selectOption = function (opt) {
@@ -32,16 +53,16 @@ export default function TransferBox(props) {
   }, [options]);
   return /*#__PURE__*/React.createElement("div", {
     className: "xhm-transfer-box",
-    style: props.style
+    style: style
   }, /*#__PURE__*/React.createElement("div", {
     className: "xhm-transfer-left"
-  }, props.searchAble !== false && /*#__PURE__*/React.createElement("div", {
+  }, searchAble !== false && /*#__PURE__*/React.createElement("div", {
     style: {
-      margin: "8px"
+      margin: '8px'
     }
   }, /*#__PURE__*/React.createElement(SearchInput, {
     style: {
-      width: "100%"
+      width: '100%'
     },
     value: keyword,
     onChange: setKeyword,
@@ -52,8 +73,8 @@ export default function TransferBox(props) {
     key: opt.id
   }, /*#__PURE__*/React.createElement("div", {
     className: classes({
-      "option-item hover-highlighter": true,
-      "disabled": value && value.indexOf(opt.id) > -1
+      'option-item hover-highlighter': true,
+      'disabled': value && value.indexOf(opt.id) > -1
     }),
     style: {
       display: !keyword || opt.name.indexOf(keyword) > -1 ? 'block' : 'none'
@@ -71,8 +92,8 @@ export default function TransferBox(props) {
     className: "xhm-transfer-right"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      margin: "8px",
-      color: "#919da3"
+      margin: '8px',
+      color: '#919da3'
     }
   }, "\u5DF2\u9009\u5185\u5BB9"), /*#__PURE__*/React.createElement("div", {
     className: "xhm-transfer-options-container"
@@ -92,4 +113,11 @@ export default function TransferBox(props) {
     mode: "auto"
   }, opt.name))))));
 }
+TransferBox.propTypes = {
+  value: PropTypes.array,
+  options: PropTypes.array,
+  onChange: PropTypes.func,
+  style: PropTypes.object,
+  searchAble: PropTypes.bool
+};
 //# sourceMappingURL=index.js.map

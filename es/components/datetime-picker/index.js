@@ -1,9 +1,12 @@
+import _defineProperty from "@babel/runtime/helpers/esm/defineProperty";
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 import React from 'react';
-// import PropTypes from 'prop-types';
+import PropTypes from 'prop-types';
 import moment from 'moment';
 import { classes, translate, bindTranslateLangChange, unBindTranslateLangChange } from './../../utils';
 import { GetDayCountBetween } from './../calendar/utils';
-import DatePicker from './../date-picker';
+import DatePicker, { propTypes as datePickerPropTypes } from './../date-picker';
 import Calendar from './../calendar';
 import Timer from './../timer';
 import DropDown from './../dropdown/index_v2';
@@ -21,12 +24,12 @@ const DefaultTimeFormat = 'HH:mm:ss';
     // timeMode: 'HH:mm:ss'
     // *******************
 */
-export default class DateTimePicker extends DatePicker {
+class DateTimePicker extends DatePicker {
   constructor(props) {
     super(props);
     this.state = this.state || {};
     this.state.timeMode = this.props.timeMode || DefaultTimeFormat;
-    this.dateTimeFormat = `${DefaultDateFormat} ${this.state.timeMode}`;
+    this.dateTimeFormat = DefaultDateFormat + " " + this.state.timeMode;
     if (this.state.value && this.valueStrValided(this.state.value)) {
       this.state.dateValue = moment(this.state.value).format(DefaultDateFormat);
       this.state.timeValue = moment(this.state.value).format(this.state.timeMode);
@@ -174,14 +177,14 @@ export default class DateTimePicker extends DatePicker {
         console.log(betweenDays);
         if (GetDayCountBetween(dateValue, dateMax) < 0) {
           max = '00:00:00';
-        } else if (GetDayCountBetween(dateValue, dateMax) == 0) {
+        } else if (GetDayCountBetween(dateValue, dateMax) === 0) {
           max = this.state.maxTime;
         }
       }
       if (dateMin) {
         if (GetDayCountBetween(dateValue, dateMin) > 0) {
           min = '24:00:00';
-        } else if (GetDayCountBetween(dateValue, dateMin) == 0) {
+        } else if (GetDayCountBetween(dateValue, dateMin) === 0) {
           min = this.state.minTime;
         }
       }
@@ -192,10 +195,9 @@ export default class DateTimePicker extends DatePicker {
     };
   }
   render() {
-    let {
-      min: minTime,
-      max: maxTime
-    } = this.getTimeDisabledRange();
+    let _this$getTimeDisabled = this.getTimeDisabledRange(),
+      minTime = _this$getTimeDisabled.min,
+      maxTime = _this$getTimeDisabled.max;
     // console.log('min: ', minTime);
     // console.log('max: ', maxTime);
 
@@ -221,7 +223,7 @@ export default class DateTimePicker extends DatePicker {
     }, "Should Not Be Empty !!")), /*#__PURE__*/React.createElement("div", {
       className: 'xhm-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "xhm-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount
+      className: 'xhm-datetime-picker-drops-container ' + 'time-column-count-' + this.state.timeColumnCount
     }, /*#__PURE__*/React.createElement(Calendar, {
       value: this.state.dateValue,
       onChange: this.selectDate,
@@ -247,4 +249,11 @@ export default class DateTimePicker extends DatePicker {
     }, /*#__PURE__*/React.createElement(Tw, null, "CONFIRM"))))));
   }
 }
+DateTimePicker.propTypes = _objectSpread(_objectSpread({}, datePickerPropTypes), {}, {
+  timeMode: PropTypes.string,
+  max: PropTypes.string,
+  min: PropTypes.string,
+  nowBtn: PropTypes.bool
+});
+export default DateTimePicker;
 //# sourceMappingURL=index.js.map

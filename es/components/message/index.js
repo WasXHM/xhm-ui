@@ -17,7 +17,9 @@ const propTypes = {
   cancelText: PropTypes.string,
   hideTitleBar: PropTypes.bool,
   hideBarLine: PropTypes.bool,
-  hideFooter: PropTypes.bool
+  hideFooter: PropTypes.bool,
+  displayTime: PropTypes.number,
+  type: PropTypes.oneOf(['success', 'warn', 'error'])
 };
 import Dialog from './../dialog/index_v3';
 const MessageVerticalMargin = 20; // 多消息体垂直间距
@@ -41,7 +43,7 @@ class GlobalMessageManager {
       visibleIndex: -1
     };
     this.map[messageId] = Object.assign(this.map[messageId], data);
-    this.list.indexOf(messageId) == -1 && this.list.push(messageId);
+    this.list.indexOf(messageId) === -1 && this.list.push(messageId);
   }
   unRegister(messageId) {
     // this.map[messageId] = null;
@@ -78,7 +80,7 @@ class GlobalMessageManager {
           let data = visibleMessageDataList[i];
           let messageDom = document.getElementById(data.messageId);
           if (messageDom) {
-            messageDom.style.transition = `margin-top 200ms`;
+            messageDom.style.transition = 'margin-top 200ms';
             messageDom.style['margin-top'] = marginTopOffset + 'px';
             let currentRect = messageDom.getBoundingClientRect();
             marginTopOffset = marginTopOffset + currentRect.height + MessageVerticalMargin;
@@ -126,8 +128,12 @@ const Message = function (props) {
   let hideBarLine = props.hideBarLine !== false;
   let hideTitleBar = props.hideTitleBar !== false;
   let displayTime = props.displayTime || DefaultDisplayTime;
+  const displayTimeRef = useRef(displayTime);
+  displayTimeRef.current = displayTime;
   let type = props.type;
-  let [toggle, setToggle] = useState(props.toggle);
+  let _useState = useState(props.toggle),
+    toggle = _useState[0],
+    setToggle = _useState[1];
   const messageId = useMemo(() => getMessageId(), []);
   const onVisibleChangeFromGlobal = useCallback(function () {}, []);
   useEffect(function () {
@@ -137,20 +143,22 @@ const Message = function (props) {
     return function () {
       globalMessageManager.unRegister(messageId);
     };
-  }, []);
+  }, [messageId, onVisibleChangeFromGlobal]);
   useEffect(function () {
-    if (props.toggle !== toggle) {
-      setToggle(props.toggle);
-    }
+    setToggle(currentToggle => props.toggle !== currentToggle ? props.toggle : currentToggle);
   }, [props.toggle]);
   useEffect(function () {
+    let hideTimer = null;
     if (toggle) {
-      setTimeout(function () {
+      hideTimer = setTimeout(function () {
         setToggle(false);
-      }, displayTime);
+      }, displayTimeRef.current);
     }
     globalMessageManager.updateToggle(messageId, toggle);
-  }, [toggle]);
+    return function () {
+      hideTimer && clearTimeout(hideTimer);
+    };
+  }, [messageId, toggle]);
   let iconClassName = null;
   type && CommonIconTypeClassNameMap[type] && (iconClassName = CommonIconTypeClassNameMap[type]);
   return /*#__PURE__*/React.createElement(Dialog, _extends({
@@ -158,7 +166,7 @@ const Message = function (props) {
   }, props, {
     modelClassName: "xhm-message-model",
     className: classes({
-      "xhm-message": true,
+      'xhm-message': true,
       [type]: !!type
     }),
     toggle: toggle,
@@ -176,6 +184,7 @@ const Message = function (props) {
     className: "message-content"
   }, props.children)));
 };
+Message.propTypes = propTypes;
 export const message = globalMessageManager;
 Message.alert = function (messageContent, displayTime) {
   globalMessageManager.alert(messageContent, displayTime);

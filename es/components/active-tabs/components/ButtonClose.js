@@ -13,10 +13,8 @@ function stopPropagation(e) {
   e.nativeEvent.stopImmediatePropagation();
 }
 const DropdownOverlay = _ref => {
-  let {
-    id: tabId,
-    closeActions
-  } = _ref;
+  let tabId = _ref.id,
+    closeActions = _ref.closeActions;
   return /*#__PURE__*/React.createElement("div", {
     className: "active-tabs-dropdown"
   }, /*#__PURE__*/React.createElement("ul", {
@@ -34,11 +32,9 @@ const DropdownOverlay = _ref => {
   })));
 };
 export default function ButtonClose(props) {
-  const {
-    onClose,
-    closeActions,
-    id
-  } = props;
+  const onClose = props.onClose,
+    closeActions = props.closeActions,
+    id = props.id;
   const handleClose = e => {
     stopPropagation(e);
     typeof onClose === 'function' && onClose(id);

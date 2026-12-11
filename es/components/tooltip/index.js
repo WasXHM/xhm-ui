@@ -53,10 +53,9 @@ const createTooltipElement = function () {
   return domEle;
 };
 const showTooltip = function (handler, tooltipEle) {
-  let {
-    top,
-    left
-  } = getTooltipPosition(handler);
+  let _getTooltipPosition = getTooltipPosition(handler),
+    top = _getTooltipPosition.top,
+    left = _getTooltipPosition.left;
 
   // let zIndex = modal.makeZIndex(tooltipEle);
 
@@ -87,7 +86,7 @@ class GlobalTooltipManager {
         // console.log(target.className);
         return;
       }
-      if (mode == 'visible' || checkEllipsis(target)) {
+      if (mode === 'visible' || checkEllipsis(target)) {
         target.removeEventListener('mouseleave', componentData['onMouseleave']);
         target.addEventListener('mouseleave', componentData['onMouseleave']);
         componentData.handlerTarget = target;
@@ -98,7 +97,7 @@ class GlobalTooltipManager {
     };
     componentData['onMouseleave'] = function (e) {
       let target = e.target;
-      if (componentData.handlerTarget == target) {
+      if (componentData.handlerTarget === target) {
         let tooltipDomEle = componentData['domEle'];
         tooltipDomEle.style.display = 'none';
         tooltipDomEle.style['z-index'] = 0;

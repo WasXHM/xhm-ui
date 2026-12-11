@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 // export const ThemeRoller =
 // import roller from './../assets/theme/roller';
 import ThemeRollerStylesMap from './../assets/theme/default/rollerMap';
@@ -83,5 +84,8 @@ export class ThemeRollerWrapper extends Component {
     });
   }
 }
+ThemeRollerWrapper.propTypes = {
+  children: PropTypes.node
+};
 export default themeRoller;
 //# sourceMappingURL=themeRoller.js.map

@@ -93,10 +93,9 @@ class Table extends Component {
     let rowSelection = this.props.rowSelection || {};
     if (rowSelection.type === 'checkbox') {
       // this.selectionCps = {}
-      const {
-        AllCheckbox,
-        Checkbox
-      } = CheckboxGenerator(this.selectionDataSource);
+      const _CheckboxGenerator = CheckboxGenerator(this.selectionDataSource),
+        AllCheckbox = _CheckboxGenerator.AllCheckbox,
+        Checkbox = _CheckboxGenerator.Checkbox;
       this.selectionComponents = {
         All: AllCheckbox,
         Selection: Checkbox

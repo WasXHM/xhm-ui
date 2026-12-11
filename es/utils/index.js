@@ -523,7 +523,7 @@ const getColorRgbNums = function (sColor) {
 const getOpacityColor = function (primaryColor, opacityPercent) {
   let cNums = getColorRgbNums(primaryColor);
   (opacityPercent === null || opacityPercent === undefined) && (opacityPercent = 1);
-  return cNums && `rgba(${cNums[0]}, ${cNums[1]}, ${cNums[2]}, ${cNums[3] * opacityPercent})`;
+  return cNums && "rgba(" + cNums[0] + ", " + cNums[1] + ", " + cNums[2] + ", " + cNums[3] * opacityPercent + ")";
 };
 const colorAvailable = function (color) {
   return !!getColorRgbNums(color);
@@ -618,11 +618,10 @@ export const updateTreeNodeToggleCheckedIds = function (treeList, targetNodeId, 
   };
 };
 let exceptDomForZIndex = function (node) {
-  return !node || node.style['background-color'] == 'transparent' || node.style['background'] == 'transparent';
+  return !node || node.style['background-color'] === 'transparent' || node.style['background'] === 'transparent';
 };
 export const getDocumentNodeTopZIndex = function () {
   let documentNodes = Array.from(document.all);
-  let zIndexCPMap = {};
   let zIndexList = documentNodes.map(node => {
     let zIndex = window.getComputedStyle(node, null).getPropertyValue('z-index');
     zIndex = parseInt(zIndex) || -1;
@@ -638,13 +637,9 @@ export const getDocumentNodeTopZIndex = function () {
     if (zIndex >= 1999) {
       zIndex = -1;
     }
-    if (zIndex) {
-      zIndexCPMap[zIndex] = node;
-    }
     return zIndex;
   });
   let makeZIndex = Math.max.apply(null, zIndexList) || -1;
-  console.log(zIndexCPMap);
   return makeZIndex;
 };
 export const ArrToMatrix = function (arr, rowLength) {

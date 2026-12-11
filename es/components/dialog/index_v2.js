@@ -16,6 +16,8 @@ const propTypes = {
   onClosed: PropTypes.func,
   onConfirm: PropTypes.func,
   confirmEnable: PropTypes.bool,
+  confirmText: PropTypes.string,
+  cancelText: PropTypes.string,
   children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]),
   className: PropTypes.string
 };
@@ -158,7 +160,9 @@ class Dialog extends Component {
 }
 Dialog.propTypes = propTypes;
 export const useDialog = function (props) {
-  let [toggle, setToggle] = useState(props.toggle);
+  let _useState = useState(props.toggle),
+    toggle = _useState[0],
+    setToggle = _useState[1];
   let open = function () {
     setToggle(true);
   };
@@ -178,24 +182,27 @@ export const useConfirmDialog = function (props) {
   if (props === void 0) {
     props = {};
   }
-  const [confirmData, setConfirmData] = useState(props);
-  const {
-    title,
-    message
-  } = confirmData;
-  const [open, close, confirmDialog] = useDialog(_objectSpread(_objectSpread({}, confirmData), {}, {
-    render: function () {
-      return /*#__PURE__*/React.createElement("div", {
-        className: "xhm-confirm-dialog-content"
-      }, title && /*#__PURE__*/React.createElement("div", {
-        className: "xhm-confirm-dialog-title"
-      }, /*#__PURE__*/React.createElement("span", {
-        className: "info-icon iconfont cuicon-info"
-      }), title), message && /*#__PURE__*/React.createElement("div", {
-        className: "xhm-confirm-dialog-message"
-      }, message));
-    }
-  }));
+  const _useState2 = useState(props),
+    confirmData = _useState2[0],
+    setConfirmData = _useState2[1];
+  const title = confirmData.title,
+    message = confirmData.message;
+  const _useDialog = useDialog(_objectSpread(_objectSpread({}, confirmData), {}, {
+      render: function () {
+        return /*#__PURE__*/React.createElement("div", {
+          className: "xhm-confirm-dialog-content"
+        }, title && /*#__PURE__*/React.createElement("div", {
+          className: "xhm-confirm-dialog-title"
+        }, /*#__PURE__*/React.createElement("span", {
+          className: "info-icon iconfont cuicon-info"
+        }), title), message && /*#__PURE__*/React.createElement("div", {
+          className: "xhm-confirm-dialog-message"
+        }, message));
+      }
+    })),
+    open = _useDialog[0],
+    close = _useDialog[1],
+    confirmDialog = _useDialog[2];
   const confirmOpen = function (data) {
     data && setConfirmData(data);
     return open();

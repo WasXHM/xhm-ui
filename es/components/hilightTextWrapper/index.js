@@ -1,3 +1,5 @@
+import React from 'react';
+import PropTypes from 'prop-types';
 import Utils from './../../utils';
 function HilightTextWrapper(props) {
   // 后续可支持渗透所有子元素文本
@@ -20,5 +22,10 @@ function HilightTextWrapper(props) {
   }
   return childEle;
 }
+HilightTextWrapper.propTypes = {
+  keyword: PropTypes.string,
+  hilightStyle: PropTypes.object,
+  children: PropTypes.node
+};
 export default HilightTextWrapper;
 //# sourceMappingURL=index.js.map

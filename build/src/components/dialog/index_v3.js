@@ -12,8 +12,7 @@ var _translate = _interopRequireDefault(require("./../translate"));
 var _button = _interopRequireDefault(require("./../button"));
 var _utils = require("./../../utils");
 var _modal = _interopRequireDefault(require("./../../core/modal"));
-function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function (e) { return e ? t : r; })(e); }
-function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0, _defineProperty2.default)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 //hooks 改写 component 版本
@@ -45,30 +44,40 @@ function getDialogId() {
   return 'J_CC_Dialog_' + randomId;
 }
 const Dialog = props => {
-  let {
-    toggle: propsToggle,
-    confirmEnable,
-    title,
-    id,
-    modelId,
-    className,
-    onCancel,
-    onConfirm,
-    onClosed,
-    confirmText,
-    cancelText,
-    children,
-    hideTitleBar,
-    hideBarLine,
-    hideFooter
-  } = props;
+  let propsToggle = props.toggle,
+    confirmEnable = props.confirmEnable,
+    title = props.title,
+    id = props.id,
+    modelId = props.modelId,
+    className = props.className,
+    onCancel = props.onCancel,
+    onConfirm = props.onConfirm,
+    onClosed = props.onClosed,
+    confirmText = props.confirmText,
+    cancelText = props.cancelText,
+    children = props.children,
+    hideTitleBar = props.hideTitleBar,
+    hideBarLine = props.hideBarLine,
+    hideFooter = props.hideFooter;
   propsToggle = !!propsToggle;
-  const dialogModalContainerId = (0, _react.useMemo)(() => modelId || getDialogModalContainerId(), []);
-  const dialogId = (0, _react.useMemo)(() => id || getDialogId(), []);
-  const [toggle, setToggle] = (0, _react.useState)(propsToggle);
-  const [zIndex, setZIndex] = (0, _react.useState)(null);
-  const [firstRendered, setFirstRendered] = (0, _react.useState)(false);
-  const [startSubmitting, setStartSubmitting] = (0, _react.useState)(false);
+  const _useState = (0, _react.useState)(() => modelId || getDialogModalContainerId()),
+    dialogModalContainerId = _useState[0];
+  const _useState2 = (0, _react.useState)(() => id || getDialogId()),
+    dialogId = _useState2[0];
+  const _useState3 = (0, _react.useState)(propsToggle),
+    toggle = _useState3[0],
+    setToggle = _useState3[1];
+  const _useState4 = (0, _react.useState)(null),
+    zIndex = _useState4[0],
+    setZIndex = _useState4[1];
+  const zIndexRef = (0, _react.useRef)(zIndex);
+  zIndexRef.current = zIndex;
+  const firstRenderedRef = (0, _react.useRef)(false);
+  const onClosedRef = (0, _react.useRef)(onClosed);
+  onClosedRef.current = onClosed;
+  const _useState5 = (0, _react.useState)(false),
+    startSubmitting = _useState5[0],
+    setStartSubmitting = _useState5[1];
   const dialogCancel = (0, _react.useCallback)(() => {
     const resultPromise = Promise.resolve(onCancel && typeof onCancel === 'function' ? onCancel() : true);
     resultPromise.then(result => {
@@ -77,7 +86,7 @@ const Dialog = props => {
         // onClosed && typeof onClosed === 'function' && onClosed();
       }
     });
-  }, [onCancel, onClosed]);
+  }, [onCancel]);
   const dialogConfirm = (0, _react.useCallback)(() => {
     if (!startSubmitting) {
       setStartSubmitting(true);
@@ -90,27 +99,24 @@ const Dialog = props => {
         setStartSubmitting(false);
       });
     }
-  }, [onConfirm, onClosed, startSubmitting]);
+  }, [onConfirm, startSubmitting]);
   (0, _react.useEffect)(() => {
     setToggle(propsToggle);
   }, [propsToggle]);
   (0, _react.useEffect)(() => {
-    if (!zIndex && toggle) {
+    if (!zIndexRef.current && toggle) {
       setZIndex(_modal.default.makeZIndex(dialogModalContainerId));
     } else if (!toggle) {
       _modal.default.clearIndex(dialogModalContainerId);
       setZIndex(null);
     }
-  }, [toggle]);
-  (0, _react.useEffect)(function () {
-    setFirstRendered(true);
-  }, []);
+  }, [dialogModalContainerId, toggle]);
   (0, _react.useEffect)(() => {
-    if (firstRendered && !toggle) {
-      // debugger
-      console.log('Trigger Closed');
-      onClosed && typeof onClosed === 'function' && onClosed();
+    if (firstRenderedRef.current && !toggle) {
+      const currentOnClosed = onClosedRef.current;
+      currentOnClosed && typeof currentOnClosed === 'function' && currentOnClosed();
     }
+    firstRenderedRef.current = true;
   }, [toggle]);
   const modelContainer = /*#__PURE__*/_react.default.createElement("div", {
     id: dialogModalContainerId,
@@ -157,7 +163,9 @@ const Dialog = props => {
 };
 Dialog.propTypes = propTypes;
 const useDialog = function (props) {
-  let [toggle, setToggle] = (0, _react.useState)(props.toggle);
+  let _useState6 = (0, _react.useState)(props.toggle),
+    toggle = _useState6[0],
+    setToggle = _useState6[1];
   let open = function () {
     setToggle(true);
   };
@@ -179,15 +187,15 @@ const useConfirmDialog = function (props) {
   if (props === void 0) {
     props = {};
   }
-  const [confirmData, setConfirmData] = (0, _react.useState)(props);
-  const {
-    title,
-    message,
-    cancelText,
-    confirmText,
-    icon,
-    iconClassName
-  } = confirmData;
+  const _useState7 = (0, _react.useState)(props),
+    confirmData = _useState7[0],
+    setConfirmData = _useState7[1];
+  const title = confirmData.title,
+    message = confirmData.message,
+    cancelText = confirmData.cancelText,
+    confirmText = confirmData.confirmText,
+    icon = confirmData.icon,
+    iconClassName = confirmData.iconClassName;
   let renderContent = confirmData.render || function () {
     let iconName = iconClassName || 'cuicon-Warning32';
     return /*#__PURE__*/_react.default.createElement("div", {
@@ -195,20 +203,23 @@ const useConfirmDialog = function (props) {
     }, title && /*#__PURE__*/_react.default.createElement("div", {
       className: "xhm-confirm-dialog-title"
     }, icon ? icon : /*#__PURE__*/_react.default.createElement("span", {
-      className: `info-icon iconfont ${iconName}`
+      className: "info-icon iconfont " + iconName
     }), title), message && /*#__PURE__*/_react.default.createElement("div", {
       className: "xhm-confirm-dialog-message"
     }, message));
   };
-  const [open, close, confirmDialog] = useDialog(_objectSpread(_objectSpread({
-    cancelText,
-    confirmText,
-    hideTitleBar: true,
-    hideBarLine: true,
-    className: 'xhm-confirm-dialog'
-  }, confirmData), {}, {
-    render: renderContent
-  }));
+  const _useDialog = useDialog(_objectSpread(_objectSpread({
+      cancelText,
+      confirmText,
+      hideTitleBar: true,
+      hideBarLine: true,
+      className: 'xhm-confirm-dialog'
+    }, confirmData), {}, {
+      render: renderContent
+    })),
+    open = _useDialog[0],
+    close = _useDialog[1],
+    confirmDialog = _useDialog[2];
   const confirmOpen = function (data) {
     data && setConfirmData(data);
     return open();
@@ -223,14 +234,13 @@ Dialog.confirm = function (props) {
   let newNode = document.createElement('DIV');
   document.body.appendChild(newNode);
   const promiseCallbackMap = {};
-  const {
-    title,
-    message,
-    cancelText,
-    confirmText,
-    icon,
-    iconClassName
-  } = props;
+  const _props = props,
+    title = _props.title,
+    message = _props.message,
+    cancelText = _props.cancelText,
+    confirmText = _props.confirmText,
+    icon = _props.icon,
+    iconClassName = _props.iconClassName;
   const confirmProps = _objectSpread(_objectSpread({}, props), {}, {
     title,
     message,
@@ -256,7 +266,7 @@ Dialog.confirm = function (props) {
   }, title && /*#__PURE__*/_react.default.createElement("div", {
     className: "xhm-confirm-dialog-title"
   }, icon ? icon : /*#__PURE__*/_react.default.createElement("span", {
-    className: `info-icon iconfont ${iconName}`
+    className: "info-icon iconfont " + iconName
   }), title), message && /*#__PURE__*/_react.default.createElement("div", {
     className: "xhm-confirm-dialog-message"
   }, message));

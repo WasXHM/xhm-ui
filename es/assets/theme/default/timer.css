@@ -1,12 +1,15 @@
 .xhm-timer.column_count_1 {
   width: 108px;
-  min-width: 100%; }
+  min-width: 100%;
+}
 
 .xhm-timer.column_count_2 {
-  width: 216px; }
+  width: 216px;
+}
 
 .xhm-timer.column_count_3 {
-  width: 324px; }
+  width: 324px;
+}
 
 .xhm-timer {
   width: 100%;
@@ -18,41 +21,52 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between; }
-  .xhm-timer .xhm-timer-column,
-  .xhm-timer .xhm-timer-column-hour,
-  .xhm-timer .xhm-timer-column-minite,
-  .xhm-timer .xhm-timer-column-second {
-    font-size: 12px;
-    flex: 1;
-    height: 100%;
-    display: inline-block;
-    vertical-align: middle;
-    overflow: auto; }
-  .xhm-timer .xhm-timer-column-minite {
-    width: 33%;
-    border-right: 1px solid #e0e0e0;
-    border-left: 1px solid #e0e0e0; }
-  .xhm-timer .xhm-time-row {
-    width: 100%;
-    line-height: 24px;
-    text-align: center;
-    cursor: default; }
-  .xhm-timer .xhm-timer-column::-webkit-scrollbar {
-    width: 2px;
-    height: 2px; }
-  .xhm-timer .xhm-timer-column::-webkit-scrollbar-thumb {
-    background: #ccc; }
-  .xhm-timer .xhm-timer-column::-webkit-scrollbar-corner {
-    background: transparent; }
-  .xhm-timer .xhm-timer-column::-webkit-scrollbar-track {
-    background: transparent;
-    border-radius: 2px; }
-  .xhm-timer .xhm-time-row:hover {
-    background: rgba(23, 144, 228, 0.06);
-    color: #1790e4; }
-  .xhm-timer .xhm-time-row.selected {
-    background: #1790e4;
-    color: #fff; }
-  .xhm-timer .xhm-time-row.disabled {
-    opacity: 0.6; }
+  justify-content: space-between;
+}
+.xhm-timer .xhm-timer-column,
+.xhm-timer .xhm-timer-column-hour,
+.xhm-timer .xhm-timer-column-minite,
+.xhm-timer .xhm-timer-column-second {
+  font-size: 12px;
+  flex: 1;
+  height: 100%;
+  display: inline-block;
+  vertical-align: middle;
+  overflow: auto;
+}
+.xhm-timer .xhm-timer-column-minite {
+  width: 33%;
+  border-right: 1px solid #e0e0e0;
+  border-left: 1px solid #e0e0e0;
+}
+.xhm-timer .xhm-time-row {
+  width: 100%;
+  line-height: 24px;
+  text-align: center;
+  cursor: default;
+}
+.xhm-timer .xhm-timer-column::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+.xhm-timer .xhm-timer-column::-webkit-scrollbar-thumb {
+  background: #ccc;
+}
+.xhm-timer .xhm-timer-column::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.xhm-timer .xhm-timer-column::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 2px;
+}
+.xhm-timer .xhm-time-row:hover {
+  background: rgba(23, 144, 228, 0.06);
+  color: rgb(23, 144, 228);
+}
+.xhm-timer .xhm-time-row.selected {
+  background: rgb(23, 144, 228);
+  color: #fff;
+}
+.xhm-timer .xhm-time-row.disabled {
+  opacity: 0.6;
+}

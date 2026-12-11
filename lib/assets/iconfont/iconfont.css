@@ -1,10 +1,7 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4736855 */
-  src: url('iconfont.woff2?t=1730881862058') format('woff2'),
-       url('iconfont.woff?t=1730881862058') format('woff'),
-       url('iconfont.ttf?t=1730881862058') format('truetype');
+  src: url("iconfont.woff2?t=1730881862058") format("woff2"), url("iconfont.woff?t=1730881862058") format("woff"), url("iconfont.ttf?t=1730881862058") format("truetype");
 }
-
 .iconfont {
   font-family: "iconfont" !important;
   font-size: 16px;
@@ -236,4 +233,3 @@
 .cuicon-openLink:before {
   content: "\e65c";
 }
-

@@ -165,8 +165,8 @@ class DatePicker extends Component {
   render() {
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        "xhm-date-picker": true,
-        "disabled": this.props.disabled
+        'xhm-date-picker': true,
+        'disabled': this.props.disabled
       }),
       style: this.state.style
     }, /*#__PURE__*/React.createElement(DropDown, {

@@ -5,24 +5,43 @@
   font-size: 0;
   width: 100%;
   // min-width: 1000px;
-  overflow-x: auto;
+  // Body is the single horizontal scroll owner; the header mirrors scrollLeft.
+  overflow-x: hidden;
   // max-height: 600px;
   overflow-y: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
 
+  .xhm-table-rows-container {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
   .xhm-table-header-container {
     display: block;
     overflow-x: hidden;
-    width: 100%;
     flex: none;
+    max-width: 100%;
+    box-sizing: border-box;
     border-bottom: 1px solid #EFEFEF;
   }
 
   .xhm-table-body {
-    flex: 1;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow-x: auto;
     overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .xhm-table-body-content {
+    min-height: 100%;
   }
 
   .xhm-table-row {

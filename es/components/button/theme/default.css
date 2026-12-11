@@ -1,9 +1,10 @@
 .xhm-btn {
-  display: inline-block;
+  display: inline-flex;
   min-width: 64px;
-  padding: 0 8px;
-  height: 28px;
-  line-height: 28px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
   font-size: 13px;
   border-radius: 2px;
   border: 1px solid #d9d9d9;
@@ -14,81 +15,106 @@
   margin: 0 4px;
   box-sizing: content-box;
   font-size: 0;
-  vertical-align: middle; }
-  .xhm-btn .xhm-btn-left-icon {
-    display: inline-block;
-    vertical-align: middle;
-    line-height: 16px;
-    height: 16px;
-    margin-right: 4px; }
-  .xhm-btn .cuicon-loading,
-  .xhm-btn .cuicon-loadingOuter {
-    display: inline-block;
-    vertical-align: middle;
-    animation: rotate 1.5s ease-in infinite;
-    line-height: 16px;
-    height: 16px;
-    margin-right: 4px; }
-  .xhm-btn .label {
-    display: inline-block;
-    font-size: 12px;
-    vertical-align: middle; }
+  vertical-align: middle;
+}
+.xhm-btn .xhm-btn-left-icon {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 16px;
+  height: 16px;
+  margin-right: 4px;
+}
+.xhm-btn .cuicon-loading,
+.xhm-btn .cuicon-loadingOuter {
+  display: inline-block;
+  vertical-align: middle;
+  animation: rotate 1.5s ease-in infinite;
+  line-height: 16px;
+  height: 16px;
+  margin-right: 4px;
+}
+.xhm-btn .label {
+  display: inline-block;
+  font-size: 12px;
+  vertical-align: middle;
+}
 
 .xhm-btn.size-tiny {
   min-width: 50px;
-  height: 20px;
-  line-height: 20px;
-  margin: 0 4px; }
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  padding: 1px 4px;
+}
+
+.xhm-btn.size-tiny .label {
+  font-size: 10px;
+}
 
 .xhm-btn.size-large {
   min-width: 100px;
   font-size: 15px;
   height: 36px;
   line-height: 36px;
-  margin: 0 4px; }
+  margin: 0 4px;
+}
 
 .xhm-btn:not(.type-primary):not(.disabled):hover {
-  color: #1790e4;
-  opacity: 0.9; }
+  color: rgb(23, 144, 228);
+  opacity: 0.9;
+}
 
 .xhm-btn:not(.type-text):not(.disabled):not(.loading):hover {
-  border-color: #1790e4;
-  opacity: .9; }
+  border-color: rgb(23, 144, 228);
+  opacity: 0.9;
+}
 
 .xhm-btn.type-primary {
   color: #fff;
-  background: #1790e4;
-  border-color: transparent; }
+  background: rgb(23, 144, 228);
+  border-color: transparent;
+}
 
 .xhm-btn.type-cancel {
-  border-color: transparent; }
+  border-color: transparent;
+}
 
 .xhm-btn.type-text {
   border-color: transparent;
-  color: #1790e4; }
+  color: rgb(23, 144, 228);
+}
 
 .xhm-btn.type-text:hover {
-  color: #1790e4;
-  opacity: .9; }
+  color: rgb(23, 144, 228);
+  opacity: 0.9;
+}
 
 .xhm-btn.type-primary:not(.disabled):hover {
-  background: #1790e4;
-  opacity: .9; }
+  background: rgb(23, 144, 228);
+  opacity: 0.9;
+}
 
 .xhm-btn.disabled {
   cursor: not-allowed;
-  opacity: 0.3; }
-  .xhm-btn.disabled:hover {
-    opacity: 0.3; }
+  opacity: 0.3;
+}
+.xhm-btn.disabled:hover {
+  opacity: 0.3;
+}
 
 .xhm-btn.loading {
-  cursor: not-allowed; }
+  cursor: not-allowed;
+}
 
 @keyframes rotate {
   0% {
-    transform: rotateZ(0deg); }
+    transform: rotateZ(0deg);
+  }
   100% {
-    transform: rotateZ(360deg); } }
-
+    transform: rotateZ(360deg);
+  }
+}
 .ant-layout .xhm-btn {
-  box-sizing: content-box; }
+  box-sizing: content-box;
+}

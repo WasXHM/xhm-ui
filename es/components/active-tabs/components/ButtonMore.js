@@ -1,5 +1,5 @@
 import _extends from "@babel/runtime/helpers/esm/extends";
-import _objectWithoutProperties from "@babel/runtime/helpers/esm/objectWithoutProperties";
+import _objectWithoutPropertiesLoose from "@babel/runtime/helpers/esm/objectWithoutPropertiesLoose";
 const _excluded = ["onSelect"];
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
@@ -16,10 +16,8 @@ function stopPropagation(e) {
   e.nativeEvent.stopImmediatePropagation();
 }
 const DropdownOverlay = _ref => {
-  let {
-    options,
-    onSelect
-  } = _ref;
+  let options = _ref.options,
+    onSelect = _ref.onSelect;
   return /*#__PURE__*/React.createElement("div", {
     className: "active-tabs-dropdown button-more-dropdown"
   }, /*#__PURE__*/React.createElement("ul", {
@@ -36,11 +34,11 @@ const DropdownOverlay = _ref => {
 };
 export default function ButtonMore(_ref2) {
   var _props$options;
-  let {
-      onSelect
-    } = _ref2,
-    props = _objectWithoutProperties(_ref2, _excluded);
-  const [visible, setVisible] = useState(false);
+  let onSelect = _ref2.onSelect,
+    props = _objectWithoutPropertiesLoose(_ref2, _excluded);
+  const _useState = useState(false),
+    visible = _useState[0],
+    setVisible = _useState[1];
   const count = (_props$options = props.options) === null || _props$options === void 0 ? void 0 : _props$options.length;
   const handleSelect = function (e) {
     stopPropagation(e);

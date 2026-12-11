@@ -1,26 +1,31 @@
 .xhm-date-picker {
   display: inline-block;
-  position: relative; }
-  .xhm-date-picker .xhm-date-picker-drop-panel {
-    position: absolute;
-    display: none;
-    top: 100%;
-    left: 0;
-    min-width: 100%;
-    z-index: 10; }
-  .xhm-date-picker .xhm-date-picker-drop-panel.visible {
-    display: block; }
+  position: relative;
+}
+.xhm-date-picker .xhm-date-picker-drop-panel {
+  position: absolute;
+  display: none;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  z-index: 10;
+}
+.xhm-date-picker .xhm-date-picker-drop-panel.visible {
+  display: block;
+}
 
 .xhm-date-picker.disabled {
-  opacity: 0.6; }
+  opacity: 0.6;
+}
 
 .xhm-date-picker .xhm-form-input-wrap {
-  padding-right: 24px; }
-  .xhm-date-picker .xhm-form-input-wrap .xhm-date-picker-input {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap; }
-
+  padding-right: 24px;
+}
+.xhm-date-picker .xhm-form-input-wrap .xhm-date-picker-input {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .xhm-date-picker .date-icon,
 .xhm-date-picker .time-icon {
   position: absolute;
@@ -30,129 +35,152 @@
   right: 8px;
   top: 50%;
   margin-top: -7px;
-  color: #919da3; }
+  color: #919da3;
+}
 
 .xhm-time-picker .xhm-timer {
-  box-shadow: none; }
-
+  box-shadow: none;
+}
 .xhm-time-picker .xhm-timer-wrap {
-  box-shadow: 0px 0px 5px 0px #c5cfd8; }
-
+  box-shadow: 0px 0px 5px 0px #c5cfd8;
+}
 .xhm-time-picker .xhm-time-picker-footer {
   padding: 7px;
   border-top: 1px solid #e0e0e0;
   position: relative;
   text-align: right;
-  background: #fff; }
-
+  background: #fff;
+}
 .xhm-time-picker .xhm-time-now-btn {
-  color: #1790e4;
+  color: rgb(23, 144, 228);
   cursor: default;
   font-size: 12px;
   padding: 3px 12px;
   position: absolute;
   left: 7px;
-  display: inline-block; }
-
+  display: inline-block;
+}
 .xhm-time-picker .xhm-time-submit-btn {
-  background: #1790e4;
+  background: rgb(23, 144, 228);
   cursor: default;
   color: #fff;
   font-size: 12px;
   padding: 3px 12px;
   border-radius: 2px;
   text-align: center;
-  display: inline-block; }
-
+  display: inline-block;
+}
 .xhm-time-picker .xhm-time-submit-btn.disabled {
   color: #e2e6e9;
   background: #edf0f4;
   border: 1px solid #e2e6e9;
   padding: 2px 11px;
-  cursor: default; }
+  cursor: default;
+}
 
 .xhm-date-picker-drop-panel.visible {
-  box-shadow: 0px 0px 5px 0px #c5cfd8; }
+  box-shadow: 0px 0px 5px 0px #c5cfd8;
+}
 
 .xhm-datetime-picker-drops-container.time-column-count-3 {
-  padding-right: 248px; }
-  .xhm-datetime-picker-drops-container.time-column-count-3 .xhm-timer.column_count_3 {
-    width: 248px; }
+  padding-right: 248px;
+}
+.xhm-datetime-picker-drops-container.time-column-count-3 .xhm-timer.column_count_3 {
+  width: 248px;
+}
 
 .xhm-datetime-picker-drops-container.time-column-count-2 {
-  padding-right: 166px; }
-  .xhm-datetime-picker-drops-container.time-column-count-2 .xhm-timer.column_count_2 {
-    width: 166px; }
+  padding-right: 166px;
+}
+.xhm-datetime-picker-drops-container.time-column-count-2 .xhm-timer.column_count_2 {
+  width: 166px;
+}
 
 .xhm-datetime-picker-drops-container.time-column-count-1 {
-  padding-right: 83px; }
-  .xhm-datetime-picker-drops-container.time-column-count-1 .xhm-timer.column_count_1 {
-    width: 83px; }
+  padding-right: 83px;
+}
+.xhm-datetime-picker-drops-container.time-column-count-1 .xhm-timer.column_count_1 {
+  width: 83px;
+}
 
+.xhm-datetime-picker-drops-container .xhm-timer {
+  box-shadow: none;
+}
+.xhm-datetime-picker-drops-container .xhm-calendar {
+  box-shadow: none;
+}
 .xhm-datetime-picker-drops-container {
   position: relative;
-  padding-right: 248px; }
-  .xhm-datetime-picker-drops-container .xhm-timer {
-    box-shadow: none; }
-  .xhm-datetime-picker-drops-container .xhm-calendar {
-    box-shadow: none; }
-  .xhm-datetime-picker-drops-container .xhm-timer {
-    position: absolute;
-    right: -1px;
-    top: 0;
-    width: 248px;
-    height: 100%;
-    border-left: 1px solid #e0e0e0;
-    min-height: 200px; }
-  .xhm-datetime-picker-drops-container .xhm-timer.column_count_3 {
-    width: 248px; }
+  padding-right: 248px;
+}
+.xhm-datetime-picker-drops-container .xhm-timer {
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 248px;
+  height: 100%;
+  border-left: 1px solid #e0e0e0;
+  min-height: 200px;
+}
+.xhm-datetime-picker-drops-container .xhm-timer.column_count_3 {
+  width: 248px;
+}
 
 .xhm-datetime-picker-drops-footer {
   border-top: 1px solid #e0e0e0;
   padding: 7px;
   position: relative;
   text-align: right;
-  background: #fff; }
-  .xhm-datetime-picker-drops-footer .xhm-datetime-now-btn {
-    color: #1790e4;
-    cursor: default;
-    font-size: 12px;
-    padding: 3px 12px;
-    position: absolute;
-    left: 7px;
-    display: inline-block; }
-  .xhm-datetime-picker-drops-footer .xhm-datetime-submit-btn {
-    background: #1790e4;
-    cursor: default;
-    color: #fff;
-    font-size: 12px;
-    padding: 3px 12px;
-    border-radius: 2px;
-    text-align: center;
-    display: inline-block; }
-  .xhm-datetime-picker-drops-footer .xhm-datetime-submit-btn.disabled {
-    color: #e2e6e9;
-    background: #edf0f4;
-    border: 1px solid #e2e6e9;
-    padding: 2px 11px;
-    cursor: default; }
+  background: #fff;
+}
+.xhm-datetime-picker-drops-footer .xhm-datetime-now-btn {
+  color: rgb(23, 144, 228);
+  cursor: default;
+  font-size: 12px;
+  padding: 3px 12px;
+  position: absolute;
+  left: 7px;
+  display: inline-block;
+}
+.xhm-datetime-picker-drops-footer .xhm-datetime-submit-btn {
+  background: rgb(23, 144, 228);
+  cursor: default;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 12px;
+  border-radius: 2px;
+  text-align: center;
+  display: inline-block;
+}
+.xhm-datetime-picker-drops-footer .xhm-datetime-submit-btn.disabled {
+  color: #e2e6e9;
+  background: #edf0f4;
+  border: 1px solid #e2e6e9;
+  padding: 2px 11px;
+  cursor: default;
+}
 
 .xhm-daterange-picker .xhm-form-input-wrap {
-  padding-right: 24px; }
-  .xhm-daterange-picker .xhm-form-input-wrap .split-flag {
-    font-size: 12px;
-    padding: 0 10px; }
-  .xhm-daterange-picker .xhm-form-input-wrap input {
-    width: calc(50% - 16px);
-    display: inline-block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap; }
+  padding-right: 24px;
+}
+.xhm-daterange-picker .xhm-form-input-wrap .split-flag {
+  font-size: 12px;
+  padding: 0 10px;
+}
+.xhm-daterange-picker .xhm-form-input-wrap input {
+  width: calc(50% - 16px);
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .xhm-date-picker-drop-panel .xhm-date-range {
   box-shadow: none;
-  border-bottom: 1px solid #e0e0e0; }
+  border-bottom: 1px solid #e0e0e0;
+}
 
 .xhm-daterange-picker-footer {
   padding: 6px 8px;
-  padding-left: 0; }
+  padding-left: 0;
+}

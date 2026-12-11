@@ -17,7 +17,9 @@ const propTypes = {
   value: PropTypes.string,
   mode: PropTypes.string,
   // 'HH:mm:ss', 'HH:mm', 'mm:ss'
-  onChange: PropTypes.func
+  onChange: PropTypes.func,
+  max: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  min: PropTypes.oneOfType([PropTypes.string, PropTypes.object])
 };
 
 // *******************
@@ -121,7 +123,7 @@ class Timer extends Component {
     }
     if (this.state.min) {
       let minHour = this.state.min.format('HH');
-      if (parseInt(minHour) == parseInt(this.state.hour)) {
+      if (parseInt(minHour) === parseInt(this.state.hour)) {
         let minMinite = this.state.min.format('mm');
         if (parseInt(minMinite) > parseInt(num)) {
           return true;
@@ -131,7 +133,7 @@ class Timer extends Component {
     if (this.state.max) {
       let maxHour = this.state.max.format('HH');
       let maxMinite = this.state.max.format('mm');
-      if (parseInt(maxHour) == parseInt(this.state.hour)) {
+      if (parseInt(maxHour) === parseInt(this.state.hour)) {
         if (parseInt(maxMinite) < parseInt(num)) {
           return true;
         }
@@ -145,7 +147,7 @@ class Timer extends Component {
     }
     if (this.state.min) {
       let minMinite = this.state.min.format('mm');
-      if (parseInt(minMinite) == parseInt(this.state.minite)) {
+      if (parseInt(minMinite) === parseInt(this.state.minite)) {
         let minSecond = this.state.min.format('ss');
         if (parseInt(minSecond) > parseInt(num)) {
           return true;
@@ -154,7 +156,7 @@ class Timer extends Component {
     }
     if (this.state.max) {
       let maxMinite = this.state.max.format('mm');
-      if (parseInt(maxMinite) == parseInt(this.state.minite)) {
+      if (parseInt(maxMinite) === parseInt(this.state.minite)) {
         let maxSecond = this.state.max.format('ss');
         if (parseInt(maxSecond) < parseInt(num)) {
           return true;
@@ -192,7 +194,7 @@ class Timer extends Component {
   }
   render() {
     return /*#__PURE__*/React.createElement("div", {
-      className: "xhm-timer " + "column_count_" + this.state.columnCount
+      className: 'xhm-timer ' + 'column_count_' + this.state.columnCount
     }, this.state.showHour && /*#__PURE__*/React.createElement("div", {
       className: "xhm-timer-column xhm-timer-column-hour"
     }, this.generateHouerScroller()), this.state.showMinite && /*#__PURE__*/React.createElement("div", {

@@ -143,7 +143,7 @@ export class DropDownPortal extends Component {
       this.dimmerContainer.style['z-index'] = null;
       let portalContainer = this.dimmerContainer.getElementsByClassName(PORTAL_CONTAINER_CLASS)[0];
       portalContainer && (portalContainer.style.opacity = 0);
-      portalContainer && (portalContainer.style.transition = ``);
+      portalContainer && (portalContainer.style.transition = "");
     }
   }
   adjustArrowElements(portalContainer, bottomMode) {
@@ -223,7 +223,7 @@ export class DropDownPortal extends Component {
       }
     }
     this.props.withDimmer === false && (this.dimmerContainer.style.height = '1px');
-    portalContainer.style.transition = `opacity 293ms`;
+    portalContainer.style.transition = "opacity 293ms";
     portalContainer.style.opacity = 1;
 
     // setTimeout(function () {

@@ -2,49 +2,60 @@
   display: flex;
   align-items: flex-start;
   font-size: 12px;
-  border: 1px solid #e0e0e0; }
-  .xhm-transfer-box .xhm-transfer-split {
-    height: 100%;
-    width: 1px;
-    background: #E0E0E0; }
-  .xhm-transfer-box .xhm-transfer-left, .xhm-transfer-box .xhm-transfer-right {
-    flex: 1;
-    display: flex;
-    overflow-y: hidden;
-    overflow-x: hidden;
-    flex-direction: column;
-    height: 100%; }
-    .xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden; }
-      .xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item {
-        padding: 4px 12px;
-        padding-right: 20px;
-        position: relative;
-        cursor: default; }
-        .xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item .operator-icon, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item .operator-icon {
-          display: none;
-          cursor: pointer;
-          font-size: 14px;
-          height: 14px;
-          line-height: 14px;
-          position: absolute;
-          right: 10px;
-          top: 50%;
-          margin-top: -7px; }
-      .xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item.disabled, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item.disabled {
-        opacity: 0.6; }
-      .xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item:not(.disabled):hover .operator-icon, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item:not(.disabled):hover .operator-icon {
-        display: block; }
-  .xhm-transfer-box .xhm-transfer-options-container::-webkit-scrollbar {
-    width: 2px; }
+  border: 1px solid #e0e0e0;
+}
+.xhm-transfer-box .xhm-transfer-split {
+  height: 100%;
+  width: 1px;
+  background: #E0E0E0;
+}
+.xhm-transfer-box .xhm-transfer-left, .xhm-transfer-box .xhm-transfer-right {
+  flex: 1;
+  display: flex;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  flex-direction: column;
+  height: 100%;
+}
+.xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item {
+  padding: 4px 12px;
+  padding-right: 20px;
+  position: relative;
+  cursor: default;
+}
+.xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item .operator-icon, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item .operator-icon {
+  display: none;
+  cursor: pointer;
+  font-size: 14px;
+  height: 14px;
+  line-height: 14px;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  margin-top: -7px;
+}
+.xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item.disabled, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item.disabled {
+  opacity: 0.6;
+}
+.xhm-transfer-box .xhm-transfer-left .xhm-transfer-options-container .option-item:not(.disabled):hover .operator-icon, .xhm-transfer-box .xhm-transfer-right .xhm-transfer-options-container .option-item:not(.disabled):hover .operator-icon {
+  display: block;
+}
+.xhm-transfer-box .xhm-transfer-options-container::-webkit-scrollbar {
+  width: 2px;
+}
 
 .xhm-transfer-box {
-  height: 200px; }
+  height: 200px;
+}
 
 .xhm-transfer-box .xhm-transfer-left .option-item, .xhm-transfer-box .xhm-transfer-right .option-item {
   padding-right: 20px;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis; }
+  text-overflow: ellipsis;
+}

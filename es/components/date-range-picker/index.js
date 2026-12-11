@@ -51,10 +51,11 @@ class DateRangePicker extends DatePicker {
         newState.endDate = newState.endValueVailded ? endDateStr : null;
         this.setState(newState);
       }
-      const {
-        scrollWidth = 0,
-        offsetWidth = 0
-      } = this.state.startDateRef.current || {};
+      const _ref = this.state.startDateRef.current || {},
+        _ref$scrollWidth = _ref.scrollWidth,
+        scrollWidth = _ref$scrollWidth === void 0 ? 0 : _ref$scrollWidth,
+        _ref$offsetWidth = _ref.offsetWidth,
+        offsetWidth = _ref$offsetWidth === void 0 ? 0 : _ref$offsetWidth;
       this.setState({
         showToolTip: scrollWidth > offsetWidth
       });
@@ -71,10 +72,11 @@ class DateRangePicker extends DatePicker {
   }
   componentDidMount() {
     DatePicker.prototype.componentDidMount.call(this);
-    const {
-      scrollWidth = 0,
-      offsetWidth = 0
-    } = this.state.startDateRef.current || {};
+    const _ref2 = this.state.startDateRef.current || {},
+      _ref2$scrollWidth = _ref2.scrollWidth,
+      scrollWidth = _ref2$scrollWidth === void 0 ? 0 : _ref2$scrollWidth,
+      _ref2$offsetWidth = _ref2.offsetWidth,
+      offsetWidth = _ref2$offsetWidth === void 0 ? 0 : _ref2$offsetWidth;
     this.setState({
       showToolTip: scrollWidth > offsetWidth
     });
@@ -184,9 +186,9 @@ class DateRangePicker extends DatePicker {
   render() {
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        "xhm-date-picker": true,
-        "xhm-daterange-picker": true,
-        "disabled": this.state.disabled
+        'xhm-date-picker': true,
+        'xhm-daterange-picker': true,
+        'disabled': this.state.disabled
       }),
       onClick: this.inputClick,
       style: this.state.style
@@ -285,7 +287,7 @@ export class DateRangePickerWithHoldPanel extends DateRangePicker {
     }), /*#__PURE__*/React.createElement("span", {
       className: "iconfont cuicon-calendar date-icon"
     })), this.state.endDateStr && this.state.showToolTip && /*#__PURE__*/React.createElement(Tooltip, null, /*#__PURE__*/React.createElement("div", null, this.state.startDateStr, " ~ ", this.state.endDateStr))), /*#__PURE__*/React.createElement("div", {
-      className: 'xhm-date-range-picker-drop-panel xhm-date-picker-drop-panel popup-container visible'
+      className: "xhm-date-range-picker-drop-panel xhm-date-picker-drop-panel popup-container visible"
     }, /*#__PURE__*/React.createElement(CalendarGroup, {
       value: [this.state.startDate || '', this.state.endDate || ''],
       onChange: this.selectDate

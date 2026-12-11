@@ -11,8 +11,7 @@ var _ButtonClose = _interopRequireDefault(require("./components/ButtonClose"));
 var _ButtonMore = _interopRequireDefault(require("./components/ButtonMore"));
 var _constant = require("./constant");
 var _utils2 = require("./utils");
-function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function (e) { return e ? t : r; })(e); }
-function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
 const tabItemStyle = {
   width: _constant.TAB_WIDTH
 };
@@ -49,29 +48,36 @@ const statusIconMap = {
 };
 function ActiveTabs(_ref) {
   var _tabs$fold;
-  let {
-    children,
-    keepAlive = true,
-    active,
-    onAdd,
-    onClose,
-    onClick,
-    closeActions
-  } = _ref;
+  let children = _ref.children,
+    _ref$keepAlive = _ref.keepAlive,
+    keepAlive = _ref$keepAlive === void 0 ? true : _ref$keepAlive,
+    active = _ref.active,
+    onAdd = _ref.onAdd,
+    onClose = _ref.onClose,
+    onClick = _ref.onClick,
+    closeActions = _ref.closeActions;
   const navWrapperRef = (0, _react.useRef)(null);
-  const [activeId, setActiveId] = (0, _react.useState)(active);
+  const _useState = (0, _react.useState)(active),
+    activeId = _useState[0],
+    setActiveId = _useState[1];
   // 记录所有的 tabs
-  const [allTabs, setAllTabs] = (0, _react.useState)([]);
+  const _useState2 = (0, _react.useState)([]),
+    allTabs = _useState2[0],
+    setAllTabs = _useState2[1];
   // 区分选项卡是否需要折叠
-  const [tabs, setTabs] = (0, _react.useState)({
-    show: allTabs,
-    fold: []
-  });
+  const _useState3 = (0, _react.useState)({
+      show: allTabs,
+      fold: []
+    }),
+    tabs = _useState3[0],
+    setTabs = _useState3[1];
   // 下划线样式
-  const [underlineStyle, setUnderlineStyle] = (0, _react.useState)({
-    width: 0,
-    left: 0
-  });
+  const _useState4 = (0, _react.useState)({
+      width: 0,
+      left: 0
+    }),
+    underlineStyle = _useState4[0],
+    setUnderlineStyle = _useState4[1];
 
   // 组件加载后，获取 active tab，并设置下划线样式
   const initUnderLine = function (newActiveId, list) {
@@ -85,7 +91,7 @@ function ActiveTabs(_ref) {
       let activeIndex = 0;
       for (let i = 0; i < list.show.length; i++) {
         const item = list.show[i];
-        if (`${item.tabId}` === `${newActiveId}`) {
+        if ("" + item.tabId === "" + newActiveId) {
           activeIndex = i;
           break;
         }
@@ -110,7 +116,7 @@ function ActiveTabs(_ref) {
     const tempList = [];
     // 如果 active tab 处于 fold，则提到最前面
     list.forEach((x, i) => {
-      const funcName = `${x.tabId}` === `${newActiveId}` && i >= max ? 'unshift' : 'push';
+      const funcName = "" + x.tabId === "" + newActiveId && i >= max ? 'unshift' : 'push';
       tempList[funcName](x);
     });
     const res = {
@@ -201,7 +207,7 @@ function ActiveTabs(_ref) {
       onClose: onClose,
       closeActions: closeActions
     })), StatusIcon && /*#__PURE__*/_react.default.createElement("span", {
-      className: `status ${x.status}`
+      className: "status " + x.status
     }, StatusIcon));
   }), /*#__PURE__*/_react.default.createElement("div", {
     className: "nav-underline",

@@ -3,79 +3,96 @@
   height: 64px;
   line-height: 64px;
   border-bottom: 1px solid #e2e8ed;
-  font-size: 0; }
-  .xhm-steps .xhm-step-wrap,
-  .xhm-steps .xhm-step-arrow {
-    display: inline-block;
-    vertical-align: middle;
-    font-size: 14px; }
-  .xhm-steps .xhm-step {
-    padding: 16px 0;
-    text-align: center;
-    position: relative; }
-  .xhm-steps .xhm-step-arrow {
-    width: 4%;
-    height: 10px;
-    position: relative; }
-  .xhm-steps .xhm-step-arrow::before,
-  .xhm-steps .xhm-step-arrow::after {
-    content: ' ';
-    display: block;
-    position: absolute;
-    top: 50%;
-    margin-top: -20px;
-    left: 50%;
-    margin-left: -5px;
-    border-top-width: 20px;
-    border-bottom-width: 20px;
-    border-left-width: 10px;
-    border-style: solid;
-    border-color: transparent;
-    border-left-color: #d5dde3; }
-  .xhm-steps .xhm-step-arrow::after {
-    border-left-color: #fff;
-    margin-left: -6px; }
-  .xhm-steps .xhm-step-num,
-  .xhm-steps .xhm-step-name {
-    display: inline-block;
-    vertical-align: middle;
-    font-weight: 500;
-    font-family: PingFangSC, PingFangSC-Medium;
-    color: #67717a; }
-  .xhm-steps .xhm-step-name {
-    margin-left: 4px;
-    position: relative; }
-  .xhm-steps .xhm-step-wrap:not(:last-child) .xhm-step-name::after {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-top: 1px solid #e2e8ed;
-    border-right: 1px solid #e2e8ed;
-    transform: rotate(45deg);
-    -webkit-transform: rotate(45deg);
-    margin-left: 10px; }
-  .xhm-steps .xhm-step-num {
-    height: 20px;
-    width: 20px;
-    line-height: 20px;
-    border: 1px solid #e2e8ed;
-    border-radius: 60%;
-    color: #e2e8ed;
-    text-align: center; }
-  .xhm-steps .current .xhm-step-num {
-    background: #66bb6a;
-    border-width: 0;
-    padding: 1px;
-    color: #fff; }
-  .xhm-steps .finished .xhm-step-num {
-    background: #66bb6a;
-    border-width: 0;
-    padding: 1px;
-    color: #fff; }
-  .xhm-steps .behind .xhm-step-num {
-    background: #fff;
-    border-color: #e2e8ed;
-    color: #e2e8ed; }
-  .xhm-steps .behind .xhm-step-name {
-    color: #e2e8ed; }
+  font-size: 0;
+}
+.xhm-steps .xhm-step-wrap,
+.xhm-steps .xhm-step-arrow {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 14px;
+}
+.xhm-steps .xhm-step {
+  padding: 16px 0;
+  text-align: center;
+  position: relative;
+}
+.xhm-steps .xhm-step-arrow {
+  width: 4%;
+  height: 10px;
+  position: relative;
+}
+.xhm-steps .xhm-step-arrow::before,
+.xhm-steps .xhm-step-arrow::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 50%;
+  margin-top: -20px;
+  left: 50%;
+  margin-left: -5px;
+  border-top-width: 20px;
+  border-bottom-width: 20px;
+  border-left-width: 10px;
+  border-style: solid;
+  border-color: transparent;
+  border-left-color: #d5dde3;
+}
+.xhm-steps .xhm-step-arrow::after {
+  border-left-color: #fff;
+  margin-left: -6px;
+}
+.xhm-steps .xhm-step-num,
+.xhm-steps .xhm-step-name {
+  display: inline-block;
+  vertical-align: middle;
+  font-weight: 500;
+  font-family: PingFangSC, PingFangSC-Medium;
+  color: #67717a;
+}
+.xhm-steps .xhm-step-name {
+  margin-left: 4px;
+  position: relative;
+}
+.xhm-steps .xhm-step-wrap:not(:last-child) .xhm-step-name::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid #e2e8ed;
+  border-right: 1px solid #e2e8ed;
+  transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+  margin-left: 10px;
+}
+.xhm-steps .xhm-step-num {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 20px;
+  width: 20px;
+  line-height: 20px;
+  border: 1px solid #e2e8ed;
+  border-radius: 60%;
+  color: #e2e8ed;
+  text-align: center;
+}
+.xhm-steps .current .xhm-step-num {
+  background: #66bb6a;
+  border-width: 0;
+  padding: 1px;
+  color: #fff;
+}
+.xhm-steps .finished .xhm-step-num {
+  background: #66bb6a;
+  border-width: 0;
+  padding: 1px;
+  color: #fff;
+}
+.xhm-steps .behind .xhm-step-num {
+  background: #fff;
+  border-color: #e2e8ed;
+  color: #e2e8ed;
+}
+.xhm-steps .behind .xhm-step-name {
+  color: #e2e8ed;
+}

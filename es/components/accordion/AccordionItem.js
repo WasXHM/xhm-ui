@@ -7,10 +7,8 @@ const propTypes = {
   children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
 };
 function AccordionItem(props) {
-  const {
-    title,
-    children
-  } = props;
+  const title = props.title,
+    children = props.children;
   return /*#__PURE__*/React.createElement("div", {
     className: "xhm-accordion-item"
   }, /*#__PURE__*/React.createElement("div", {

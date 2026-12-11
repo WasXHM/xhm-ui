@@ -4,10 +4,18 @@ import Button from './../button';
 import Tooltip from './../tooltip';
 import Tw from './../translate';
 const ContextMennu = function (props) {
-  let [editName, setEditName] = useState(props.name);
-  let [newName, setNewName] = useState('');
-  let [operation, setOperation] = useState(null);
-  let [errorMsg, setErrorMsg] = useState('');
+  let _useState = useState(props.name),
+    editName = _useState[0],
+    setEditName = _useState[1];
+  let _useState2 = useState(''),
+    newName = _useState2[0],
+    setNewName = _useState2[1];
+  let _useState3 = useState(null),
+    operation = _useState3[0],
+    setOperation = _useState3[1];
+  let _useState4 = useState(''),
+    errorMsg = _useState4[0],
+    setErrorMsg = _useState4[1];
   let clickOperationBtn = function (e, opera) {
     e.stopPropagation();
     setOperation(opera);

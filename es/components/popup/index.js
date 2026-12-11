@@ -3,13 +3,16 @@ import ReactDom from 'react-dom';
 import PropTypes from 'prop-types';
 import { classes, makeRandomID, getPreBrotherNode } from '../../utils';
 const PopupPortalPropTypes = {
+  id: PropTypes.string,
   handler: PropTypes.object,
   onMouseEnter: PropTypes.func,
   onMouseLeave: PropTypes.func,
   visible: PropTypes.bool,
   offset: PropTypes.object,
   children: PropTypes.node.isRequired,
-  className: PropTypes.string
+  className: PropTypes.string,
+  overlayClassName: PropTypes.string,
+  overlayStyle: PropTypes.object
 };
 const EdgeRightOffset = 8; // 边缘偏移量
 
@@ -31,10 +34,11 @@ class PopupPortal extends Component {
     if (this.props.visible) {
       if (domInstance && handlerEle) {
         const handlerRect = handlerEle.getBoundingClientRect();
-        const {
-          top: relativeOffsetTop = 2,
-          left: relativeOffsetLeft = 0
-        } = offset || {};
+        const _ref = offset || {},
+          _ref$top = _ref.top,
+          relativeOffsetTop = _ref$top === void 0 ? 2 : _ref$top,
+          _ref$left = _ref.left,
+          relativeOffsetLeft = _ref$left === void 0 ? 0 : _ref$left;
         // const top = handlerRect.bottom + relativeOffsetTop + 'px';
         // const left = handlerRect.left + relativeOffsetLeft + 'px';
 
@@ -177,6 +181,8 @@ class Popup extends Component {
 const propTypes = {
   panelHold: PropTypes.bool,
   offset: PropTypes.object,
+  overlayClassName: PropTypes.string,
+  overlayStyle: PropTypes.object,
   children: PropTypes.node.isRequired
 };
 Popup.propTypes = propTypes;

@@ -1,3 +1,6 @@
+import _defineProperty from "@babel/runtime/helpers/esm/defineProperty";
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 import React, { Component, useState, useEffect, useMemo } from 'react';
 import ReactDom from 'react-dom';
 import PropTypes from 'prop-types';
@@ -27,9 +30,9 @@ export default class Drawer extends Dialog {
         [this.props.className]: true
       }),
       style: this.props.style
-    }, (this.props.title || buttonPosition == 'top') && /*#__PURE__*/React.createElement("div", {
+    }, (this.props.title || buttonPosition === 'top') && /*#__PURE__*/React.createElement("div", {
       className: "xhm-drawer-header"
-    }, /*#__PURE__*/React.createElement("span", null, this.props.title), buttonPosition == 'top' && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Button, {
+    }, /*#__PURE__*/React.createElement("span", null, this.props.title), buttonPosition === 'top' && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement(Button, {
       onClick: this.dialogCancel
     }, /*#__PURE__*/React.createElement(Tw, null, this.props.cancelText || 'CANCEL')), /*#__PURE__*/React.createElement(Button, {
       onClick: this.dialogConfirm,
@@ -38,7 +41,7 @@ export default class Drawer extends Dialog {
       disabled: this.props.confirmEnable === false
     }, /*#__PURE__*/React.createElement(Tw, null, this.props.confirmText || 'CONFIRM')))), /*#__PURE__*/React.createElement("div", {
       className: "xhm-drawer-content"
-    }, this.props.children), buttonPosition == 'bottom' && /*#__PURE__*/React.createElement("div", {
+    }, this.props.children), buttonPosition === 'bottom' && /*#__PURE__*/React.createElement("div", {
       className: classes({
         'xhm-drawer-footer': true,
         'with-header': this.props.title
@@ -53,6 +56,14 @@ export default class Drawer extends Dialog {
     }, /*#__PURE__*/React.createElement(Tw, null, this.props.confirmText || 'CONFIRM'))));
   }
 }
+Drawer.propTypes = _objectSpread(_objectSpread({}, Dialog.propTypes), {}, {
+  buttonPosition: PropTypes.oneOf(['top', 'bottom']),
+  withDimmer: PropTypes.bool,
+  align: PropTypes.string,
+  style: PropTypes.object,
+  confirmText: PropTypes.string,
+  cancelText: PropTypes.string
+});
 
 //
 // const propTypes = {

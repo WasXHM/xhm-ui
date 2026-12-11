@@ -42,29 +42,36 @@ const statusIconMap = {
 };
 function ActiveTabs(_ref) {
   var _tabs$fold;
-  let {
-    children,
-    keepAlive = true,
-    active,
-    onAdd,
-    onClose,
-    onClick,
-    closeActions
-  } = _ref;
+  let children = _ref.children,
+    _ref$keepAlive = _ref.keepAlive,
+    keepAlive = _ref$keepAlive === void 0 ? true : _ref$keepAlive,
+    active = _ref.active,
+    onAdd = _ref.onAdd,
+    onClose = _ref.onClose,
+    onClick = _ref.onClick,
+    closeActions = _ref.closeActions;
   const navWrapperRef = useRef(null);
-  const [activeId, setActiveId] = useState(active);
+  const _useState = useState(active),
+    activeId = _useState[0],
+    setActiveId = _useState[1];
   // 记录所有的 tabs
-  const [allTabs, setAllTabs] = useState([]);
+  const _useState2 = useState([]),
+    allTabs = _useState2[0],
+    setAllTabs = _useState2[1];
   // 区分选项卡是否需要折叠
-  const [tabs, setTabs] = useState({
-    show: allTabs,
-    fold: []
-  });
+  const _useState3 = useState({
+      show: allTabs,
+      fold: []
+    }),
+    tabs = _useState3[0],
+    setTabs = _useState3[1];
   // 下划线样式
-  const [underlineStyle, setUnderlineStyle] = useState({
-    width: 0,
-    left: 0
-  });
+  const _useState4 = useState({
+      width: 0,
+      left: 0
+    }),
+    underlineStyle = _useState4[0],
+    setUnderlineStyle = _useState4[1];
 
   // 组件加载后，获取 active tab，并设置下划线样式
   const initUnderLine = function (newActiveId, list) {
@@ -78,7 +85,7 @@ function ActiveTabs(_ref) {
       let activeIndex = 0;
       for (let i = 0; i < list.show.length; i++) {
         const item = list.show[i];
-        if (`${item.tabId}` === `${newActiveId}`) {
+        if ("" + item.tabId === "" + newActiveId) {
           activeIndex = i;
           break;
         }
@@ -103,7 +110,7 @@ function ActiveTabs(_ref) {
     const tempList = [];
     // 如果 active tab 处于 fold，则提到最前面
     list.forEach((x, i) => {
-      const funcName = `${x.tabId}` === `${newActiveId}` && i >= max ? 'unshift' : 'push';
+      const funcName = "" + x.tabId === "" + newActiveId && i >= max ? 'unshift' : 'push';
       tempList[funcName](x);
     });
     const res = {
@@ -194,7 +201,7 @@ function ActiveTabs(_ref) {
       onClose: onClose,
       closeActions: closeActions
     })), StatusIcon && /*#__PURE__*/React.createElement("span", {
-      className: `status ${x.status}`
+      className: "status " + x.status
     }, StatusIcon));
   }), /*#__PURE__*/React.createElement("div", {
     className: "nav-underline",

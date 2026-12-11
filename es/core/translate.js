@@ -51,7 +51,7 @@ class Translate extends ObserverService {
     }
     if (params) {
       Object.keys(params).forEach(key => {
-        const reg = new RegExp(`{${key}}`, 'g');
+        const reg = new RegExp("{" + key + "}", 'g');
         text = text.replace(reg, params[key]);
       });
     }

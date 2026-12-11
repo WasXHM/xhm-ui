@@ -70,11 +70,10 @@ class Checkbox extends Component {
   }
   render() {
     let iconClass = '';
-    let {
-      selected,
-      indeterminate,
-      disabled
-    } = this.state;
+    let _this$state = this.state,
+      selected = _this$state.selected,
+      indeterminate = _this$state.indeterminate,
+      disabled = _this$state.disabled;
     if (selected) {
       // 选中 - 可选
       iconClass = 'cuicon-selected';

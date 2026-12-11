@@ -37,6 +37,11 @@ export default class Form extends Component {
     children = cloneExtendNestedChildren(children, childEle => childEle.type == RadioboxGroup || childEle.type == Radiobox || childEle.type == CheckboxGroup || childEle.type == Checkbox || childEle.type == Input || childEle.type == 'input' || childEle.type == SearchInput || childEle.type == SuperSelect || childEle.type == DatePicker || childEle.type == DateTimePicker || childEle.type == DateRangePicker || childEle.type == TimePicker || childEle.type == Button || childEle.props && childEle.props.name, childEle => {
       let childProps = childEle.props || {};
       let name = childProps.name;
+      if (!name && childEle.type == Checkbox) {
+        // Checkbox 在缺失 name 属性的情况下， 可以使用 value 属性代替， 
+        // 在组件功能场景中， Checkbox 的 value 和 name 有一定的一致性。
+        name = childProps.value;
+      }
       if (name) {
         if (childEle.type == RadioboxGroup || childEle.type == CheckboxGroup || childEle.type == Input || childEle.type == SuperSelect || childEle.type == DatePicker || childEle.type == DateTimePicker || childEle.type == DateRangePicker || childEle.type == TimePicker || childEle.type == SearchInput) {
           name = name || this.generateFormName(childEle);

@@ -12,6 +12,8 @@ export const propTypes = {
   onChange: PropTypes.func,
   onChangeMode: PropTypes.func,
   onNav: PropTypes.func,
+  max: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  min: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   weekRowCount: PropTypes.number,
   style: PropTypes.object
 };
@@ -306,7 +308,7 @@ class Calendar extends Component {
     for (let i = 0; i < 12; i++) {
       yearArr.push(blockStartYearNum + i);
     }
-    console.log("yearArr");
+    console.log('yearArr');
     console.log(yearArr);
     return yearArr;
   }

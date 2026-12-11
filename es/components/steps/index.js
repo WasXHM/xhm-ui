@@ -34,7 +34,7 @@ class Steps extends Component {
           width: index !== this.state.arrowFlag ? this.widthCalculter() + '%' : this.state.arrowLengthPer + '%'
         }
       }, /*#__PURE__*/React.createElement("div", {
-        className: `xhm-step ${index + 1 === this.state.currentStepId ? 'current' : ''} ${index + 1 < this.state.currentStepId ? 'finished' : ''} ${index + 1 > this.state.currentStepId ? 'behind' : ''}`
+        className: "xhm-step " + (index + 1 === this.state.currentStepId ? 'current' : '') + " " + (index + 1 < this.state.currentStepId ? 'finished' : '') + " " + (index + 1 > this.state.currentStepId ? 'behind' : '')
       }, index + 1 < this.state.currentStepId ? /*#__PURE__*/React.createElement("span", {
         className: "xhm-step-num"
       }, ' ', /*#__PURE__*/React.createElement("i", {

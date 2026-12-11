@@ -35,10 +35,9 @@ class Radiobox extends Component {
   }
   render() {
     let iconClass = '';
-    let {
-      selected,
-      disabled
-    } = this.state;
+    let _this$state = this.state,
+      selected = _this$state.selected,
+      disabled = _this$state.disabled;
     if (selected) {
       // 选中 - 可选
       iconClass = 'cuicon-selected1';

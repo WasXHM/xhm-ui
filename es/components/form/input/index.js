@@ -47,11 +47,11 @@ export default class Input extends Component {
     } else if (this.checkMinLength(value)) {
       invalid = true;
       invalidProp = 'minLength';
-      invalidMsg = `长度不得小于${this.props.minLength}个字符`;
+      invalidMsg = "\u957F\u5EA6\u4E0D\u5F97\u5C0F\u4E8E" + this.props.minLength + "\u4E2A\u5B57\u7B26";
     } else if (this.checkMaxLength(value)) {
       invalid = true;
       invalidProp = 'maxLength';
-      invalidMsg = `长度不得超过${this.props.maxLength}个字符`;
+      invalidMsg = "\u957F\u5EA6\u4E0D\u5F97\u8D85\u8FC7" + this.props.maxLength + "\u4E2A\u5B57\u7B26";
     } else if (this.checkPattern(value)) {
       invalid = true;
       invalidProp = 'pattern';
@@ -85,11 +85,10 @@ export default class Input extends Component {
     } : null);
   }
   getInvalidInfo() {
-    let {
-      invalid,
-      invalidProp,
-      invalidMsg
-    } = this.state;
+    let _this$state = this.state,
+      invalid = _this$state.invalid,
+      invalidProp = _this$state.invalidProp,
+      invalidMsg = _this$state.invalidMsg;
     if (notNU(this.props.invalid)) {
       invalid = !!this.props.invalid;
       invalidProp = '';

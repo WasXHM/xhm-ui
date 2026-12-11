@@ -1,91 +1,269 @@
 import AnyMap from './../../core/anyMap';
 import ObserverService from './../../core/observerService';
-import Utils from './../../utils';
-const ArrToMatrix = Utils.ArrToMatrix;
+const SIZE_EPSILON = 0.5;
+const DEFAULT_UNIT = 'px';
+function isSet(value) {
+  return value !== undefined && value !== null && value !== '';
+}
+function isFiniteNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+function roundSize(value) {
+  return Math.round(value * 10000) / 10000;
+}
 
-// 约定容器尺寸的情况下， 使用容器尺寸为基准， 计算内部每个Cell的宽度
-// 要点：
-// 百分比模式和绝对宽度模式， 如何兼容， 是否要兼容
-// 如果某一列没有设置宽度， 在非百分比模式下（尚未清晰此模式），需要动态获取每一行中此列最宽的dom 的宽度， 作为基准， 从而对其该列。
-// rowStyle Width 的使用， 通常需要配合各自列百分比模式， 因为设置了全一行宽度的情况下， 再设置具体某一列的宽度没有太大的意义。
-// 具体列设置固定宽度的情况下， 按道理， 全行宽度需要叠加列宽计算出来，  rowStyle 是否需要提供 有待斟酌 ～
+/**
+ * Parse a column size without relying on CSS string concatenation.
+ *
+ * A unitless `percentWidth` is a percentage. Other unitless values are pixels,
+ * matching React's numeric style semantics.
+ */
+export function parseColumnSize(value, defaultUnit) {
+  if (defaultUnit === void 0) {
+    defaultUnit = DEFAULT_UNIT;
+  }
+  if (isFiniteNumber(value)) {
+    return {
+      value: Math.max(0, value),
+      unit: defaultUnit
+    };
+  }
+  if (typeof value !== 'string') {
+    return null;
+  }
+  const matched = value.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))\s*(px|%)?$/i);
+  if (!matched) {
+    return null;
+  }
+  const parsedValue = Number(matched[1]);
+  if (!Number.isFinite(parsedValue)) {
+    return null;
+  }
+  return {
+    value: Math.max(0, parsedValue),
+    unit: matched[2] ? matched[2].toLowerCase() : defaultUnit
+  };
+}
+function firstSetValue(values) {
+  for (let i = 0; i < values.length; i++) {
+    if (isSet(values[i])) {
+      return values[i];
+    }
+  }
+  return undefined;
+}
 
-// 模式定义： percent模式， fix模式
-
+/**
+ * Normalise the public/legacy column APIs into one deterministic track model.
+ *
+ * Priority: column.width -> column.percentWidth -> cellStyle.width -> style.width.
+ */
+export function normalizeColumnSize(column) {
+  if (column === void 0) {
+    column = {};
+  }
+  const cellStyle = column.cellStyle || {};
+  const legacyStyle = column.style || {};
+  let width = null;
+  if (isSet(column.width)) {
+    width = parseColumnSize(column.width, 'px');
+  } else if (isSet(column.percentWidth)) {
+    width = parseColumnSize(column.percentWidth, '%');
+  } else {
+    const styleWidth = firstSetValue([cellStyle.width, legacyStyle.width]);
+    width = parseColumnSize(styleWidth, 'px');
+  }
+  const minWidth = parseColumnSize(firstSetValue([column.minWidth, cellStyle.minWidth, legacyStyle.minWidth]), 'px');
+  const maxWidth = parseColumnSize(firstSetValue([column.maxWidth, cellStyle.maxWidth, legacyStyle.maxWidth]), 'px');
+  return {
+    type: width ? width.unit === '%' ? 'percent' : 'fixed' : 'auto',
+    value: width ? width.value : null,
+    minWidth,
+    maxWidth
+  };
+}
+function resolveConstraint(constraint, containerWidth, fallback) {
+  if (!constraint) {
+    return fallback;
+  }
+  if (constraint.unit === '%') {
+    return containerWidth * constraint.value / 100;
+  }
+  return constraint.value;
+}
+function clampWidth(width, minWidth, maxWidth) {
+  // CSS resolves a conflicting min/max pair in favour of min-width.
+  const safeMax = Math.max(minWidth, maxWidth);
+  return Math.max(minWidth, Math.min(width, safeMax));
+}
+function sum(values) {
+  return values.reduce((total, value) => total + value, 0);
+}
+function growWidths(widths, targetWidth, maxWidths) {
+  let restWidth = targetWidth - sum(widths);
+  let candidates = widths.map((width, index) => ({
+    index,
+    width
+  })).filter(item => item.width < maxWidths[item.index] - SIZE_EPSILON);
+  while (restWidth > SIZE_EPSILON && candidates.length) {
+    const totalWeight = candidates.reduce((total, item) => total + (widths[item.index] > 0 ? widths[item.index] : 1), 0);
+    let distributed = 0;
+    candidates.forEach(item => {
+      const index = item.index;
+      const weight = widths[index] > 0 ? widths[index] : 1;
+      const share = restWidth * weight / totalWeight;
+      const growBy = Math.min(share, maxWidths[index] - widths[index]);
+      widths[index] += growBy;
+      distributed += growBy;
+    });
+    if (distributed <= SIZE_EPSILON) {
+      break;
+    }
+    restWidth -= distributed;
+    candidates = candidates.filter(item => widths[item.index] < maxWidths[item.index] - SIZE_EPSILON);
+  }
+  return widths;
+}
+function shrinkWidths(widths, targetWidth, minWidths) {
+  const currentWidth = sum(widths);
+  const shrinkBy = currentWidth - targetWidth;
+  const capacities = widths.map((width, index) => Math.max(0, width - minWidths[index]));
+  const totalCapacity = sum(capacities);
+  if (shrinkBy <= SIZE_EPSILON || totalCapacity <= 0) {
+    return widths;
+  }
+  const effectiveShrink = Math.min(shrinkBy, totalCapacity);
+  return widths.map((width, index) => width - effectiveShrink * capacities[index] / totalCapacity);
+}
 export default class ColumnSizeManager extends ObserverService {
-  // 需要考虑是否有必要封装成为一个 Manager
   constructor(domId, columns) {
     super();
     this.domId = domId;
     this.columns = columns || [];
     this.columnSizeMap = new AnyMap();
-    this.mode = 'percent'; // 尺寸模式： percent模式， fix模式
-    this.needAdjustAfterRender = false; // 是否需要渲染后再次调整
-
-    this.cellsCollectionInfo = null;
+    this.rowList = [];
+    this.rowWidth = null;
+    this.containerWidth = 0;
+    this.windowResizeBound = false;
     this.init();
-    this.bindWindowResize();
   }
   init() {
     this.columnSizeMap.clear();
-    this.setMode();
     this.initColumnSize();
+    this.setMode();
+    this.rowWidth = null;
+    this.updateColumnFixPos();
   }
   update(columns) {
     this.columns = columns || [];
     this.init();
   }
   setMode() {
-    // percent: colums 中没有针对宽度做绝对值设置的， 如 width 或 minWidth ( minWidth 可能要额外考虑 )
-    let columns = this.columns || [];
-    let percentMode = true;
-    columns.forEach(function (column) {
-      percentMode = percentMode && !(column.style && (column.style.width && !column.style.width.endsWith('%') // width 判断
-      || column.style.minWidth && !column.style.minWidth.endsWith('%') //minWidth 判断
-      ));
+    const types = this.columns.map(column => {
+      const size = this.columnSizeMap.get(column);
+      return size && size.type;
     });
-    this.mode = percentMode ? 'percent' : 'fix';
-
-    // 假定， 任何形式都按照 percent 模式进行 宽度预制。
-    // 不可行： 不可因为仅仅设置了某一列的宽度， 让整行宽度不可控
-    // this.mode = 'percent';
+    const uniqueTypes = types.filter((type, index) => types.indexOf(type) === index);
+    this.mode = uniqueTypes.length === 1 ? uniqueTypes[0] : 'mixed';
+  }
+  getMode() {
+    return this.mode;
+  }
+  initColumnSize() {
+    this.columns.forEach(column => {
+      const normalized = normalizeColumnSize(column);
+      this.columnSizeMap.set(column, Object.assign({}, normalized, {
+        preferredWidth: null,
+        intrinsicMinWidth: null,
+        width: null,
+        fixPos: {},
+        fixedSide: null
+      }));
+    });
+  }
+  invalidateMeasurements(resetLayout) {
+    if (resetLayout === void 0) {
+      resetLayout = true;
+    }
+    this.columns.forEach(column => {
+      const size = this.columnSizeMap.get(column);
+      if (!size) {
+        return;
+      }
+      this.columnSizeMap.set(column, Object.assign({}, size, {
+        preferredWidth: null,
+        intrinsicMinWidth: null,
+        width: resetLayout ? null : size.width,
+        fixPos: resetLayout ? {} : size.fixPos,
+        fixedSide: resetLayout ? null : size.fixedSide
+      }));
+    });
+    if (resetLayout) {
+      this.rowWidth = null;
+    }
   }
   getSizeMap() {
     return this.columns.map(column => this.columnSizeMap.get(column));
-
-    // return this.columnSizeMap;
   }
   getSize(column) {
-    let columnSize = this.columnSizeMap.get(column);
-    if (columnSize) {
-      if (columnSize.width) {
-        return columnSize.width + 'px';
-      }
-      if (columnSize.absloutePercentWidth) {
-        return columnSize.absloutePercentWidth + '%';
-      }
-      if (columnSize.percentWidth) {
-        return columnSize.percentWidth + '%';
-      }
+    const columnSize = this.columnSizeMap.get(column);
+    if (!columnSize) {
+      return 'auto';
     }
-    return 'unset';
+    if (isFiniteNumber(columnSize.width)) {
+      return roundSize(columnSize.width) + 'px';
+    }
+    if (columnSize.type === 'percent') {
+      return columnSize.value + '%';
+    }
+    if (columnSize.type === 'fixed') {
+      return columnSize.value + 'px';
+    }
+    return 'auto';
+  }
+  getColumnStyle(column) {
+    const columnSize = this.columnSizeMap.get(column);
+    const width = this.getSize(column);
+    if (!columnSize) {
+      return {
+        width
+      };
+    }
+    if (isFiniteNumber(columnSize.width)) {
+      return {
+        width,
+        minWidth: width,
+        maxWidth: width,
+        boxSizing: 'border-box',
+        marginLeft: 0,
+        marginRight: 0
+      };
+    }
+    const style = {
+      width,
+      boxSizing: 'border-box',
+      marginLeft: 0,
+      marginRight: 0
+    };
+    if (columnSize.minWidth) {
+      style.minWidth = columnSize.minWidth.value + columnSize.minWidth.unit;
+    }
+    if (columnSize.maxWidth) {
+      style.maxWidth = columnSize.maxWidth.value + columnSize.maxWidth.unit;
+    }
+    return style;
   }
   getRowWidth() {
-    if (this.mode === 'percent') {
-      let rowWidth = 0;
-      for (let i = 0; i < this.columns.length; i++) {
-        let column = this.columns[i];
-        let columnSize = this.columnSizeMap.get(column);
-        rowWidth += parseFloat(columnSize.percentWidth) || 0;
-      }
-      return rowWidth + '%';
-    }
+    return isFiniteNumber(this.rowWidth) ? roundSize(this.rowWidth) + 'px' : '100%';
+  }
+  getViewportWidth() {
+    return this.containerWidth > SIZE_EPSILON ? roundSize(this.containerWidth) + 'px' : '100%';
   }
   getRowHeight(idx) {
-    let rowList = this.rowList || [];
-    let findRow = rowList.find(function (row) {
-      return row.dom.className.indexOf('CCTableRow_' + idx) > -1;
-    });
+    const rowList = this.rowList || [];
+    const rowClassName = 'xhm-table-row-' + idx;
+    const legacyRowClassName = 'CCTableRow_' + idx;
+    const findRow = rowList.find(row => row.dom.className.indexOf(rowClassName) > -1 || row.dom.className.indexOf(legacyRowClassName) > -1);
     return findRow && findRow.rect && findRow.rect.height;
   }
   getRowSizeList() {
@@ -93,256 +271,307 @@ export default class ColumnSizeManager extends ObserverService {
   }
   updateRowSizeList(rowDomList) {
     this.rowList = [];
-    for (let i = 0; i < rowDomList.length; i++) {
-      let rowDom = rowDomList[i];
-      let rect = rowDom && rowDom.getBoundingClientRect();
+    for (let i = 0; rowDomList && i < rowDomList.length; i++) {
+      const rowDom = rowDomList[i];
+      const rect = rowDom && rowDom.getBoundingClientRect();
       this.rowList.push({
         dom: rowDom,
-        rect: rect
+        rect
       });
     }
     return this.rowList;
   }
   getFixedPos(targetColumn) {
-    let size = this.columnSizeMap.get(targetColumn);
-    let fixPos = size && size.fixPos;
-    return fixPos || {};
+    const size = this.columnSizeMap.get(targetColumn);
+    return size && size.fixPos || {};
   }
-  getMode() {
-    return this.mode;
+  getFixedSide(targetColumn) {
+    const size = this.columnSizeMap.get(targetColumn);
+    return size && size.fixedSide;
   }
-  initColumnSize() {
-    let columns = this.columns;
-    if (this.mode === 'percent') {
-      let setedWidth = 0,
-        notSetCount = 0;
-      for (let i = 0; i < columns.length; i++) {
-        let column = columns[i];
-        let percentWidth = column.percentWidth; // || columns[i].cellStyle.width;
-        if (percentWidth) {
-          setedWidth = setedWidth + parseInt(column.percentWidth);
-          this.columnSizeMap.set(column, {
-            percentWidth: percentWidth
-          });
-        } else {
-          notSetCount = notSetCount + 1;
-          this.columnSizeMap.set(column, {
-            needUpdate: true
-          });
-        }
-      }
-      if (setedWidth > 100) {
-        // 考虑不进行超出 100 调整
-
-        // for (let j = 0; j < columns.length; j++) {
-        //     // columns[j].percentWidth &&
-        //     //     (columns[j].percentWidth = (columns[j].percentWidth / setedWidth) * 100);
-        //     let percentWidth = columns[j].percentWidth; // || columns[j].cellStyle.width;
-        //     percentWidth && this.columnSizeMap.set(columns[j], { percentWidth: (percentWidth / setedWidth) * 100 });
-        // }
-      }
-      this.needAdjustAfterRender = notSetCount > 0;
-      this.setedWidth = setedWidth;
-      if (notSetCount > 0) {
-        // 计算出除去明确设置宽度的数据列之外 剩下的宽度
-        this.restWidth = Math.max(0, 100 - setedWidth);
-      }
+  getContainerWidth(explicitWidth) {
+    if (isFiniteNumber(explicitWidth) && explicitWidth >= 0) {
+      return explicitWidth;
     }
-  }
-  adjustAfterRender(cellDoms) {
-    if (!cellDoms || cellDoms.length == 0) {
-      return;
+    if (typeof document === 'undefined') {
+      return 0;
     }
-    let columns = this.columns;
-    let cellsMatrix = ArrToMatrix(cellDoms || [], columns.length);
-    this.cellsMatrix = cellsMatrix;
-    let columnsList = [];
-    let rowList = [];
-    this.rowList = rowList;
-    for (let i = 0; i < cellsMatrix.length; i++) {
-      let cells = cellsMatrix[i];
-      let rowEle = cells[0].parentNode;
-      rowList.push({
-        dom: rowEle
+    const tableDom = document.getElementById(this.domId);
+    if (!tableDom) {
+      return 0;
+    }
+    const bodyDom = tableDom.getElementsByClassName('J_table_body')[0];
+    const targetDom = bodyDom || tableDom;
+    const rect = targetDom.getBoundingClientRect();
+    return targetDom.clientWidth || rect.width || 0;
+  }
+  measureCellWidth(cell, includeScrollWidth) {
+    if (includeScrollWidth === void 0) {
+      includeScrollWidth = true;
+    }
+    if (!cell) {
+      return 0;
+    }
+    const rect = cell.getBoundingClientRect ? cell.getBoundingClientRect() : null;
+    const rectWidth = rect && Number.isFinite(rect.width) ? rect.width : 0;
+    const scrollWidth = includeScrollWidth && Number.isFinite(cell.scrollWidth) ? cell.scrollWidth : 0;
+    return Math.max(0, rectWidth, scrollWidth);
+  }
+  collectColumnCells(cellDoms, headerCells) {
+    const columnCount = this.columns.length;
+    const allCells = [];
+    Array.from(headerCells || []).forEach((cell, index) => {
+      if (index < columnCount) {
+        allCells.push({
+          cell,
+          columnIndex: index
+        });
+      }
+    });
+    Array.from(cellDoms || []).forEach((cell, index) => {
+      allCells.push({
+        cell,
+        columnIndex: index % columnCount
       });
-      for (let j = 0; j < cells.length; j++) {
-        let dom = cells[j];
-        let rect = dom.getBoundingClientRect();
-        let rectWidth = rect.width;
-        columnsList[j] = columnsList[j] || {
-          cells: [],
-          maxWidth: 0
-        };
-        columnsList[j].cells[i] = {
-          dom: cells[j],
-          rect: rect
-          // rowDom: rowEle,
-          // rowRect: rowRect
-        };
-        columnsList[j].maxWidth = Math.max(columnsList[j].maxWidth, rectWidth);
+    });
+    return allCells;
+  }
+  measureIntrinsicWidths(cellDoms, headerCells, remeasure) {
+    if (remeasure) {
+      this.columns.forEach(column => {
+        const size = this.columnSizeMap.get(column);
+        if (size && size.type === 'auto') {
+          size.preferredWidth = null;
+          size.intrinsicMinWidth = null;
+        }
+      });
+    }
+    const allCells = this.collectColumnCells(cellDoms, headerCells);
+    const cellsToMeasure = allCells.filter(item => {
+      const size = this.columnSizeMap.get(this.columns[item.columnIndex]);
+      return size && size.type === 'auto' && (!isFiniteNumber(size.preferredWidth) || !isFiniteNumber(size.intrinsicMinWidth));
+    });
+    const preferredWidths = new Array(this.columns.length).fill(0);
+    const intrinsicMinWidths = new Array(this.columns.length).fill(0);
+    const originalStyles = cellsToMeasure.map(item => ({
+      cell: item.cell,
+      width: item.cell.style && item.cell.style.width,
+      minWidth: item.cell.style && item.cell.style.minWidth,
+      maxWidth: item.cell.style && item.cell.style.maxWidth
+    }));
+    const applyMeasureWidth = width => {
+      cellsToMeasure.forEach(item => {
+        item.cell.__xhmTableMeasureWidth = width;
+        if (item.cell.style) {
+          item.cell.style.width = width;
+          item.cell.style.minWidth = '0px';
+          item.cell.style.maxWidth = 'none';
+        }
+      });
+    };
+    applyMeasureWidth('max-content');
+    cellsToMeasure.forEach(item => {
+      preferredWidths[item.columnIndex] = Math.max(preferredWidths[item.columnIndex], this.measureCellWidth(item.cell, true));
+    });
+    applyMeasureWidth('min-content');
+    cellsToMeasure.forEach(item => {
+      intrinsicMinWidths[item.columnIndex] = Math.max(intrinsicMinWidths[item.columnIndex], this.measureCellWidth(item.cell, false));
+    });
+    originalStyles.forEach(original => {
+      delete original.cell.__xhmTableMeasureWidth;
+      if (original.cell.style) {
+        original.cell.style.width = original.width || '';
+        original.cell.style.minWidth = original.minWidth || '';
+        original.cell.style.maxWidth = original.maxWidth || '';
+      }
+    });
+    this.columns.forEach((column, index) => {
+      const size = this.columnSizeMap.get(column);
+      if (!size || size.type !== 'auto') {
+        return;
+      }
+      if (!isFiniteNumber(size.preferredWidth)) {
+        size.preferredWidth = preferredWidths[index];
+      }
+      if (!isFiniteNumber(size.intrinsicMinWidth)) {
+        size.intrinsicMinWidth = Math.min(size.preferredWidth, intrinsicMinWidths[index]);
+      }
+    });
+    return this.columns.map(column => {
+      const size = this.columnSizeMap.get(column);
+      return {
+        preferredWidth: size && size.preferredWidth,
+        intrinsicMinWidth: size && size.intrinsicMinWidth
+      };
+    });
+  }
+  resolveWidths(containerWidth, intrinsicWidths) {
+    const autoIndexes = [];
+    const widths = new Array(this.columns.length).fill(0);
+    this.columns.forEach((column, index) => {
+      const size = this.columnSizeMap.get(column);
+      const configuredMinWidth = resolveConstraint(size.minWidth, containerWidth, 0);
+      const maxWidth = resolveConstraint(size.maxWidth, containerWidth, Infinity);
+      const intrinsicMinWidth = size.type === 'auto' ? intrinsicWidths[index].intrinsicMinWidth || 0 : 0;
+      const minWidth = Math.max(configuredMinWidth, intrinsicMinWidth);
+      size.resolvedMinWidth = minWidth;
+      size.resolvedMaxWidth = Math.max(minWidth, maxWidth);
+      if (size.type === 'auto') {
+        autoIndexes.push(index);
+        const measuredWidth = intrinsicWidths[index].preferredWidth || 0;
+        size.preferredWidth = measuredWidth;
+        widths[index] = clampWidth(measuredWidth, minWidth, maxWidth);
+      } else {
+        const baseWidth = size.type === 'percent' ? containerWidth * size.value / 100 : size.value;
+        widths[index] = clampWidth(baseWidth, minWidth, maxWidth);
+      }
+    });
+    const configuredWidth = widths.reduce((total, width, index) => autoIndexes.indexOf(index) === -1 ? total + width : total, 0);
+    const autoTargetWidth = Math.max(0, containerWidth - configuredWidth);
+    if (autoIndexes.length) {
+      let autoWidths = autoIndexes.map(index => widths[index]);
+      const minWidths = autoIndexes.map(index => {
+        const size = this.columnSizeMap.get(this.columns[index]);
+        return size.resolvedMinWidth;
+      });
+      const maxWidths = autoIndexes.map(index => {
+        const size = this.columnSizeMap.get(this.columns[index]);
+        return size.resolvedMaxWidth;
+      });
+      const preferredTotal = sum(autoWidths);
+      if (preferredTotal < autoTargetWidth - SIZE_EPSILON) {
+        autoWidths = growWidths(autoWidths, autoTargetWidth, maxWidths);
+      } else if (preferredTotal > autoTargetWidth + SIZE_EPSILON) {
+        autoWidths = shrinkWidths(autoWidths, autoTargetWidth, minWidths);
+      }
+      autoIndexes.forEach((columnIndex, autoIndex) => {
+        widths[columnIndex] = autoWidths[autoIndex];
+      });
+    }
+    return widths.map(width => roundSize(width));
+  }
+  hasLayoutChanged(previousWidths, previousRowWidth, previousContainerWidth, widths, rowWidth) {
+    if (!isFiniteNumber(previousRowWidth) || Math.abs(previousRowWidth - rowWidth) > SIZE_EPSILON || Math.abs(previousContainerWidth - this.containerWidth) > SIZE_EPSILON) {
+      return true;
+    }
+    return widths.some((width, index) => !isFiniteNumber(previousWidths[index]) || Math.abs(previousWidths[index] - width) > SIZE_EPSILON);
+  }
+  adjustAfterRender(cellDoms, options) {
+    if (options === void 0) {
+      options = {};
+    }
+    const containerWidth = this.getContainerWidth(options.containerWidth);
+    if (containerWidth <= SIZE_EPSILON) {
+      return false;
+    }
+    if (!this.columns.length) {
+      this.containerWidth = containerWidth;
+      this.rowWidth = containerWidth;
+      this.updateColumnFixPos();
+      return false;
+    }
+    const previousWidths = this.columns.map(column => {
+      const size = this.columnSizeMap.get(column);
+      return size && size.width;
+    });
+    const previousRowWidth = this.rowWidth;
+    const previousContainerWidth = this.containerWidth;
+    const intrinsicWidths = this.measureIntrinsicWidths(cellDoms, options.headerCells, options.remeasure);
+    const widths = this.resolveWidths(containerWidth, intrinsicWidths);
+    widths.forEach((width, index) => {
+      const column = this.columns[index];
+      const size = this.columnSizeMap.get(column);
+      this.columnSizeMap.set(column, Object.assign({}, size, {
+        width
+      }));
+    });
+    this.containerWidth = containerWidth;
+    this.rowWidth = Math.max(containerWidth, sum(widths));
+    this.updateColumnFixPos();
+    const changed = this.hasLayoutChanged(previousWidths, previousRowWidth, previousContainerWidth, widths, this.rowWidth);
+    if (changed) {
+      this.triggerEvent('adjust');
+    }
+    return changed;
+  }
+  resolveFixedSides() {
+    const sides = new Array(this.columns.length).fill(null);
+    this.columns.forEach((column, index) => {
+      const fixed = isSet(column.fixed) ? column.fixed : column.fix;
+      if (fixed === 'left' || fixed === 'right') {
+        sides[index] = fixed;
+      }
+    });
+    for (let i = 0; i < this.columns.length; i++) {
+      const column = this.columns[i];
+      const fixed = isSet(column.fixed) ? column.fixed : column.fix;
+      if (fixed === true) {
+        sides[i] = 'left';
+      } else if (fixed !== 'left') {
+        break;
       }
     }
-    if (this.mode === 'percent') {
-      let totalUnsetWidth = 0;
-      // debugger
-
-      // totalUnsetWidth:  未设置明确宽度的数据列 初次渲染最大宽度 总和
-      for (let i = 0; i < columns.length; i++) {
-        let column = columns[i];
-        let columnSize = this.columnSizeMap.get(column);
-        if (!columnSize || columnSize.needUpdate) {
-          let cellsInColumn = columnsList[i];
-          let cellMaxWidth = cellsInColumn.maxWidth;
-          totalUnsetWidth += cellMaxWidth;
-        }
+    for (let i = this.columns.length - 1; i >= 0; i--) {
+      const column = this.columns[i];
+      const fixed = isSet(column.fixed) ? column.fixed : column.fix;
+      if (fixed === true && sides[i] === null) {
+        sides[i] = 'right';
+      } else if (fixed !== 'right') {
+        break;
       }
-
-      // 计算 百分比宽度
-      for (let i = 0; i < columns.length; i++) {
-        let column = columns[i];
-        let columnSize = this.columnSizeMap.get(column);
-        if (!columnSize || columnSize.needUpdate) {
-          if (this.restWidth > 0) {
-            let cellsInColumn = columnsList[i];
-            let cellMaxWidth = cellsInColumn.maxWidth;
-            // 按照当前数据列初次渲染最大宽度 和 总和宽度(totalUnsetWidth) 的比例 计算出 剩下宽度内 当前列可以分配的 百分比宽度
-            let percentWidth = cellMaxWidth / totalUnsetWidth * this.restWidth;
-            this.columnSizeMap.set(column, {
-              percentWidth: percentWidth,
-              absloutePercentWidth: percentWidth
-            });
-          } else {
-            // 如果 已经没有 剩下宽度的空间， 做一个 标记， 用作后续设置默认宽度。
-            this.columnSizeMap.set(column, {
-              needSetDefault: true
-            });
-          }
-        }
-      }
-
-      // 找到一个已计算出百分比宽度的列 的 百分比值以及 实际初次渲染宽度值， 作为 超宽列默认宽度计算的 后续计算参考。
-      let existWidthPercentFlag = {};
-      for (let i = 0; i < columns.length; i++) {
-        let columnSize = this.columnSizeMap.get(columns[i]);
-        if (columnSize && columnSize.percentWidth) {
-          let cellsInColumn = columnsList[i];
-          existWidthPercentFlag.maxWidth = cellsInColumn.maxWidth;
-          existWidthPercentFlag.percentWidth = columnSize.percentWidth;
-          break;
-        }
-      }
-
-      // 超宽后 未设置宽度的列 无法使用剩余总宽宽度分配， 直接默认认为用户需要使用横向滚动排布。 按照 当前列首次渲染 实际宽度 和 已设置的某个数据列的 实际宽度 的比例， 计算当前列 百分比宽度。
-      for (let i = 0; i < columns.length; i++) {
-        let columnSize = this.columnSizeMap.get(columns[i]);
-        if (columnSize && columnSize.needSetDefault) {
-          let cellsInColumn = columnsList[i];
-          let percentWidth = cellsInColumn.maxWidth / existWidthPercentFlag.maxWidth * existWidthPercentFlag.percentWidth;
-          this.columnSizeMap.set(columns[i], {
-            percentWidth: percentWidth,
-            absloutePercentWidth: percentWidth
-          });
-        }
-      }
-
-      // 计算所有数据列设置好的百分比宽度， 作为行宽度的百分比值 ( rowWidth )。 
-      let rowWidth = 0;
-      for (let i = 0; i < columns.length; i++) {
-        let column = columns[i];
-        let columnSize = this.columnSizeMap.get(column);
-        rowWidth += parseFloat(columnSize.percentWidth) || 0;
-      }
-      if (rowWidth > 100) {
-        // 宽度百分比超过 100 意味着 超宽模式， 超宽模式下， 每一列需要按照 row 宽度， 重新计算 实际在 行dom 中， 实际的绝对宽度值： 
-        // 举例比如 rowWidth: 200%, 其中某列计算宽度 为 50%， 50%的值实际是在行宽 100%的容器下所占比例， 而在 rowWidth 计算出 200% 后， 当前列实际宽度为 50/200 % = 25% 的绝对宽度
-        for (let i = 0; i < columns.length; i++) {
-          let columnSize = this.columnSizeMap.get(columns[i]);
-          let percentWidth = columnSize.percentWidth;
-          let absloutePercentWidth = percentWidth / rowWidth * 100;
-          this.columnSizeMap.set(columns[i], {
-            percentWidth: percentWidth,
-            absloutePercentWidth: absloutePercentWidth
-          });
-        }
-      }
-    } else {}
-    this.triggerEvent('adjust');
-    this.needAdjustAfterRender = false;
-    this.setedWidth = 0;
-    this.restWidth = 0;
-    this.updateColumnFixPos();
+    }
+    return sides;
   }
   updateColumnFixPos() {
-    let columns = this.columns;
-    for (let i = 0; i < columns.length; i++) {
-      let targetColumn = columns[i];
-      if (this.mode === 'percent') {
-        let fixPos = {};
-        let isLeft = true,
-          leftPos = 0;
-        for (let i = 0; i < this.columns.length; i++) {
-          let column = this.columns[i];
-          isLeft = isLeft && (column.fixed || column.fix);
-          if (isLeft) {
-            if (column !== targetColumn) {
-              let size = this.columnSizeMap.get(column);
-              leftPos += parseInt(size.percentWidth);
-            } else {
-              fixPos = {
-                left: leftPos + '%'
-              };
-              break;
-            }
-          } else {
-            break;
-          }
-        }
-        if (!isLeft) {
-          let isRight = true,
-            rightPos = 0;
-          for (let i = this.columns.length - 1; i > -1; i--) {
-            let column = this.columns[i];
-            isRight = isRight && (column.fixed || column.fix);
-            if (isRight) {
-              if (column !== targetColumn) {
-                let size = this.columnSizeMap.get(column);
-                rightPos += parseInt(size.percentWidth);
-              } else {
-                fixPos = {
-                  right: rightPos + '%'
-                };
-                break;
-              }
-            } else {
-              break;
-            }
-          }
-        }
-        let size = this.columnSizeMap.get(targetColumn);
-        this.columnSizeMap.set(targetColumn, Object.assign({}, size, {
-          fixPos
-        }));
-        // return {};
+    const sides = this.resolveFixedSides();
+    let leftPos = 0;
+    let rightPos = 0;
+    this.columns.forEach((column, index) => {
+      const size = this.columnSizeMap.get(column);
+      const isLeft = sides[index] === 'left';
+      const fixPos = isLeft ? {
+        left: roundSize(leftPos) + 'px'
+      } : {};
+      this.columnSizeMap.set(column, Object.assign({}, size, {
+        fixPos,
+        fixedSide: isLeft ? 'left' : null
+      }));
+      if (isLeft) {
+        leftPos += size.width || 0;
       }
+    });
+    for (let i = this.columns.length - 1; i >= 0; i--) {
+      if (sides[i] !== 'right') {
+        continue;
+      }
+      const column = this.columns[i];
+      const size = this.columnSizeMap.get(column);
+      this.columnSizeMap.set(column, Object.assign({}, size, {
+        fixPos: {
+          right: roundSize(rightPos) + 'px'
+        },
+        fixedSide: 'right'
+      }));
+      rightPos += size.width || 0;
     }
     return this.columnSizeMap;
   }
   bindWindowResize() {
-    // if (this.mode === 'fix') {
-    //
-    // }
+    if (this.windowResizeBound || typeof window === 'undefined') {
+      return;
+    }
     this.adjustAfterWindowResize = this.adjustAfterWindowResize.bind(this);
     window.addEventListener('resize', this.adjustAfterWindowResize);
+    this.windowResizeBound = true;
   }
   destroy() {
-    window.removeEventListener('resize', this.adjustAfterWindowResize);
+    if (this.windowResizeBound && typeof window !== 'undefined') {
+      window.removeEventListener('resize', this.adjustAfterWindowResize);
+    }
+    this.windowResizeBound = false;
   }
   adjustAfterWindowResize() {
-    if (this.mode === 'fix') {
-      // this.adjustAfterRender();
-
-      // 处理 window resize 后重新计算宽度的逻辑
-    }
+    this.triggerEvent('resize');
   }
 }
 //# sourceMappingURL=columnSizeManager.js.map

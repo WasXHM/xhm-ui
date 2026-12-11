@@ -45,7 +45,9 @@ const propTypes = {
   onChange: PropTypes.func,
   rowSelection: PropTypes.arrayOf(PropTypes.object),
   type: PropTypes.string,
-  render: PropTypes.func
+  render: PropTypes.func,
+  search: PropTypes.bool,
+  bulk: PropTypes.bool
 };
 class ColumnFilter extends Component {
   constructor(props) {
@@ -123,7 +125,7 @@ class ColumnFilter extends Component {
     }), /*#__PURE__*/React.createElement("div", {
       className: "xhm-table-column-filter-popup-container popup-container",
       style: {
-        padding: this.props.type == 'date-range' ? '0 1px' : '0 4px'
+        padding: this.props.type === 'date-range' ? '0 1px' : '0 4px'
       }
     }, /*#__PURE__*/React.createElement(ColumnFilterComponent, {
       search: this.state.search,
@@ -240,5 +242,10 @@ class DateRangeFilterComponent extends Component {
     }));
   }
 }
+DateRangeFilterComponent.propTypes = {
+  value: PropTypes.any,
+  onChange: PropTypes.func,
+  close: PropTypes.func
+};
 export default Table;
 //# sourceMappingURL=filter.js.map

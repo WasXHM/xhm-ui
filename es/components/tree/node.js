@@ -144,7 +144,7 @@ class Node extends ObserverComponent {
     if (icon) {
       if (typeof icon === 'string') {
         return /*#__PURE__*/React.createElement("span", {
-          className: `iconfont tree-icon-a-folder ${icon}`
+          className: "iconfont tree-icon-a-folder " + icon
         });
       }
       if (typeof icon === 'function') {
@@ -162,7 +162,7 @@ class Node extends ObserverComponent {
     let predicate = this.service.getPredicate();
     let matchTxtSplitArr = [dataContent];
     if (predicate) {
-      matchTxtSplitArr = dataContent.split(predicate).join(`-*-${predicate}-*-`).split(`-*-`);
+      matchTxtSplitArr = dataContent.split(predicate).join("-*-" + predicate + "-*-").split("-*-");
     }
     return matchTxtSplitArr.length > 1 ? /*#__PURE__*/React.createElement("span", {
       ref: "J_textContent",

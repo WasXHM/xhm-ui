@@ -1,16 +1,21 @@
 .xhm-message-model.active {
   bottom: 1px;
-  height: 1px; }
+  height: 1px;
+}
 
 .xhm-dialog.xhm-message {
   top: 40px;
-  transform: translate(-50%, 0); }
-  .xhm-dialog.xhm-message .message-wrap {
-    display: flex;
-    align-items: center; }
-  .xhm-dialog.xhm-message .message-icon {
-    font-size: 18px;
-    line-height: 16px;
-    margin-right: 4px; }
-  .xhm-dialog.xhm-message .message-content {
-    font-size: 14px; }
+  transform: translate(-50%, 0);
+}
+.xhm-dialog.xhm-message .message-wrap {
+  display: flex;
+  align-items: center;
+}
+.xhm-dialog.xhm-message .message-icon {
+  font-size: 18px;
+  line-height: 16px;
+  margin-right: 4px;
+}
+.xhm-dialog.xhm-message .message-content {
+  font-size: 14px;
+}

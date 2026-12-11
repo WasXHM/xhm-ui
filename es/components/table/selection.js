@@ -91,11 +91,10 @@ class SelectionTable extends Table {
     }
     let selection = this.state.rowSelection;
     if (selection.type === 'checkbox') {
-      const {
-        AllCheckbox,
-        Checkbox,
-        observer
-      } = CheckboxGenerator(this.selectionDataSource, selection.value);
+      const _CheckboxGenerator = CheckboxGenerator(this.selectionDataSource, selection.value),
+        AllCheckbox = _CheckboxGenerator.AllCheckbox,
+        Checkbox = _CheckboxGenerator.Checkbox,
+        observer = _CheckboxGenerator.observer;
       this.AllSelection = AllCheckbox;
       this.Selection = Checkbox;
       this.selectionObserver = observer;

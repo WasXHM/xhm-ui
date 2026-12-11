@@ -1,5 +1,6 @@
 // import { translate, getCurrentLang, setTranslateLang } from './../utils';
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 import translate from './../../core/translate';
 import ObserverComponent from './../../core/observerComponent';
 import { cloneExtendNestedChildren, updateExtendNestedChildren } from './../../utils';
@@ -19,7 +20,7 @@ export default class TransWrapper extends Component {
     translate.bindChanged(this.langChangedFunc);
   }
   componentWillUnmount() {
-    translate.bindChanged(this.langChangedFunc);
+    translate.unBindChanged(this.langChangedFunc);
   }
   translateChildren() {
     function dealWithChildEle(childEle) {
@@ -51,4 +52,7 @@ export default class TransWrapper extends Component {
     return children;
   }
 }
+TransWrapper.propTypes = {
+  children: PropTypes.node
+};
 //# sourceMappingURL=index.js.map

@@ -12,10 +12,8 @@ const propTypes = {
   children: _propTypes.default.oneOfType([_propTypes.default.arrayOf(_propTypes.default.node), _propTypes.default.node]).isRequired
 };
 function AccordionItem(props) {
-  const {
-    title,
-    children
-  } = props;
+  const title = props.title,
+    children = props.children;
   return /*#__PURE__*/_react.default.createElement("div", {
     className: "xhm-accordion-item"
   }, /*#__PURE__*/_react.default.createElement("div", {

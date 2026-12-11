@@ -7,8 +7,7 @@ var _react = _interopRequireWildcard(require("react"));
 var _moment = _interopRequireDefault(require("moment"));
 var _propTypes = _interopRequireDefault(require("prop-types"));
 var _utils = _interopRequireDefault(require("./../../utils"));
-function _getRequireWildcardCache(e) { if ("function" != typeof WeakMap) return null; var r = new WeakMap(), t = new WeakMap(); return (_getRequireWildcardCache = function (e) { return e ? t : r; })(e); }
-function _interopRequireWildcard(e, r) { if (!r && e && e.__esModule) return e; if (null === e || "object" != typeof e && "function" != typeof e) return { default: e }; var t = _getRequireWildcardCache(r); if (t && t.has(e)) return t.get(e); var n = { __proto__: null }, a = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var u in e) if ("default" !== u && {}.hasOwnProperty.call(e, u)) { var i = a ? Object.getOwnPropertyDescriptor(e, u) : null; i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u]; } return n.default = e, t && t.set(e, n), n; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
 const classes = _utils.default.classes;
 const Hours = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09']; // [ 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 ];
 for (let j = 10; j < 24; j++) {
@@ -24,7 +23,9 @@ const propTypes = {
   value: _propTypes.default.string,
   mode: _propTypes.default.string,
   // 'HH:mm:ss', 'HH:mm', 'mm:ss'
-  onChange: _propTypes.default.func
+  onChange: _propTypes.default.func,
+  max: _propTypes.default.oneOfType([_propTypes.default.string, _propTypes.default.object]),
+  min: _propTypes.default.oneOfType([_propTypes.default.string, _propTypes.default.object])
 };
 
 // *******************
@@ -128,7 +129,7 @@ class Timer extends _react.Component {
     }
     if (this.state.min) {
       let minHour = this.state.min.format('HH');
-      if (parseInt(minHour) == parseInt(this.state.hour)) {
+      if (parseInt(minHour) === parseInt(this.state.hour)) {
         let minMinite = this.state.min.format('mm');
         if (parseInt(minMinite) > parseInt(num)) {
           return true;
@@ -138,7 +139,7 @@ class Timer extends _react.Component {
     if (this.state.max) {
       let maxHour = this.state.max.format('HH');
       let maxMinite = this.state.max.format('mm');
-      if (parseInt(maxHour) == parseInt(this.state.hour)) {
+      if (parseInt(maxHour) === parseInt(this.state.hour)) {
         if (parseInt(maxMinite) < parseInt(num)) {
           return true;
         }
@@ -152,7 +153,7 @@ class Timer extends _react.Component {
     }
     if (this.state.min) {
       let minMinite = this.state.min.format('mm');
-      if (parseInt(minMinite) == parseInt(this.state.minite)) {
+      if (parseInt(minMinite) === parseInt(this.state.minite)) {
         let minSecond = this.state.min.format('ss');
         if (parseInt(minSecond) > parseInt(num)) {
           return true;
@@ -161,7 +162,7 @@ class Timer extends _react.Component {
     }
     if (this.state.max) {
       let maxMinite = this.state.max.format('mm');
-      if (parseInt(maxMinite) == parseInt(this.state.minite)) {
+      if (parseInt(maxMinite) === parseInt(this.state.minite)) {
         let maxSecond = this.state.max.format('ss');
         if (parseInt(maxSecond) < parseInt(num)) {
           return true;
@@ -199,7 +200,7 @@ class Timer extends _react.Component {
   }
   render() {
     return /*#__PURE__*/_react.default.createElement("div", {
-      className: "xhm-timer " + "column_count_" + this.state.columnCount
+      className: 'xhm-timer ' + 'column_count_' + this.state.columnCount
     }, this.state.showHour && /*#__PURE__*/_react.default.createElement("div", {
       className: "xhm-timer-column xhm-timer-column-hour"
     }, this.generateHouerScroller()), this.state.showMinite && /*#__PURE__*/_react.default.createElement("div", {

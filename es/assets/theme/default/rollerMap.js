@@ -1,6 +1,8 @@
 // import dynamicCSSGenerater from './'
 
 const ThemeRollerStylesMap = {
+  // accordion
+  '.xhm-accordion .xhm-accordion-item-title': 'background-color: $primary-color-60; color: $primary-color;',
   // active-tabs
   '.active-tabs-nav .wrapper .nav-underline': 'background-color: $primary-color;',
   '.active-tabs-nav .item .status': 'color: $primary-color;',
@@ -53,12 +55,7 @@ const ThemeRollerStylesMap = {
   '.xhm-timer .xhm-time-row.selected': 'background: $primary-color;',
   // tree
   '.super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-node-name': 'color: $primary-color;',
-  [`.super-tree-wrapper .group-tree-node .tree-node-content.selected .other-info,
-    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-icon-a-d,
-    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-icon-a-r,
-    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-node-name,
-    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-icon-a-folder,
-    .super-tree-wrapper .group-tree-node .tree-node-content.selected .icon-folder1`]: 'color: $primary-color;',
+  [".super-tree-wrapper .group-tree-node .tree-node-content.selected .other-info,\n    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-icon-a-d,\n    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-icon-a-r,\n    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-node-name,\n    .super-tree-wrapper .group-tree-node .tree-node-content.selected .tree-icon-a-folder,\n    .super-tree-wrapper .group-tree-node .tree-node-content.selected .icon-folder1"]: 'color: $primary-color;',
   '.super-tree-wrapper .group-tree-node .tree-node-content.selected': 'border-left: 2px solid $primary-color; background: $primary-color-60;',
   '.tree-node-name span.matched': 'color: $primary-color;',
   '.super-tree-wrapper .group-tree-node .tree-node-content:not(.disabled):hover,.tree-node-content:not(.disabled).active': 'background-color: $primary-color-60;',

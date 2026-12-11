@@ -93,8 +93,8 @@ export default class TimePicker extends DatePicker {
   render() {
     return /*#__PURE__*/React.createElement("div", {
       className: classes({
-        "xhm-date-picker xhm-time-picker": true,
-        "disabled": this.props.disabled
+        'xhm-date-picker xhm-time-picker': true,
+        'disabled': this.props.disabled
       }),
       onClick: this.inputClick,
       style: this.props.style

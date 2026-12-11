@@ -1,5 +1,5 @@
 import _extends from "@babel/runtime/helpers/esm/extends";
-import _objectWithoutProperties from "@babel/runtime/helpers/esm/objectWithoutProperties";
+import _objectWithoutPropertiesLoose from "@babel/runtime/helpers/esm/objectWithoutPropertiesLoose";
 const _excluded = ["type", "disabled", "loading", "size", "className", "onClick", "children", "icon"];
 import React, { useCallback, useState } from 'react';
 import PropTypes from 'prop-types';
@@ -18,18 +18,18 @@ const propTypes = {
   icon: PropTypes.string
 };
 const Button = props => {
-  const {
-      type,
-      disabled,
-      loading: isLoading,
-      size,
-      className,
-      onClick,
-      children,
-      icon
-    } = props,
-    reset = _objectWithoutProperties(props, _excluded);
-  const [stateLoading, setStateLoading] = useState(false);
+  const type = props.type,
+    disabled = props.disabled,
+    isLoading = props.loading,
+    size = props.size,
+    className = props.className,
+    onClick = props.onClick,
+    children = props.children,
+    icon = props.icon,
+    reset = _objectWithoutPropertiesLoose(props, _excluded);
+  const _useState = useState(false),
+    stateLoading = _useState[0],
+    setStateLoading = _useState[1];
   const loading = stateLoading || isLoading;
   const handleClick = useCallback(e => {
     if (disabled || loading) {
@@ -46,7 +46,7 @@ const Button = props => {
     }
     return result;
   }, [disabled, loading, onClick]);
-  const classes = classNames('xhm-btn', ['tiny', 'large'].includes(size) ? `size-${size}` : null, ['primary', 'cancel', 'text'].includes(type) ? `type-${type}` : null, {
+  const classes = classNames('xhm-btn', ['tiny', 'large'].includes(size) ? "size-" + size : null, ['primary', 'cancel', 'text'].includes(type) ? "type-" + type : null, {
     disabled,
     loading: stateLoading
   }, className);
@@ -56,7 +56,7 @@ const Button = props => {
   }), loading ? /*#__PURE__*/React.createElement("div", {
     className: "iconfont cuicon-loadingOuter"
   }) : null, icon ? /*#__PURE__*/React.createElement("span", {
-    className: `xhm-btn-left-icon iconfont cuicon-${icon}`
+    className: "xhm-btn-left-icon iconfont cuicon-" + icon
   }) : null, /*#__PURE__*/React.createElement("span", {
     className: "label"
   }, children));

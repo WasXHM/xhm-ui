@@ -62,9 +62,10 @@ import { ThemeRollerContainer, ThemeRollerWrapper } from './utils/themeRoller';
 // import dynamicCSSGenerater from './core/dynamicCSSGenerater';
 
 import './core/waterMark';
-export { Accordion, ActiveTabs, Button, Calendar, RangeCalendar, CalendarGroup, Checkbox, CheckboxGenerator, CheckboxGroup, DatePicker, DateTimePicker, DateRangePicker, Dialog, useDialog, useConfirmDialog, DraggableNode, DraggableTree, Drawer, DropDown, $ccDropDown, DropDownV2, Form, Input, LoadingDimmer, Nav, ObserverComponent, ObserverService, Pagination, Piece, PieceList, Popup, Radiobox, RadioboxGroup, Textarea, SearchInput, NumberInput, Select, SuperSelect, Steps, Table, Tabs, TimePicker, Timer, Tree, TreeComponentMaker, TreeDraggableService, TreeNode, TreeService, CheckableTree, Upload, Utils, WaterMark, Modal, Message, Tooltip, $ccTooltip, Empty, TransferBox, AnyMap, TranslateWrapper, HilightTextWrapper, ThemeRollerContainer, ThemeRollerWrapper
+import trackVisit from './utils/trackVisit';
+export { Accordion, ActiveTabs, Button, Calendar, RangeCalendar, CalendarGroup, Checkbox, CheckboxGenerator, CheckboxGroup, DatePicker, DateTimePicker, DateRangePicker, Dialog, useDialog, useConfirmDialog, DraggableNode, DraggableTree, Drawer, DropDown, $ccDropDown, DropDownV2, Form, Input, LoadingDimmer, Nav, ObserverComponent, ObserverService, Pagination, Piece, PieceList, Popup, Radiobox, RadioboxGroup, Textarea, SearchInput, NumberInput, Select, SuperSelect, Steps, Table, Tabs, TimePicker, Timer, Tree, TreeComponentMaker, TreeDraggableService, TreeNode, TreeService, CheckableTree, Upload, Utils, WaterMark, Modal, Message, Tooltip, $ccTooltip, Empty, TransferBox, AnyMap, TranslateWrapper, HilightTextWrapper, ThemeRollerContainer, ThemeRollerWrapper,
 // dynamicCSSGenerater
-};
+trackVisit };
 export default {
   Accordion,
   ActiveTabs,
@@ -128,6 +129,7 @@ export default {
   TranslateWrapper,
   HilightTextWrapper,
   ThemeRollerContainer,
-  ThemeRollerWrapper
+  ThemeRollerWrapper,
+  trackVisit
 };
 //# sourceMappingURL=index.js.map

@@ -1,77 +1,97 @@
+.xhm-pagination * {
+  box-sizing: content-box;
+}
 .xhm-pagination {
   display: flex;
   justify-content: space-between;
-  align-items: center; }
-  .xhm-pagination * {
-    box-sizing: content-box; }
-  .xhm-pagination .total-current {
-    font-size: 12px;
-    font-family: PingFangSC, PingFangSC-Light;
-    text-align: left;
-    color: #67717a; }
-  .xhm-pagination .pagination-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center; }
-    .xhm-pagination .pagination-wrap * {
-      box-sizing: content-box; }
-    .xhm-pagination .pagination-wrap .custom-select-icon {
-      position: relative;
-      height: 24px; }
-      .xhm-pagination .pagination-wrap .custom-select-icon select {
-        min-width: 46px;
-        height: 24px;
-        color: #67717a;
-        border-color: #e2e6e9;
-        border-radius: 2px;
-        text-align: center !important;
-        transform: initial !important;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none; }
-      .xhm-pagination .pagination-wrap .custom-select-icon select::-ms-expand {
-        display: none; }
-      .xhm-pagination .pagination-wrap .custom-select-icon .cuicon-expand {
-        position: absolute;
-        right: 3px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #8a949c;
-        font-size: 16px; }
-      .xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap {
-        width: 46px;
-        height: 22px;
-        padding: 0; }
-        .xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap .xhm-select-value {
-          display: block;
-          min-width: 0;
-          height: 22px;
-          line-height: 22px;
-          text-align: center;
-          padding-right: 16px !important;
-          padding-left: 2px !important; }
-        .xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap .icon-drop {
-          margin-top: 0; }
-    .xhm-pagination .pagination-wrap .custom-select-icon.page-size {
-      margin: 0px 4px 0 4px; }
-    .xhm-pagination .pagination-wrap .terms-of-page {
-      font-size: 12px;
-      font-family: Roboto, PingFangSC-Regular;
-      font-weight: 400;
-      color: #67717a;
-      margin-right: 6px;
-      margin-left: 4px; }
-    .xhm-pagination .pagination-wrap .md-icon-button {
-      width: 24px;
-      height: 22px;
-      border: 1px solid #e2e6e9;
-      border-radius: 2px;
-      margin: auto;
-      text-align: center;
-      color: #919da3;
-      cursor: pointer; }
+  align-items: center;
+}
+.xhm-pagination .total-current {
+  font-size: 12px;
+  font-family: PingFangSC, PingFangSC-Light;
+  text-align: left;
+  color: #67717a;
+}
+.xhm-pagination .pagination-wrap * {
+  box-sizing: content-box;
+}
+.xhm-pagination .pagination-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon {
+  position: relative;
+  height: 24px;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon select {
+  min-width: 46px;
+  height: 24px;
+  color: #67717a;
+  border-color: #e2e6e9;
+  border-radius: 2px;
+  text-align: center !important;
+  transform: initial !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon select::-ms-expand {
+  display: none;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon .cuicon-expand {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a949c;
+  font-size: 16px;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap {
+  width: 46px;
+  height: 22px;
+  padding: 0;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap .xhm-select-value {
+  display: block;
+  min-width: 0;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  padding-right: 16px !important;
+  padding-left: 2px !important;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon .xhm-form-input-wrap .icon-drop {
+  margin-top: 0;
+}
+.xhm-pagination .pagination-wrap .custom-select-icon.page-size {
+  margin: 0px 4px 0 4px;
+}
+.xhm-pagination .pagination-wrap .terms-of-page {
+  font-size: 12px;
+  font-family: Roboto, PingFangSC-Regular;
+  font-weight: 400;
+  color: #67717a;
+  margin-right: 6px;
+  margin-left: 4px;
+}
+.xhm-pagination .pagination-wrap .md-icon-button {
+  width: 24px;
+  height: 22px;
+  border: 1px solid #e2e6e9;
+  border-radius: 2px;
+  margin: auto;
+  text-align: center;
+  color: #919da3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .pagination {
-  min-width: 78px !important; }
-  .pagination .tree-wrapper.super-tree-wrapper {
-    overflow-x: hidden; }
+  min-width: 78px !important;
+}
+.pagination .tree-wrapper.super-tree-wrapper {
+  overflow-x: hidden;
+}

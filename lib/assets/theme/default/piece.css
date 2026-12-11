@@ -6,30 +6,36 @@
   display: inline-block;
   margin: 1px;
   position: relative;
-  color: #67717a; }
-  .xhm-piece .xhm-piece-delete {
-    position: absolute;
-    display: inline-block;
-    width: 12px;
-    height: 100%;
-    right: 0;
-    top: 0;
-    background: transparent; }
-    .xhm-piece .xhm-piece-delete .cuicon-cancel {
-      display: none;
-      font-size: 12px; }
-  .xhm-piece .xhm-piece-delete:hover {
-    box-shadow: -3px 0px 3px -2px #a2aab0;
-    width: 16px;
-    background: #f2f9fa;
-    display: flex;
-    align-items: center;
-    justify-content: center; }
-    .xhm-piece .xhm-piece-delete:hover .cuicon-cancel {
-      display: inline-block; }
+  color: #67717a;
+}
+.xhm-piece .xhm-piece-delete {
+  position: absolute;
+  display: inline-block;
+  width: 12px;
+  height: 100%;
+  right: 0;
+  top: 0;
+  background: transparent;
+}
+.xhm-piece .xhm-piece-delete .cuicon-cancel {
+  display: none;
+  font-size: 12px;
+}
+.xhm-piece .xhm-piece-delete:hover {
+  box-shadow: -3px 0px 3px -2px #a2aab0;
+  width: 16px;
+  background: #f2f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xhm-piece .xhm-piece-delete:hover .cuicon-cancel {
+  display: inline-block;
+}
 
 .xhm-piece.with-delete-icon {
-  padding-right: 18px; }
+  padding-right: 18px;
+}
 
 .add-piece-icon {
   display: inline-block;
@@ -38,4 +44,5 @@
   line-height: 16px;
   color: #67717a;
   margin-left: 2px;
-  cursor: pointer; }
+  cursor: pointer;
+}

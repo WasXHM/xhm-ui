@@ -35,9 +35,8 @@ export default class TreeModelService extends ObserverService {
     }
     // THIS IS A DANGEROUS SETTING
 
-    let {
-      selectedId
-    } = options;
+    let _options = options,
+      selectedId = _options.selectedId;
     notNU(selectedId) && this.dataMap[selectedId] && (this.dataMap[selectedId].selected = true);
   }
   updateStatus() {}

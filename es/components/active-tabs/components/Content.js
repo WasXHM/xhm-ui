@@ -10,10 +10,8 @@ const contentPropTypes = {
   children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
 };
 const Content = _ref => {
-  let {
-    children,
-    className
-  } = _ref;
+  let children = _ref.children,
+    className = _ref.className;
   return /*#__PURE__*/React.createElement("div", {
     className: classes({
       'xhm-active-tabs-content': true,

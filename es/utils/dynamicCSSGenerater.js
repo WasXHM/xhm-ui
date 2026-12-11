@@ -43,7 +43,6 @@ class DynamicCSSGenerater {
     if (!styles) {
       return null;
     }
-    ;
     let stylesContext = '';
     if (typeof styles === 'string') {
       stylesContext = styles;
@@ -52,7 +51,7 @@ class DynamicCSSGenerater {
     if (typeof styles === 'object') {
       let keys = Object.keys(styles);
       stylesContext = keys.map(function (prop) {
-        return `${prop}: ${styles[prop]};`;
+        return prop + ": " + styles[prop] + ";";
       }).join('');
       // return `${cssName} {${stylesContext}}`;
     }
@@ -62,15 +61,13 @@ class DynamicCSSGenerater {
     if (!styles) {
       return null;
     }
-    ;
     let stylesContext = this.formatCSSContext(cssName, styles);
     this.rollerStylesMap[cssName] = stylesContext;
     stylesContext = this.replaceVariables(stylesContext);
     if (!stylesContext) {
       return null;
     }
-    ;
-    return `${cssName} {${stylesContext}}`;
+    return cssName + " {" + stylesContext + "}";
   }
   append(cssName, styles) {
     if (!this.styleDom) {
@@ -93,7 +90,7 @@ class DynamicCSSGenerater {
     for (let i = 0; i < variableKeys.length; i++) {
       let vKey = variableKeys[i];
       let vValue = this.config[vKey] || '';
-      stylesContext = stylesContext.replace(new RegExp(`\\$${vKey}`, 'gm'), vValue);
+      stylesContext = stylesContext.replace(new RegExp("\\$" + vKey, 'gm'), vValue);
     }
     return stylesContext;
   }

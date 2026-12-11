@@ -294,7 +294,7 @@ class SelectCore extends Component {
       }
       if (typeof this.props.suffixIcon === 'string') {
         return /*#__PURE__*/React.createElement("span", {
-          className: `icon-drop iconfont ${this.props.suffixIcon}`
+          className: "icon-drop iconfont " + this.props.suffixIcon
         });
       }
       return this.props.suffixIcon;

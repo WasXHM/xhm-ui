@@ -3,17 +3,20 @@
 var _interopRequireDefault = require("@babel/runtime/helpers/interopRequireDefault");
 exports.__esModule = true;
 exports.default = void 0;
+var _defineProperty2 = _interopRequireDefault(require("@babel/runtime/helpers/defineProperty"));
 var _react = _interopRequireDefault(require("react"));
+var _propTypes = _interopRequireDefault(require("prop-types"));
 var _moment = _interopRequireDefault(require("moment"));
 var _utils = require("./../../utils");
 var _utils2 = require("./../calendar/utils");
-var _datePicker = _interopRequireDefault(require("./../date-picker"));
+var _datePicker = _interopRequireWildcard(require("./../date-picker"));
 var _calendar = _interopRequireDefault(require("./../calendar"));
 var _timer = _interopRequireDefault(require("./../timer"));
 var _index_v = _interopRequireDefault(require("./../dropdown/index_v2"));
 var _translate = _interopRequireDefault(require("./../translate"));
-// import PropTypes from 'prop-types';
-
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0, _defineProperty2.default)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 const DefaultDateTimeFormat = 'YYYY-MM-DD HH:mm:ss';
 const DefaultDateFormat = 'YYYY-MM-DD';
 const DefaultTimeFormat = 'HH:mm:ss';
@@ -32,7 +35,7 @@ class DateTimePicker extends _datePicker.default {
     super(props);
     this.state = this.state || {};
     this.state.timeMode = this.props.timeMode || DefaultTimeFormat;
-    this.dateTimeFormat = `${DefaultDateFormat} ${this.state.timeMode}`;
+    this.dateTimeFormat = DefaultDateFormat + " " + this.state.timeMode;
     if (this.state.value && this.valueStrValided(this.state.value)) {
       this.state.dateValue = (0, _moment.default)(this.state.value).format(DefaultDateFormat);
       this.state.timeValue = (0, _moment.default)(this.state.value).format(this.state.timeMode);
@@ -180,14 +183,14 @@ class DateTimePicker extends _datePicker.default {
         console.log(betweenDays);
         if ((0, _utils2.GetDayCountBetween)(dateValue, dateMax) < 0) {
           max = '00:00:00';
-        } else if ((0, _utils2.GetDayCountBetween)(dateValue, dateMax) == 0) {
+        } else if ((0, _utils2.GetDayCountBetween)(dateValue, dateMax) === 0) {
           max = this.state.maxTime;
         }
       }
       if (dateMin) {
         if ((0, _utils2.GetDayCountBetween)(dateValue, dateMin) > 0) {
           min = '24:00:00';
-        } else if ((0, _utils2.GetDayCountBetween)(dateValue, dateMin) == 0) {
+        } else if ((0, _utils2.GetDayCountBetween)(dateValue, dateMin) === 0) {
           min = this.state.minTime;
         }
       }
@@ -198,10 +201,9 @@ class DateTimePicker extends _datePicker.default {
     };
   }
   render() {
-    let {
-      min: minTime,
-      max: maxTime
-    } = this.getTimeDisabledRange();
+    let _this$getTimeDisabled = this.getTimeDisabledRange(),
+      minTime = _this$getTimeDisabled.min,
+      maxTime = _this$getTimeDisabled.max;
     // console.log('min: ', minTime);
     // console.log('max: ', maxTime);
 
@@ -227,7 +229,7 @@ class DateTimePicker extends _datePicker.default {
     }, "Should Not Be Empty !!")), /*#__PURE__*/_react.default.createElement("div", {
       className: 'xhm-date-picker-drop-panel' + (this.state.calendarVisible ? ' visible' : '')
     }, /*#__PURE__*/_react.default.createElement("div", {
-      className: "xhm-datetime-picker-drops-container " + "time-column-count-" + this.state.timeColumnCount
+      className: 'xhm-datetime-picker-drops-container ' + 'time-column-count-' + this.state.timeColumnCount
     }, /*#__PURE__*/_react.default.createElement(_calendar.default, {
       value: this.state.dateValue,
       onChange: this.selectDate,
@@ -253,5 +255,11 @@ class DateTimePicker extends _datePicker.default {
     }, /*#__PURE__*/_react.default.createElement(_translate.default, null, "CONFIRM"))))));
   }
 }
-exports.default = DateTimePicker;
+DateTimePicker.propTypes = _objectSpread(_objectSpread({}, _datePicker.propTypes), {}, {
+  timeMode: _propTypes.default.string,
+  max: _propTypes.default.string,
+  min: _propTypes.default.string,
+  nowBtn: _propTypes.default.bool
+});
+var _default = exports.default = DateTimePicker;
 //# sourceMappingURL=index.js.map

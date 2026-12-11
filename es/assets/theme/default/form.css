@@ -1,227 +1,257 @@
 .xhm-form-input-wrap,
 .xhm-form-textarea-wrap {
   font-size: 0;
+}
+.xhm-form-input-wrap *,
+.xhm-form-textarea-wrap * {
+  font-size: 12px;
+}
+.xhm-form-input-wrap input,
+.xhm-form-input-wrap textarea,
+.xhm-form-textarea-wrap input,
+.xhm-form-textarea-wrap textarea {
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+  -moz-user-focus: none;
+  -webkit-appearance: none;
+  outline: none;
+  border: none;
+  outline: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background-color: unset;
+}
+.xhm-form-input-wrap textarea,
+.xhm-form-textarea-wrap textarea {
+  height: 100%;
+  resize: none;
+  flex: 1;
+  display: flex;
+}
+.xhm-form-input-wrap div:-webkit-autofill,
+.xhm-form-input-wrap input:-webkit-autofill,
+.xhm-form-input-wrap textarea:-webkit-autofill,
+.xhm-form-input-wrap select:-webkit-autofill,
+.xhm-form-textarea-wrap div:-webkit-autofill,
+.xhm-form-textarea-wrap input:-webkit-autofill,
+.xhm-form-textarea-wrap textarea:-webkit-autofill,
+.xhm-form-textarea-wrap select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px rgb(218, 238, 234) inset;
+  -webkit-text-fill-color: rgb(102, 102, 102) !important;
+  outline: none;
+}
+.xhm-form-input-wrap input,
+.xhm-form-textarea-wrap input {
+  line-height: 26px;
+}
+.xhm-form-input-wrap,
+.xhm-form-textarea-wrap {
   display: inline-block;
   padding: 2px 10px;
   border: 1px solid #e2e6e9;
-  border-radius: 2px; }
-  .xhm-form-input-wrap *,
-  .xhm-form-textarea-wrap * {
-    font-size: 12px; }
-  .xhm-form-input-wrap input,
-  .xhm-form-input-wrap textarea,
-  .xhm-form-textarea-wrap input,
-  .xhm-form-textarea-wrap textarea {
-    -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
-    -moz-user-focus: none;
-    -webkit-appearance: none;
-    outline: none;
-    border: none;
-    outline: none;
-    display: block;
-    width: 100%;
-    padding: 0;
-    background-color: unset; }
-  .xhm-form-input-wrap textarea,
-  .xhm-form-textarea-wrap textarea {
-    height: 100%;
-    resize: none;
-    flex: 1;
-    display: flex; }
-  .xhm-form-input-wrap div:-webkit-autofill,
-  .xhm-form-input-wrap input:-webkit-autofill,
-  .xhm-form-input-wrap textarea:-webkit-autofill,
-  .xhm-form-input-wrap select:-webkit-autofill,
-  .xhm-form-textarea-wrap div:-webkit-autofill,
-  .xhm-form-textarea-wrap input:-webkit-autofill,
-  .xhm-form-textarea-wrap textarea:-webkit-autofill,
-  .xhm-form-textarea-wrap select:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0px 1000px #daeeea inset;
-    -webkit-text-fill-color: #666666 !important;
-    outline: none; }
-  .xhm-form-input-wrap input,
-  .xhm-form-textarea-wrap input {
-    line-height: 26px; }
+  border-radius: 2px;
+}
 
 .xhm-form-input-wrap.tiny input {
-  line-height: 16px; }
+  line-height: 18px;
+}
 
 .xhm-form-input-wrap.xhm-form-textarea-wrap {
   padding: 6px 8px;
   display: flex;
   flex-direction: column;
   min-height: 100px;
-  position: relative; }
-  .xhm-form-input-wrap.xhm-form-textarea-wrap .xhm-form-text-count {
-    margin-top: 8px;
-    color: #D0D4D7;
-    text-align: right; }
+  position: relative;
+}
+.xhm-form-input-wrap.xhm-form-textarea-wrap .xhm-form-text-count {
+  margin-top: 8px;
+  color: #D0D4D7;
+  text-align: right;
+}
 
-.xhm-form-input-wrap input::-webkit-input-placeholder {
-  /* WebKit browsers */
-  color: #D0D4D7; }
+.xhm-form-input-wrap input::-webkit-input-placeholder { /* WebKit browsers */
+  color: #D0D4D7;
+}
+.xhm-form-input-wrap input:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+  color: #D0D4D7;
+}
+.xhm-form-input-wrap input::-moz-placeholder { /* Mozilla Firefox 19+ */
+  color: #D0D4D7;
+}
+.xhm-form-input-wrap input:-ms-input-placeholder { /* Internet Explorer 10+ */
+  color: #D0D4D7;
+}
 
-.xhm-form-input-wrap input:-moz-placeholder {
-  /* Mozilla Firefox 4 to 18 */
-  color: #D0D4D7; }
-
-.xhm-form-input-wrap input::-moz-placeholder {
-  /* Mozilla Firefox 19+ */
-  color: #D0D4D7; }
-
-.xhm-form-input-wrap input:-ms-input-placeholder {
-  /* Internet Explorer 10+ */
-  color: #D0D4D7; }
-
-.xhm-form-textarea-wrap textarea::-webkit-input-placeholder {
-  /* WebKit browsers */
-  color: #D0D4D7; }
-
-.xhm-form-textarea-wrap textarea:-moz-placeholder {
-  /* Mozilla Firefox 4 to 18 */
-  color: #D0D4D7; }
-
-.xhm-form-textarea-wrap textarea::-moz-placeholder {
-  /* Mozilla Firefox 19+ */
-  color: #D0D4D7; }
-
-.xhm-form-textarea-wrap textarea:-ms-input-placeholder {
-  /* Internet Explorer 10+ */
-  color: #D0D4D7; }
+.xhm-form-textarea-wrap textarea::-webkit-input-placeholder { /* WebKit browsers */
+  color: #D0D4D7;
+}
+.xhm-form-textarea-wrap textarea:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+  color: #D0D4D7;
+}
+.xhm-form-textarea-wrap textarea::-moz-placeholder { /* Mozilla Firefox 19+ */
+  color: #D0D4D7;
+}
+.xhm-form-textarea-wrap textarea:-ms-input-placeholder { /* Internet Explorer 10+ */
+  color: #D0D4D7;
+}
 
 .xhm-form-input-wrap:not(.invalid).focus {
-  border-color: #1790e4; }
+  border-color: rgb(23, 144, 228);
+}
 
 .xhm-form-input-wrap.invalid {
   border-color: red;
-  position: relative; }
-  .xhm-form-input-wrap.invalid .xhm-invalid-msg {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    color: red;
-    font-size: 12px;
-    transform: scale(0.9); }
+  position: relative;
+}
+.xhm-form-input-wrap.invalid .xhm-invalid-msg {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: red;
+  font-size: 12px;
+  transform: scale(0.9);
+}
 
 .xhm-form-input-wrap.disabled input {
   background: transparent;
-  opacity: 0.5; }
-
+  opacity: 0.5;
+}
 .xhm-form-input-wrap.disabled textarea {
   background: transparent;
-  opacity: 0.5; }
+  opacity: 0.5;
+}
 
 .xhm-popup-invalid-msg {
   color: red;
   font-size: 12px;
-  transform: scale(0.9); }
+  transform: scale(0.9);
+}
 
 .xhm-form-search-input-wrap {
   position: relative;
-  padding-left: 22px; }
-  .xhm-form-search-input-wrap .cuicon-search {
-    position: absolute;
-    font-size: 14px;
-    line-height: 14px;
-    height: 14px;
-    width: 14px;
-    top: 50%;
-    margin-top: -7px;
-    left: 6px;
-    color: #8a949c; }
+  padding-left: 22px;
+}
+.xhm-form-search-input-wrap .cuicon-search {
+  position: absolute;
+  font-size: 14px;
+  line-height: 14px;
+  height: 14px;
+  width: 14px;
+  top: 50%;
+  margin-top: -7px;
+  left: 6px;
+  color: #8a949c;
+}
 
 .xhm-radiobox {
   font-size: 0;
   display: inline-block;
   vertical-align: middle;
   padding: 4px 0;
-  margin-right: 20px; }
-  .xhm-radiobox * {
-    font-size: 12px; }
-  .xhm-radiobox .radio-icon {
-    font-size: 16px;
-    border-radius: 60%;
-    background: #fff;
-    color: #d0d4d7;
-    line-height: 18px;
-    display: inline-block;
-    vertical-align: middle; }
-  .xhm-radiobox .xhm-radio-label-content {
-    font-size: 12px;
-    line-height: 18px;
-    display: inline-block;
-    vertical-align: middle;
-    padding-left: 10px;
-    color: #67717a;
-    cursor: default; }
+  margin-right: 20px;
+}
+.xhm-radiobox * {
+  font-size: 12px;
+}
+.xhm-radiobox .radio-icon {
+  font-size: 16px;
+  border-radius: 60%;
+  background: #fff;
+  color: #d0d4d7;
+  line-height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.xhm-radiobox .xhm-radio-label-content {
+  font-size: 12px;
+  line-height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: 10px;
+  color: #67717a;
+  cursor: default;
+}
 
 .xhm-radiobox.selected .radio-icon {
-  color: #1790e4; }
+  color: rgb(23, 144, 228);
+}
 
 .xhm-radiobox.disabled .radio-icon {
   color: #e2e6e9;
-  background: #edf0f4; }
+  background: #edf0f4;
+}
 
 .xhm-checkbox {
   font-size: 0;
   display: inline-block;
   vertical-align: middle;
   padding: 4px 0;
-  margin-right: 20px; }
-  .xhm-checkbox * {
-    font-size: 12px; }
-  .xhm-checkbox .check-icon {
-    font-size: 16px;
-    color: #d0d4d7;
-    line-height: 17px;
-    display: inline-block;
-    vertical-align: middle; }
-  .xhm-checkbox .xhm-check-label-content {
-    font-size: 12px;
-    line-height: 18px;
-    display: inline-block;
-    vertical-align: middle;
-    padding-left: 10px;
-    color: #67717a;
-    cursor: default; }
+  margin-right: 20px;
+}
+.xhm-checkbox * {
+  font-size: 12px;
+}
+.xhm-checkbox .check-icon {
+  font-size: 16px;
+  color: #d0d4d7;
+  line-height: 17px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.xhm-checkbox .xhm-check-label-content {
+  font-size: 12px;
+  line-height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  padding-left: 10px;
+  color: #67717a;
+  cursor: default;
+}
 
 .xhm-checkbox.selectedsome .check-icon,
 .xhm-checkbox.selected .check-icon {
-  color: #1790e4; }
+  color: rgb(23, 144, 228);
+}
 
 .xhm-checkbox.disabled .check-icon {
-  color: #e2e6e9; }
-
+  color: #e2e6e9;
+}
 .xhm-checkbox.disabled .check-icon.cuicon-selected:before {
-  background: #edf0f4; }
-
+  background: #edf0f4;
+}
 .xhm-checkbox.disabled .xhm-check-label-content {
-  opacity: 0.5; }
+  opacity: 0.5;
+}
 
 .xhm-form-row {
   font-size: 12px;
   position: relative;
   padding-left: 200px;
   min-height: 20px;
-  line-height: 20px; }
-  .xhm-form-row .xhm-form-label {
-    position: absolute;
-    width: 180px;
-    text-align: right;
-    left: 0;
-    top: 50%;
-    line-height: 20px;
-    height: 20px;
-    margin-top: -10px; }
-  .xhm-form-row .xhm-form-input-wrap {
-    width: 300px; }
-  .xhm-form-row .xhm-form-label.require::after {
-    content: '*';
-    position: absolute;
-    display: inline-block;
-    width: 10px;
-    text-align: center;
-    color: red; }
+  line-height: 20px;
+}
+.xhm-form-row .xhm-form-label {
+  position: absolute;
+  width: 180px;
+  text-align: right;
+  left: 0;
+  top: 50%;
+  line-height: 20px;
+  height: 20px;
+  margin-top: -10px;
+}
+.xhm-form-row .xhm-form-input-wrap {
+  width: 300px;
+}
+.xhm-form-row .xhm-form-label.require::after {
+  content: "*";
+  position: absolute;
+  display: inline-block;
+  width: 10px;
+  text-align: center;
+  color: red;
+}
 
 .xhm-form-row:not(:last-child) {
-  margin-bottom: 20px; }
+  margin-bottom: 20px;
+}

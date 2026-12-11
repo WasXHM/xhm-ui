@@ -16,12 +16,14 @@ const propTypes = {
  * </Accordion>
  */
 function Accordion(props) {
-  const {
-    isMulti,
-    children
-  } = props;
-  const [activeIndexes, setActiveIndexes] = useState(props.activeIndexes || []);
-  const [activeIndex, setActiveIndex] = useState(props.activeIndex);
+  const isMulti = props.isMulti,
+    children = props.children;
+  const _useState = useState(props.activeIndexes || []),
+    activeIndexes = _useState[0],
+    setActiveIndexes = _useState[1];
+  const _useState2 = useState(props.activeIndex),
+    activeIndex = _useState2[0],
+    setActiveIndex = _useState2[1];
   const checkIsActive = useCallback(idx => {
     return isMulti ? activeIndexes === null || activeIndexes === void 0 ? void 0 : activeIndexes.includes(idx) : activeIndex > -1 && activeIndex === idx;
   }, [isMulti, activeIndex, activeIndexes]);
